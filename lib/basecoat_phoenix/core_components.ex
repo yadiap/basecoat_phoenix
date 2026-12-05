@@ -36,7 +36,7 @@ defmodule BasecoatPhoenix.CoreComponents do
   `button/1` renders Basecoat's `btn`. `input/1` renders Basecoat `fieldset`,
   `field`, `label`, `input`, `select`, and `textarea` markup. `table/1`
   renders a Basecoat table inside a scroll container. `flash/1` renders a
-  Basecoat alert pinned to the inline end of the viewport.
+  Basecoat toast pinned to the inline end of the viewport.
 
   ## Deliberate differences from the generated module
 
@@ -76,46 +76,78 @@ defmodule BasecoatPhoenix.CoreComponents do
   end
 
   @doc """
-  Renders flash notices as a Basecoat alert in the corner of the viewport.
+  Renders flash notices as a Basecoat toast in the corner of the viewport.
   """
   attr(:id, :string, doc: "the optional id of flash container")
   attr(:flash, :map, default: %{}, doc: "the map of flash messages to display")
   attr(:title, :string, default: nil)
   attr(:kind, :atom, values: [:info, :error], doc: "used for styling and flash lookup")
+
+  attr(:duration, :any,
+    default: nil,
+    doc: "milliseconds before dismissal; `-1` keeps it open"
+  )
+
   attr(:rest, :global, doc: "the arbitrary HTML attributes to add to the flash container")
 
   slot(:inner_block, doc: "the optional inner block that renders the flash message")
 
   def flash(assigns) do
     assigns = assign_new(assigns, :id, fn -> "flash-#{assigns.kind}" end)
+    assigns = assign(assigns, :duration, assigns.duration || default_duration(assigns.kind))
 
     ~H"""
-    <div
+    <ol
       :if={msg = render_slot(@inner_block) || Phoenix.Flash.get(@flash, @kind)}
       id={@id}
+      class="toaster"
+      role="list"
+      aria-label="Notifications"
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
-      role="alert"
-      class="fixed top-4 end-4 z-50 w-80 max-w-80 text-wrap sm:w-96 sm:max-w-96"
       {@rest}
     >
-      <.bc_alert variant={if(@kind == :error, do: "destructive")} class="w-full">
+      <.bc_toast category={to_string(@kind)} title={@title} duration={@duration}>
         <:icon>
-          <.icon
-            name={(@kind == :error && "hero-exclamation-circle") || "hero-information-circle"}
-            class="size-5 shrink-0"
-          />
+          <svg
+            :if={@kind == :error}
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z" />
+            <path d="m15 9-6 6" /><path d="m9 9 6 6" />
+          </svg>
+          <svg
+            :if={@kind != :error}
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+          </svg>
         </:icon>
-        <.bc_alert_title :if={@title}>{@title}</.bc_alert_title>
-        <.bc_alert_description>{msg}</.bc_alert_description>
-        <.bc_alert_actions>
-          <button type="button" class="cursor-pointer" aria-label="close">
-            <.icon name="hero-x-mark" class="size-5 opacity-40 hover:opacity-70" />
-          </button>
-        </.bc_alert_actions>
-      </.bc_alert>
-    </div>
+        {msg}
+      </.bc_toast>
+    </ol>
     """
   end
+
+  defp default_duration(:error), do: 5000
+  defp default_duration(_kind), do: 3000
 
   @doc """
   Renders a button with navigation support, using Basecoat's `btn` class.

@@ -181,16 +181,32 @@ defmodule BasecoatPhoenix.CoreComponentsTest do
     assert header =~ "New"
   end
 
-  test "flash renders a Basecoat alert and nothing when empty" do
+  test "flash renders Basecoat toasts and nothing when empty" do
     html = shape(:flash_demo, %{flash: %{"info" => "Saved", "error" => "Boom"}})
 
-    assert count(html, ~s{role="alert"}) == 2
-    assert html =~ ~s{class="alert}
+    assert count(html, ~s{<ol}) == 2
+    assert count(html, ~s{class="toast"}) == 2
+    assert html =~ ~s{data-category="info"}
+    assert html =~ ~s{data-category="error"}
+    assert html =~ ~s{data-duration="3000"}
+    assert html =~ ~s{data-duration="5000"}
+    assert html =~ ~s{role="status"}
+    assert html =~ ~s{role="alert"}
     assert html =~ "Saved"
-    assert html =~ ~s{data-variant="destructive"}
     assert html =~ "Heads up"
 
     assert String.trim(shape(:flash_demo, %{flash: %{}})) == ""
+  end
+
+  test "flash auto-dismiss duration can be overridden" do
+    html =
+      render_component(&CoreComponents.flash/1, %{
+        kind: :info,
+        flash: %{"info" => "Saved"},
+        duration: -1
+      })
+
+    assert html =~ ~s{data-duration="-1"}
   end
 
   test "icon still emits heroicons classes" do
