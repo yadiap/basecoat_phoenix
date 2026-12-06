@@ -84,6 +84,19 @@ defmodule BasecoatPhoenix.AssetsTest do
     refute js =~ ~s("phx:page-loading-stop")
   end
 
+  # Basecoat's toaster is bottom-anchored: a top-placed toast would otherwise
+  # slide down through the page on dismissal.
+  test "flash.css flips the entry and exit motion for top placement" do
+    dir = Path.join([:code.priv_dir(:basecoat_phoenix), "basecoat"])
+    css = File.read!(Path.join(dir, "flash.css"))
+
+    assert css =~ ".toast[data-placement='top']:not([data-toast-initialized])"
+    assert css =~ ".toast[data-placement='top'][aria-hidden='true']"
+    assert css =~ "transform: translateY(-150%)"
+    assert css =~ "transform-origin: top center"
+    refute css =~ ~r/^@layer/m
+  end
+
   @skins ~w(clean-slate modern-minimal sunset-horizon supabase t3-chat vercel)
 
   test "skins.css ships every palette in light and dark" do

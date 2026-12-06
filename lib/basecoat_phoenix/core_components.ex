@@ -36,7 +36,8 @@ defmodule BasecoatPhoenix.CoreComponents do
   `button/1` renders Basecoat's `btn`. `input/1` renders Basecoat `fieldset`,
   `field`, `label`, `input`, `select`, and `textarea` markup. `table/1`
   renders a Basecoat table inside a scroll container. `flash/1` renders a
-  Basecoat toast pinned to the inline end of the viewport.
+  Basecoat toast in the viewport corner picked by `position`, top right by
+  default.
 
   ## Deliberate differences from the generated module
 
@@ -77,6 +78,10 @@ defmodule BasecoatPhoenix.CoreComponents do
 
   @doc """
   Renders flash notices as a Basecoat toast in the corner of the viewport.
+
+  `position` picks the corner (`"top right"` by default). Top placement uses
+  the shipped `flash.css` so the toast enters from and leaves toward the top
+  edge; Basecoat's own toaster is bottom-anchored.
   """
   attr(:id, :string, doc: "the optional id of flash container")
   attr(:flash, :map, default: %{}, doc: "the map of flash messages to display")
@@ -119,13 +124,14 @@ defmodule BasecoatPhoenix.CoreComponents do
       data-align={(@horizontal == "left" && "start") || "end"}
       role="list"
       aria-label="Notifications"
-      phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
+      phx-click={JS.push("lv:clear-flash", value: %{key: @kind})}
       {@rest}
     >
       <.bc_toast
         category={to_string(@kind)}
         title={@title}
         duration={@duration}
+        data-placement={(@vertical == "top" && "top") || nil}
         class={(@vertical == "top" && "top-0 bottom-auto") || nil}
       >
         <:icon>

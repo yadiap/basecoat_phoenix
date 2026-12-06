@@ -389,6 +389,13 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 - `duration="-1"` keeps a toast open; `close_button={false}` removes the icon.
 - A server-rendered `bc_toast` inside the toaster is initialized on mount.
 
+## Flash
+
+- `<.flash kind={:info} flash={@flash} />` lands in the top right corner and
+  leaves toward that edge on auto-dismiss, not down through the page.
+- `position="bottom left"` moves it and its motion back to the bottom edge.
+- `duration={-1}` keeps a flash open until it is clicked.
+
 ## Carousel
 
 - Previous and Next appear after Basecoat initializes and hide at the ends.

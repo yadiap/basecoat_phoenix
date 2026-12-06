@@ -1,0 +1,15 @@
+/* Flash toasts sit on the top edge, so they enter from above and leave toward
+ * it. Basecoat's toaster is bottom-anchored, so mirror the vertical motion for
+ * the top placement only; the default bottom placement keeps Basecoat's rules.
+ *
+ * Unlayered on purpose: it beats Basecoat's `@layer components` rules whatever
+ * their specificity.
+ */
+.toaster .toast[data-placement='top'] {
+  transform-origin: top center;
+}
+
+.toaster .toast[data-placement='top']:not([data-toast-initialized]),
+.toaster .toast[data-placement='top'][aria-hidden='true']:not([data-toast-stack-overflow]) {
+  transform: translateY(-150%);
+}

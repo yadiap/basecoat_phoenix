@@ -186,6 +186,7 @@ defmodule BasecoatPhoenix.CoreComponentsTest do
 
     assert count(html, ~s{<ol}) == 2
     assert count(html, ~s{class="toast top-0 bottom-auto"}) == 2
+    assert count(html, ~s{data-placement="top"}) == 2
 
     assert html =~
              ~s{class="toaster w-80 max-w-[calc(100vw-2rem)] top-4 bottom-auto right-4 left-auto"}
@@ -227,7 +228,9 @@ defmodule BasecoatPhoenix.CoreComponentsTest do
              ~s{class="toaster w-80 max-w-[calc(100vw-2rem)] bottom-4 top-auto left-4 right-auto"}
 
     assert render.("bottom left") =~ ~s{data-align="start"}
+    refute render.("bottom left") =~ "data-placement"
     assert render.("top left") =~ "top-4 bottom-auto"
+    assert render.("top left") =~ ~s{data-placement="top"}
     assert render.("bottom right") =~ "bottom-4 top-auto"
     assert render.("bottom right") =~ ~s{data-align="end"}
   end
