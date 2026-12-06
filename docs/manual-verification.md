@@ -395,6 +395,10 @@ installer already wires `priv/basecoat/basecoat_live.js` through
   leaves toward that edge on auto-dismiss, not down through the page.
 - `position="bottom left"` moves it and its motion back to the bottom edge.
 - `duration={-1}` keeps a flash open until it is clicked.
+- Flash the same message twice: the second toast appears. Let the first one
+  auto-dismiss, then repeat the action.
+- Dismiss by click, close button, and swipe; each clears the server flash, so a
+  later `put_flash` with the same text shows again.
 
 ## Carousel
 

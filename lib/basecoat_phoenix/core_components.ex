@@ -82,6 +82,11 @@ defmodule BasecoatPhoenix.CoreComponents do
   `position` picks the corner (`"top right"` by default). Top placement uses
   the shipped `flash.css` so the toast enters from and leaves toward the top
   edge; Basecoat's own toaster is bottom-anchored.
+
+  Basecoat removes the toast from the DOM on dismissal, so the `BasecoatFlash`
+  hook clears the server flash at the same time. Without that, re-flashing the
+  same message would render an identical container and LiveView would patch
+  nothing.
   """
   attr(:id, :string, doc: "the optional id of flash container")
   attr(:flash, :map, default: %{}, doc: "the map of flash messages to display")
@@ -122,6 +127,8 @@ defmodule BasecoatPhoenix.CoreComponents do
         @horizontal == "left" && "left-4 right-auto"
       ]}
       data-align={(@horizontal == "left" && "start") || "end"}
+      data-flash-kind={@kind}
+      phx-hook="BasecoatFlash"
       role="list"
       aria-label="Notifications"
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind})}

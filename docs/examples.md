@@ -1106,6 +1106,30 @@ Categories: `success`, `info`, `warning`, `error`, `loading`. An error toast get
 
 Attrs: `bc_toaster` — `align` (start, center, end), `class`, `inner_block` slot; `bc_toast` — `category` (success, info, warning, error, loading), `duration`, `title`, `description`, `close_button` (default true), `class`, `icon` slot, `footer` slot, `inner_block` slot.
 
+## Flash
+
+`<.flash>` from `BasecoatPhoenix.CoreComponents` renders the Phoenix flash as a
+Basecoat toast. Render one per kind in the layout:
+
+```heex
+<.flash kind={:info} flash={@flash} />
+<.flash kind={:error} flash={@flash} />
+```
+
+Top right is the default. `position` picks the corner:
+
+```heex
+<.flash kind={:info} flash={@flash} position="bottom left" />
+```
+
+`duration` is milliseconds, defaulting to 3000 for info and 5000 for error.
+`-1` keeps the toast open until it is dismissed. Clicking, swiping, or letting
+it auto-dismiss clears the server flash, so the same message shows again when
+it is flashed a second time.
+
+Attrs: `kind` (info, error), `flash`, `title`, `id`, `duration`, `position`
+(top right, top left, bottom right, bottom left).
+
 ## Carousel
 
 ```heex

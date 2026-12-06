@@ -300,6 +300,24 @@ export const BasecoatState = {
   },
 };
 
+// Basecoat removes a dismissed toast from the DOM, but the server still holds
+// the flash. Re-flashing the same message then renders an identical <ol> and
+// LiveView patches nothing. Clear the server copy once the last toast is gone,
+// so the next flash is a real change and mounts a fresh toast.
+export const BasecoatFlash = {
+  mounted() {
+    this._observer = new MutationObserver(() => {
+      if (this.el.querySelector(".toast")) return;
+      this.pushEvent("lv:clear-flash", { key: this.el.dataset.flashKind });
+    });
+    this._observer.observe(this.el, { childList: true });
+  },
+
+  destroyed() {
+    this._observer?.disconnect();
+  },
+};
+
 const CHART_KEYS = [
   "data-chart-data",
   "data-chart-series",
@@ -433,7 +451,7 @@ const handleChange = (event) => {
   if (input) input.dispatchEvent(new Event("change", { bubbles: true }));
 };
 
-export const BasecoatHooks = { BasecoatState, BasecoatChart };
+export const BasecoatHooks = { BasecoatState, BasecoatChart, BasecoatFlash };
 
 if (typeof document !== "undefined") {
   applyStoredSkin();

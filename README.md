@@ -314,6 +314,22 @@ The toaster is a single fixed `#toaster`, so toasts reach it from nested
 LiveViews too. `:action` and `:cancel` accept `:label` and `:href` only; no
 `onclick` is emitted.
 
+## Flash
+
+`<.flash>` from `BasecoatPhoenix.CoreComponents` renders the Phoenix flash as a
+Basecoat toast:
+
+```heex
+<.flash kind={:info} flash={@flash} />
+<.flash kind={:error} flash={@flash} />
+```
+
+Top right is the default; `position` takes `"top right"`, `"top left"`,
+`"bottom right"`, or `"bottom left"`. `duration` is milliseconds and defaults to
+3000 for info and 5000 for error; `-1` keeps the toast open until it is
+dismissed. Dismissing clears the server flash, so the same message can be
+flashed again.
+
 ## Verification
 
 `mix test` covers component markup, installer behavior, and the client helpers.

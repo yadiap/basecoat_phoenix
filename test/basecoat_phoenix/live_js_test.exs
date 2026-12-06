@@ -6,12 +6,23 @@ defmodule BasecoatPhoenix.LiveJsTest do
     %{js: File.read!(path)}
   end
 
-  test "exports the two hooks", %{js: js} do
+  test "exports the hooks", %{js: js} do
     assert js =~ "export const BasecoatHooks"
     assert js =~ "BasecoatState"
     assert js =~ "BasecoatChart"
+    assert js =~ "BasecoatFlash"
     refute js =~ "BasecoatRange"
     refute js =~ "BasecoatToaster"
+  end
+
+  # Basecoat removes a dismissed toast from the DOM while the server still holds
+  # the flash, so the same message would never re-render.
+  # shortcut: this guards the source string, not the browser behavior; move to
+  # a browser or jsdom test if the project gains a JS test harness.
+  test "the flash hook clears the server flash after the last toast leaves", %{js: js} do
+    assert js =~ ~s{new MutationObserver}
+    assert js =~ ~s{pushEvent("lv:clear-flash"}
+    assert js =~ ~s{this.el.dataset.flashKind}
   end
 
   test "wires Basecoat actions and the toast window listener", %{js: js} do
