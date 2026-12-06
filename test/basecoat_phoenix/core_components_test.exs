@@ -185,7 +185,12 @@ defmodule BasecoatPhoenix.CoreComponentsTest do
     html = shape(:flash_demo, %{flash: %{"info" => "Saved", "error" => "Boom"}})
 
     assert count(html, ~s{<ol}) == 2
-    assert count(html, ~s{class="toast"}) == 2
+    assert count(html, ~s{class="toast top-0 bottom-auto"}) == 2
+
+    assert html =~
+             ~s{class="toaster w-80 max-w-[calc(100vw-2rem)] top-4 bottom-auto right-4 left-auto"}
+
+    assert html =~ ~s{data-align="end"}
     assert html =~ ~s{data-category="info"}
     assert html =~ ~s{data-category="error"}
     assert html =~ ~s{data-duration="3000"}
@@ -207,6 +212,24 @@ defmodule BasecoatPhoenix.CoreComponentsTest do
       })
 
     assert html =~ ~s{data-duration="-1"}
+  end
+
+  test "flash position picks the corner" do
+    render = fn position ->
+      render_component(&CoreComponents.flash/1, %{
+        kind: :info,
+        flash: %{"info" => "Saved"},
+        position: position
+      })
+    end
+
+    assert render.("bottom left") =~
+             ~s{class="toaster w-80 max-w-[calc(100vw-2rem)] bottom-4 top-auto left-4 right-auto"}
+
+    assert render.("bottom left") =~ ~s{data-align="start"}
+    assert render.("top left") =~ "top-4 bottom-auto"
+    assert render.("bottom right") =~ "bottom-4 top-auto"
+    assert render.("bottom right") =~ ~s{data-align="end"}
   end
 
   test "icon still emits heroicons classes" do

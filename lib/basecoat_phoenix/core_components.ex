@@ -88,6 +88,12 @@ defmodule BasecoatPhoenix.CoreComponents do
     doc: "milliseconds before dismissal; `-1` keeps it open"
   )
 
+  attr(:position, :string,
+    default: "top right",
+    values: ["top right", "top left", "bottom right", "bottom left"],
+    doc: "corner of the viewport that holds the flash"
+  )
+
   attr(:rest, :global, doc: "the arbitrary HTML attributes to add to the flash container")
 
   slot(:inner_block, doc: "the optional inner block that renders the flash message")
@@ -95,18 +101,33 @@ defmodule BasecoatPhoenix.CoreComponents do
   def flash(assigns) do
     assigns = assign_new(assigns, :id, fn -> "flash-#{assigns.kind}" end)
     assigns = assign(assigns, :duration, assigns.duration || default_duration(assigns.kind))
+    [vertical, horizontal] = String.split(assigns.position)
+    assigns = assign(assigns, :vertical, vertical)
+    assigns = assign(assigns, :horizontal, horizontal)
 
     ~H"""
     <ol
       :if={msg = render_slot(@inner_block) || Phoenix.Flash.get(@flash, @kind)}
       id={@id}
-      class="toaster"
+      class={[
+        "toaster w-80 max-w-[calc(100vw-2rem)]",
+        @vertical == "top" && "top-4 bottom-auto",
+        @vertical == "bottom" && "bottom-4 top-auto",
+        @horizontal == "right" && "right-4 left-auto",
+        @horizontal == "left" && "left-4 right-auto"
+      ]}
+      data-align={(@horizontal == "left" && "start") || "end"}
       role="list"
       aria-label="Notifications"
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       {@rest}
     >
-      <.bc_toast category={to_string(@kind)} title={@title} duration={@duration}>
+      <.bc_toast
+        category={to_string(@kind)}
+        title={@title}
+        duration={@duration}
+        class={(@vertical == "top" && "top-0 bottom-auto") || nil}
+      >
         <:icon>
           <svg
             :if={@kind == :error}
