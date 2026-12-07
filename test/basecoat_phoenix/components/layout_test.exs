@@ -47,6 +47,14 @@ defmodule BasecoatPhoenix.Components.LayoutFixture do
     """
   end
 
+  def item_list_row(assigns) do
+    ~H"""
+    <.bc_item_group>
+      <.bc_item as="li">Body</.bc_item>
+    </.bc_item_group>
+    """
+  end
+
   def empty(assigns) do
     ~H"""
     <.bc_empty>
@@ -132,7 +140,7 @@ defmodule BasecoatPhoenix.Components.LayoutTest do
         <h3>Basic Item</h3>
         <p>A simple item with title and description.</p>
       </section>
-      <aside>Action</aside>
+      <div>Action</div>
     </article>
     """)
   end
@@ -150,8 +158,15 @@ defmodule BasecoatPhoenix.Components.LayoutTest do
     assert_markup(
       &BasecoatPhoenix.Components.LayoutFixture.item_group/1,
       %{},
-      ~S(<div role="list" class="item-group"><article class="item">Body</article></div>)
+      ~S(<ul role="list" class="item-group"><article class="item">Body</article></ul>)
     )
+  end
+
+  test "bc_item renders as li inside a native group" do
+    html =
+      render(&BasecoatPhoenix.Components.LayoutFixture.item_list_row/1, %{})
+
+    assert one(html, "ul[role=list].item-group > li.item")
   end
 
   test "bc_item_header and bc_item_footer render the full-width regions" do

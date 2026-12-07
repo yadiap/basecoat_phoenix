@@ -2,12 +2,14 @@ defmodule BasecoatPhoenix.Components.Item do
   @moduledoc """
   Basecoat item: a display row with media, content, actions, header, and footer.
 
-  Renders `<article class="item">` or, with `href`, `<a class="item">`.
+  Renders `<article class="item">`, `<a class="item">` with `href`, or any
+  element named by `as` (e.g. `as="li"` inside a `bc_item_group`).
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
   attr(:href, :string, default: nil)
+  attr(:as, :string, default: "article")
   attr(:variant, :string, default: nil)
   attr(:size, :string, default: nil)
   attr(:class, :string, default: nil)
@@ -24,15 +26,16 @@ defmodule BasecoatPhoenix.Components.Item do
       data-size={@size}
       {@rest}
     >{render_slot(@inner_block)}</a>
-    <article
+    <.dynamic_tag
       :if={!@href}
+      tag_name={@as}
       class={classes(["item", @class])}
       data-variant={@variant}
       data-size={@size}
       {@rest}
     >
       {render_slot(@inner_block)}
-    </article>
+    </.dynamic_tag>
     """
   end
 
@@ -42,9 +45,9 @@ defmodule BasecoatPhoenix.Components.Item do
 
   def bc_item_group(assigns) do
     ~H"""
-    <div role="list" class={classes(["item-group", @class])} {@rest}>
+    <ul role="list" class={classes(["item-group", @class])} {@rest}>
       {render_slot(@inner_block)}
-    </div>
+    </ul>
     """
   end
 
@@ -90,7 +93,7 @@ defmodule BasecoatPhoenix.Components.Item do
 
   def bc_item_actions(assigns) do
     ~H"""
-    <aside {@rest}>{render_slot(@inner_block)}</aside>
+    <div {@rest}>{render_slot(@inner_block)}</div>
     """
   end
 

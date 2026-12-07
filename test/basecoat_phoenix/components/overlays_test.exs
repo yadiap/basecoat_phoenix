@@ -6,6 +6,8 @@ defmodule BasecoatPhoenix.Components.OverlaysFixture do
   import BasecoatPhoenix.Components.Drawer
   import BasecoatPhoenix.Components.Sheet
   import BasecoatPhoenix.Components.Popover
+  import BasecoatPhoenix.Components.HoverCard
+  import BasecoatPhoenix.Components.Resizable
   import BasecoatPhoenix.Components.Toast
   import BasecoatPhoenix.Components.Carousel
 
@@ -70,6 +72,42 @@ defmodule BasecoatPhoenix.Components.OverlaysFixture do
         </header>
       </.bc_popover_content>
     </.bc_popover>
+    """
+  end
+
+  def hover_card(assigns) do
+    ~H"""
+    <.bc_hover_card class="w-fit">
+      <.bc_button variant="link">Hover Here</.bc_button>
+      <.bc_hover_card_content side="top" class="w-64">
+        <div class="font-semibold">Basecoat</div>
+        <div>shadcn/ui components for any web stack.</div>
+      </.bc_hover_card_content>
+    </.bc_hover_card>
+    """
+  end
+
+  def resizable(assigns) do
+    ~H"""
+    <.bc_resizable id="ws-group" size={25} class="rounded-lg border" style="height: 200px">
+      <.bc_resizable_panel id="ws-one">One</.bc_resizable_panel>
+      <.bc_resizable_separator controls="ws-one" label="One" />
+      <.bc_resizable_panel>Two</.bc_resizable_panel>
+    </.bc_resizable>
+    """
+  end
+
+  def resizable_stacked(assigns) do
+    ~H"""
+    <.bc_resizable id="ws-stacked">
+      <.bc_resizable_panel id="ws-header">Header</.bc_resizable_panel>
+      <.bc_resizable_separator
+        controls="ws-header"
+        labelledby="ws-header-label"
+        orientation="horizontal"
+      />
+      <.bc_resizable_panel>Content</.bc_resizable_panel>
+    </.bc_resizable>
     """
   end
 
@@ -146,7 +184,7 @@ defmodule BasecoatPhoenix.Components.OverlaysTest do
     refute attr(dialog, "data-size")
   end
 
-  test "bc_drawer renders a sided dialog with article sections" do
+  test "bc_drawer renders a sided dialog with div sections" do
     html = render(&F.drawer/1, %{})
 
     assert attr(one(html, "button.btn"), "data-basecoat-dialog-open") == "move-goal"
@@ -155,11 +193,11 @@ defmodule BasecoatPhoenix.Components.OverlaysTest do
     assert attr(dialog, "data-side") == "right"
     assert attr(dialog, "phx-hook") == "BasecoatState"
 
-    article = one(dialog, "article")
-    assert text(one(article, "header > h2#move-goal-title")) == "Move Goal"
-    assert text(one(article, "header > p#move-goal-description")) == "Set your daily goal."
-    assert text(one(article, "section")) |> String.trim() == "Body"
-    assert text(one(article, "footer")) |> String.trim() == "Submit"
+    surface = one(dialog, "dialog > div")
+    assert text(one(surface, "header > h2#move-goal-title")) == "Move Goal"
+    assert text(one(surface, "header > p#move-goal-description")) == "Set your daily goal."
+    assert text(one(surface, "section")) |> String.trim() == "Body"
+    assert text(one(surface, "footer")) |> String.trim() == "Submit"
   end
 
   test "bc_drawer rejects an unknown side" do
@@ -180,9 +218,9 @@ defmodule BasecoatPhoenix.Components.OverlaysTest do
     dialog = one(html, "dialog.sheet#edit-profile")
     assert attr(dialog, "data-side") == "right"
     assert attr(dialog, "phx-hook") == "BasecoatState"
-    assert one(dialog, "article > header > h2#edit-profile-title")
-    assert one(dialog, "article > section")
-    assert one(dialog, "article > footer")
+    assert one(dialog, "dialog > div > header > h2#edit-profile-title")
+    assert one(dialog, "dialog > div > section")
+    assert one(dialog, "dialog > div > footer")
   end
 
   test "bc_popover renders the wrapper, trigger, and positioned content" do
@@ -201,6 +239,59 @@ defmodule BasecoatPhoenix.Components.OverlaysTest do
     assert attr(content, "data-align") == "center"
     assert classes(content) == ["w-72"]
     assert text(one(content, "header > h4")) == "Dimensions"
+  end
+
+  test "bc_hover_card is a CSS-only wrapper around a trigger and preview" do
+    html = render(&BasecoatPhoenix.Components.OverlaysFixture.hover_card/1, %{})
+
+    root = one(html, "div.hover-card")
+    assert classes(root) == ["hover-card", "w-fit"]
+    refute attr(root, "phx-hook")
+
+    assert one(root, "button.btn")
+
+    preview = one(root, "div[data-popover]")
+    assert attr(preview, "data-side") == "top"
+    assert classes(preview) == ["w-64"]
+    assert text(one(preview, "div.font-semibold")) == "Basecoat"
+  end
+
+  test "bc_resizable merges the starting size with the caller's style" do
+    html = render(&BasecoatPhoenix.Components.OverlaysFixture.resizable/1, %{})
+
+    root = one(html, "div.resizable")
+    assert attr(root, "id") == "ws-group"
+    assert attr(root, "phx-hook") == "BasecoatState"
+    assert classes(root) == ["resizable", "rounded-lg", "border"]
+    assert attr(root, "style") == "--resizable-size: 25; height: 200px"
+
+    panel = one(root, "div#ws-one")
+    assert text(panel) |> String.trim() == "One"
+
+    separator = one(root, "div[role=separator]")
+    assert attr(separator, "aria-label") == "One"
+    assert attr(separator, "aria-controls") == "ws-one"
+    refute attr(separator, "aria-orientation")
+
+    assert length(Floki.find(root, "div.resizable > *")) == 3
+  end
+
+  test "bc_resizable_separator stacks panels with a horizontal orientation" do
+    html = render(&BasecoatPhoenix.Components.OverlaysFixture.resizable_stacked/1, %{})
+
+    separator = one(html, "div[role=separator]")
+    assert attr(separator, "aria-labelledby") == "ws-header-label"
+    assert attr(separator, "aria-controls") == "ws-header"
+    assert attr(separator, "aria-orientation") == "horizontal"
+  end
+
+  test "bc_resizable rejects an unknown orientation" do
+    assert_raise ArgumentError, ~r/unknown resizable orientation/, fn ->
+      render_component(&BasecoatPhoenix.Components.Resizable.bc_resizable_separator/1, %{
+        controls: "one",
+        orientation: "diagonal"
+      })
+    end
   end
 
   test "bc_toaster renders the fixed toaster container" do

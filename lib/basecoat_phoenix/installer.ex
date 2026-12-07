@@ -137,8 +137,16 @@ defmodule BasecoatPhoenix.Installer do
   defp copies(style, opts, vendor) do
     priv = to_string(:code.priv_dir(:basecoat_phoenix)) |> Path.join("basecoat")
 
+    # The style entry imports ./basecoat-base.css and ./styles/<style>.css;
+    # those relative imports resolve inside the vendor directory, so the whole
+    # source tree ships with it.
     [
-      {Path.join(priv, "basecoat-#{style}.bundle.css"), Path.join(vendor, "basecoat.css")},
+      {Path.join(priv, "basecoat-#{style}.css"), Path.join(vendor, "basecoat.css")},
+      {Path.join(priv, "basecoat-base.css"), Path.join(vendor, "basecoat-base.css")},
+      {Path.join(priv, "basecoat-components.css"), Path.join(vendor, "basecoat-components.css")},
+      {Path.join(priv, "base"), Path.join(vendor, "base")},
+      {Path.join(priv, "components"), Path.join(vendor, "components")},
+      {Path.join(priv, "styles"), Path.join(vendor, "styles")},
       {Path.join(priv, "flash.css"), Path.join(vendor, "flash.css")},
       {Path.join(priv, "skins.css"), Path.join(vendor, "skins.css")},
       {Path.join(priv, "all.min.js"), Path.join(vendor, "basecoat.js")},
@@ -154,13 +162,28 @@ defmodule BasecoatPhoenix.Installer do
           {Path.join(priv, "chart.min.js"), Path.join(vendor, "chart.js")}
         ],
         else: []
+      ) ++
+      if(opts[:datepicker],
+        do: [
+          {Path.join(priv, "flatpickr.min.js"), Path.join(vendor, "flatpickr.js")},
+          {Path.join(priv, "date-picker.min.js"), Path.join(vendor, "date-picker.js")}
+        ],
+        else: []
       )
   end
 
   defp copy_asset(source, target, messages, dry_run) do
     unless dry_run do
       File.mkdir_p!(Path.dirname(target))
-      File.cp!(source, target)
+
+      if File.dir?(source) do
+        # Replace, so a re-run after an upstream version bump does not leave
+        # files the new version dropped behind.
+        File.rm_rf!(target)
+        File.cp_r!(source, target)
+      else
+        File.cp!(source, target)
+      end
     end
 
     ["wrote: #{target}" | messages]
@@ -303,9 +326,25 @@ defmodule BasecoatPhoenix.Installer do
             []
           end
 
-        imports =
-          [~s|import "#{basecoat_js}";|] ++
-            chart_imports ++ [~s|import {BasecoatHooks} from "#{live_js}";|]
+        # Flatpickr must evaluate before the Basecoat runtime; date-picker.js
+        # registers the Calendar components after the runtime is up.
+        datepicker_imports =
+          if opts[:datepicker] do
+            flatpickr = relative(Path.join(vendor, "flatpickr.js"), js_dir)
+            date_picker = relative(Path.join(vendor, "date-picker.js"), js_dir)
+            {~s|import "#{flatpickr}";|, ~s|import "#{date_picker}";|}
+          end
+
+        core_imports =
+          case datepicker_imports do
+            {flatpickr, date_picker} ->
+              [flatpickr, ~s|import "#{basecoat_js}";|, date_picker]
+
+            nil ->
+              [~s|import "#{basecoat_js}";|]
+          end
+
+        imports = core_imports ++ chart_imports ++ [~s|import {BasecoatHooks} from "#{live_js}";|]
 
         # Insert only what is missing, so a later `--chart` run adds its imports.
         missing = Enum.reject(imports, &String.contains?(js, &1))

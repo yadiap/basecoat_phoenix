@@ -19,6 +19,8 @@ defmodule Mix.Tasks.Basecoat.Install do
     * `--typeset` - also copy `typeset.css` and import it
     * `--chart` - also copy Chart.js and Basecoat's chart script, and import
       both
+    * `--datepicker` - also copy Flatpickr and Basecoat's date-picker helper,
+      and import both (required by Calendar and Date Picker)
     * `--dry-run` - report the changes without writing anything
     * `--core-components` - path to `core_components.ex` (defaults to
       `lib/*_web/components/core_components.ex`)
@@ -35,6 +37,7 @@ defmodule Mix.Tasks.Basecoat.Install do
     dry_run: :boolean,
     typeset: :boolean,
     chart: :boolean,
+    datepicker: :boolean,
     style: :string,
     assets_path: :string,
     css: :string,

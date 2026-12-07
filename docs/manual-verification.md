@@ -408,13 +408,70 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 - Touch and trackpad scrolling work without JavaScript.
 - Slides added or removed later keep the buttons in sync.
 
+## Context Menu
+
+- Right-click the target; the panel opens at the pointer.
+- Shift+F10 and the Menu key open it beside the target and focus it.
+- Arrow keys move between items; Escape closes and returns focus to the target.
+- A disabled item cannot be clicked or focused.
+- Radio items in separate groups are independent.
+- An open menu survives an unrelated LiveView update.
+
+## Menubar
+
+- One Tab stop moves across the triggers; Left and Right move between them and
+  switch an open panel.
+- Down or Enter opens a panel and focuses its first item; Escape closes.
+- Hovering another trigger while one is open switches menus.
+- `align="end"` flips a panel near the opposite viewport edge.
+- A checkbox or radio item updates its indicator when clicked.
+
+## Navigation Menu
+
+- Hover or click opens a dropdown panel; Escape closes it and returns focus.
+- Left and Right move between visible top-level items.
+- Enter, Space, or Down on a trigger opens the panel and focuses its first link.
+- An open panel survives an unrelated LiveView update.
+
+## Resizable
+
+- Drag the separator; the panels resize and `aria-valuenow` tracks the split.
+- Keyboard: focus the separator, arrow keys move it five points, Home and End
+  reach the configured limits.
+- `size` applies before JavaScript loads; with no JS the panels keep it.
+- `aria-valuemin`/`aria-valuemax` on the separator clamp the drag.
+- `orientation="horizontal"` stacks the panels.
+
+## Hover Card
+
+- Hovering the trigger opens the preview after about 200ms; it closes about
+  150ms after the pointer leaves.
+- Keyboard focus opens it immediately; Escape or blur closes it.
+- No JavaScript is involved; confirm with scripts blocked that hover still
+  shows the card.
+
+## Calendar and Date Picker
+
+Run `mix basecoat.install --datepicker` first; without Flatpickr and the
+date-picker script the markup renders but nothing initializes.
+
+- Selecting a day fills the hidden input and fires `input` and `change`; the
+  enclosing form submits the value.
+- A form reset restores the calendar and date picker to their initial value.
+- The date picker trigger opens the popup; picking a date closes it unless
+  `stay_open` is set.
+- With `end_name`, an unfinished range submits an empty end date.
+- `month_selector="dropdown"` swaps the month header for a select.
+- Tabbing out of an open calendar closes the popup.
+
 ## Cross-cutting checks
 
-### All 15 Basecoat controllers
+### All 19 Basecoat controllers
 
 Confirm each controller initializes and behaves in a real browser: accordion,
-carousel, chart, code block, combobox, command, drawer, dropdown menu, input
-OTP, popover, range, select, sidebar, tabs, toast.
+carousel, chart, code block, combobox, command, context menu, drawer,
+dropdown menu, input OTP, menubar, navigation menu, popover, range, resizable,
+select, sidebar, tabs, toast.
 
 ### Patch preservation
 

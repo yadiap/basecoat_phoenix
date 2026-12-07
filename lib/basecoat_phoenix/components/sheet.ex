@@ -35,7 +35,7 @@ defmodule BasecoatPhoenix.Components.Sheet do
       phx-hook="BasecoatState"
       {@rest}
     >
-      <article>
+      <div>
         <header>
           <h2 id={"#{@id}-title"}>{@title}</h2>
           <p :if={@description} id={"#{@id}-description"}>{@description}</p>
@@ -67,7 +67,7 @@ defmodule BasecoatPhoenix.Components.Sheet do
             <path d="M18 6 6 18" /><path d="m6 6 12 12" />
           </svg>
         </button>
-      </article>
+      </div>
     </dialog>
     """
   end

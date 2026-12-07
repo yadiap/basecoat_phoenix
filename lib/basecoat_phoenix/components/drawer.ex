@@ -1,6 +1,6 @@
 defmodule BasecoatPhoenix.Components.Drawer do
   @moduledoc """
-  Basecoat drawer: a native `<dialog class="drawer">` with an `<article>`
+  Basecoat drawer: a native `<dialog class="drawer">` with a `<div>`
   surface. `side` picks the viewport edge; leave it unset for the default
   bottom drawer.
 
@@ -37,14 +37,14 @@ defmodule BasecoatPhoenix.Components.Drawer do
       phx-hook="BasecoatState"
       {@rest}
     >
-      <article>
+      <div>
         <header>
           <h2 id={"#{@id}-title"}>{@title}</h2>
           <p :if={@description} id={"#{@id}-description"}>{@description}</p>
         </header>
         <section :if={@inner_block != []}>{render_slot(@inner_block)}</section>
         <footer :if={@footer != []}>{render_slot(@footer)}</footer>
-      </article>
+      </div>
     </dialog>
     """
   end

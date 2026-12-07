@@ -256,7 +256,7 @@ Attrs: `bc_alert` — `variant` (destructive), `icon` slot, `class`; `bc_alert_t
 
 ```heex
 <.bc_item_group>
-  <.bc_item>
+  <.bc_item as="li">
     <.bc_item_media>
       <.bc_avatar><.bc_avatar_fallback>AL</.bc_avatar_fallback></.bc_avatar>
     </.bc_item_media>
@@ -288,9 +288,14 @@ Attrs: `bc_alert` — `variant` (destructive), `icon` slot, `class`; `bc_alert_t
 </.bc_item>
 ```
 
-`href` renders an `<a>` instead of an `<article>`. Variants: `outline` and `muted`; sizes: `sm` and `xs`. `bc_item_title` renders `h3` by default.
+`bc_item_group` renders `<ul role="list" class="item-group">`; give each row `as="li"`.
+A linked row inside a group wraps the anchor in a list item so the row keeps its
+list role: `<.bc_item_group><li><.bc_item href="...">…</.bc_item></li></.bc_item_group>`.
+Standalone items render `<article class="item">`; `href` renders `<a class="item">` instead.
+Variants: `outline` and `muted`; sizes: `sm` and `xs`. `bc_item_title` renders `h3` by
+default, and `bc_item_actions` renders a `<div>`.
 
-Attrs: `bc_item` — `href`, `variant` (outline, muted), `size` (sm, xs), `class`; `bc_item_title` — `as` (default `"h3"`); the other helpers take `class`.
+Attrs: `bc_item` — `href`, `as` (default `"article"`), `variant` (outline, muted), `size` (sm, xs), `class`; `bc_item_title` — `as` (default `"h3"`); the other helpers take `class`.
 
 ## Empty
 
@@ -850,6 +855,81 @@ The menu opens under the trigger by default. When open it takes focus, typing ju
 
 Attrs: `bc_dropdown_menu` — `id` (required); `bc_dropdown_menu_trigger` — `id` (required), `variant` (default outline), `size` (default, sm, lg, icon, icon-xs, icon-sm, icon-lg); `bc_dropdown_menu_content` — `id` (required), `side` (top, bottom, left, right), `align` (start, center, end); `bc_dropdown_menu_group` — `id`, `label`; `bc_dropdown_menu_label` — `id`; `bc_dropdown_menu_item` — `disabled`, `variant` (destructive); `bc_dropdown_menu_checkbox_item`, `bc_dropdown_menu_radio_item` — `checked`, `disabled`; `bc_dropdown_menu_shortcut` — `class`. All take `class`.
 
+## Context menu
+
+```heex
+<.bc_context_menu id="canvas">
+  <.bc_context_menu_target id="canvas" class="flex h-40 items-center justify-center rounded-xl border border-dashed">
+    Right click here
+  </.bc_context_menu_target>
+  <.bc_context_menu_content id="canvas" class="w-40">
+    <.bc_context_menu_group>
+      <.bc_context_menu_item>
+        <span>Back</span>
+        <.bc_context_menu_shortcut>⌘[</.bc_context_menu_shortcut>
+      </.bc_context_menu_item>
+      <.bc_context_menu_item disabled>Forward</.bc_context_menu_item>
+    </.bc_context_menu_group>
+    <.bc_context_menu_separator />
+    <.bc_context_menu_group id="canvas-people" label="People">
+      <.bc_context_menu_checkbox_item checked>Show Bookmarks Bar</.bc_context_menu_checkbox_item>
+      <.bc_context_menu_radio_item checked>Andy</.bc_context_menu_radio_item>
+      <.bc_context_menu_item variant="destructive" data-inset phx-click="delete">Delete</.bc_context_menu_item>
+    </.bc_context_menu_group>
+  </.bc_context_menu_content>
+</.bc_context_menu>
+```
+
+The menu opens at the pointer on right-click, or beside the target on Shift+F10 and the Menu key. It is a native `popover="manual"` panel: it takes focus, arrow keys move between items, and Escape closes it and returns focus to the target. Radio items in separate groups are independent. `data-inset` on an item (via `{@rest}`) aligns its label with checkbox and radio labels.
+
+Attrs: `bc_context_menu` — `id` (required), `class`; `bc_context_menu_target` — `id` (required), `class`; `bc_context_menu_content` — `id` (required), `class`; `bc_context_menu_group` — `id`, `label`; `bc_context_menu_item` — `disabled`, `variant` (destructive); `bc_context_menu_checkbox_item`, `bc_context_menu_radio_item` — `checked`, `disabled`; `bc_context_menu_separator`, `bc_context_menu_shortcut` — `class`. All take `class`.
+
+## Menubar
+
+```heex
+<.bc_menubar id="app-menu" label="Application menu">
+  <.bc_menubar_item id="file" label="File">
+    <.bc_menubar_item_action>
+      <span>New Tab</span>
+      <.bc_menubar_shortcut>⌘T</.bc_menubar_shortcut>
+    </.bc_menubar_item_action>
+    <.bc_menubar_separator />
+    <.bc_menubar_item_action disabled>Print…</.bc_menubar_item_action>
+  </.bc_menubar_item>
+  <.bc_menubar_item id="view" label="View" align="end" class="w-44">
+    <.bc_menubar_item_checkbox checked>Full URLs</.bc_menubar_item_checkbox>
+    <.bc_menubar_item_radio checked>Light</.bc_menubar_item_radio>
+  </.bc_menubar_item>
+</.bc_menubar>
+```
+
+A row of application menus with a single Tab stop. The runtime manages trigger tab stops, expanded state, and panel `inert`; Left and Right move between triggers and switch an open panel, and hover switches menus once one is open. Nested submenus are not supported. Panels align to the start of their trigger by default; `align="end"` flips a panel near the opposite edge. `class` on `bc_menubar_item` sizes the panel.
+
+Attrs: `bc_menubar` — `id` (required), `label` (required), `class`; `bc_menubar_item` — `id` (required), `label` (required), `align` (end), `class`; `bc_menubar_item_action` — `disabled`, `variant` (destructive); `bc_menubar_item_checkbox`, `bc_menubar_item_radio` — `checked`, `disabled`; `bc_menubar_separator`, `bc_menubar_shortcut` — `class`. All take `class`.
+
+## Navigation menu
+
+```heex
+<.bc_navigation_menu id="main-nav" label="Main navigation">
+  <.bc_navigation_menu_list>
+    <.bc_navigation_menu_item controls="nav-docs">Documentation</.bc_navigation_menu_item>
+    <.bc_navigation_menu_link href="/about">About</.bc_navigation_menu_link>
+  </.bc_navigation_menu_list>
+  <.bc_navigation_menu_content align="center">
+    <.bc_navigation_menu_panel id="nav-docs" class="w-64">
+      <.bc_navigation_menu_panel_link href="/introduction">
+        Introduction
+        <p>Re-usable components built with Tailwind CSS.</p>
+      </.bc_navigation_menu_panel_link>
+    </.bc_navigation_menu_panel>
+  </.bc_navigation_menu_content>
+</.bc_navigation_menu>
+```
+
+Dropdowns open on hover or click; Left and Right move between visible top-level items, and Enter, Space, or Down opens a panel and focuses its first link. Each trigger's `controls` is the id of one list inside the shared `bc_navigation_menu_content` panel. `align` on the content (`start`, `center`, `end`) aligns it with the navigation. Panel links may carry a `<p>` description after the link text. One level of dropdown links is supported.
+
+Attrs: `bc_navigation_menu` — `id` (required), `label` (required), `class`; `bc_navigation_menu_list`, `bc_navigation_menu_content`, `bc_navigation_menu_panel`, `bc_navigation_menu_panel_link` — `class`; `bc_navigation_menu_item` — `controls` (required), `class`; `bc_navigation_menu_link` — `href` (required), `class`; `bc_navigation_menu_content` — `align` (start, center, end); `bc_navigation_menu_panel` — `id` (required). All take `class`.
+
 ## Command
 
 ```heex
@@ -1056,6 +1136,40 @@ Attrs: `bc_sheet` — `id` (required), `title` (required), `description`, `side`
 Inline-positioned relative to the wrapper. `side` and `align` control placement; the trigger takes the button `variant` and `size` values.
 
 Attrs: `bc_popover` — `id` (required), `class`; `bc_popover_trigger` — `id` (required), `variant` (default outline), `size` (default, sm, lg, icon, icon-xs, icon-sm, icon-lg); `bc_popover_content` — `id` (required), `side` (top, bottom, left, right), `align` (start, center, end), `class`.
+
+## Hover card
+
+```heex
+<.bc_hover_card class="w-fit">
+  <.bc_button variant="link">Hover Here</.bc_button>
+  <.bc_hover_card_content side="top" class="w-64">
+    <div class="font-semibold">Basecoat</div>
+    <div>shadcn/ui components for any web stack, built with Tailwind CSS.</div>
+  </.bc_hover_card_content>
+</.bc_hover_card>
+```
+
+CSS-only: no JavaScript, no hook. The preview opens after 200ms on hover and immediately on keyboard focus, and closes after 150ms; override the timing with Tailwind `delay-*` utilities. `side` is `top`, `right`, `bottom`, `left`, `inline-start`, or `inline-end` (default bottom); `align` is `start`, `center`, or `end`. Use `bc_hover_card` inside running text as a raw `<span class="hover-card">` wrapper when you need inline flow.
+
+Attrs: `bc_hover_card` — `id`, `class`; `bc_hover_card_content` — `id`, `side`, `align`, `class`.
+
+## Resizable
+
+```heex
+<.bc_resizable id="workspace" size={25} class="rounded-lg border" style="height: 200px">
+  <.bc_resizable_panel id="one">
+    <div class="flex h-full items-center justify-center p-6">One</div>
+  </.bc_resizable_panel>
+  <.bc_resizable_separator controls="one" label="One" />
+  <.bc_resizable_panel>
+    <div class="flex h-full items-center justify-center p-6">Two</div>
+  </.bc_resizable_panel>
+</.bc_resizable>
+```
+
+Two panels separated by a handle you can drag or adjust with the keyboard. The runtime makes the separator focusable and updates `aria-valuenow`; arrow keys move it five percentage points, and Home and End reach the configured limits. `size` sets the primary panel's starting percentage and applies before JavaScript loads; the default is 50. Limit resizing with `aria-valuemin` and `aria-valuemax` on the separator (via `{@rest}`). `orientation="horizontal"` on the separator stacks the panels; a vertical separator (the default) divides side-by-side panels. Either panel may contain another resizable group.
+
+Attrs: `bc_resizable` — `id` (required), `size` (0-100), `class`; `bc_resizable_panel` — `id`, `class`; `bc_resizable_separator` — `controls` (required), `label`, `labelledby`, `orientation` (horizontal), `class`.
 
 ## Toast
 
@@ -1337,6 +1451,34 @@ Multi-select with a clear button and custom empty text:
 Same option shape and hidden-input encoding as `bc_select`, with a text input that filters the list as you type.
 
 Attrs: `id` (required), `name`, `field`, `options`, `value`, `multiple`, `format` (object), `placeholder`, `clear`, `empty` (default `"No items found."`), `class`.
+
+### Calendar
+
+```heex
+<.bc_calendar id="trip" name="trip" class="rounded-lg border" />
+
+<.bc_calendar id="archive" name="archive" month_selector="dropdown" locale="fr" />
+```
+
+A keyboard-accessible day grid built on Flatpickr. Requires Flatpickr and Basecoat's date-picker script; the installer vendors both with `mix basecoat.install --datepicker`. Without them the markup renders but no calendar initializes. `name` makes the hidden value input submit; selecting a day fires `input` and `change` on it, so the calendar behaves like any other field. `month_selector` is `static` (default) or `dropdown`; `locale` picks a Flatpickr locale. Options that need JavaScript — range mode, default dates, disabled dates — are set by calling `basecoat.calendar(root, options)` yourself.
+
+Attrs: `id` (required), `name`, `value`, `locale`, `month_selector` (static, dropdown), `class`.
+
+### Date picker
+
+```heex
+<.bc_date_picker id="pick" name="pick" />
+
+<.bc_date_picker id="basic" name="basic" label="Date" stay_open />
+
+<.bc_date_picker id="range" name="range-start" end_name="range-end" label="Date range" />
+
+<.bc_date_picker id="subscription" name="subscription" label="Subscription date" text format="F d, Y" />
+```
+
+A date or date range chosen from a calendar in a popover. Same Flatpickr requirement as `bc_calendar`. The hidden date input submits and validates like any other field; its initial `value` is the reset default. `label` renders the field layout with a labelled trigger and keeps the essential control full-width; `stay_open` keeps the popup open after a selection. `end_name` adds a second input in start/end order for a range and centers the popup; an unfinished range submits an empty end date. `format` is a Flatpickr format token shown on the trigger; `text` swaps the trigger for a text editor in an input group and requires `format`. Ids derive as `ID-value`, `ID-trigger`, and `ID-popup`.
+
+Attrs: `bc_date_picker` — `id` (required), `name` (required), `value`, `end_name`, `end_value`, `label`, `placeholder` (default `"Pick a date"`), `format`, `text`, `text_value`, `stay_open`, `class`.
 
 ### Checkbox
 

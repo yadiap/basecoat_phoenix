@@ -37,6 +37,8 @@ defmodule BasecoatPhoenix.Components do
       import BasecoatPhoenix.Components.InputOtp
       import BasecoatPhoenix.Components.Slider
       import BasecoatPhoenix.Components.Combobox
+      import BasecoatPhoenix.Components.Calendar
+      import BasecoatPhoenix.Components.DatePicker
       import BasecoatPhoenix.Components.Item
       import BasecoatPhoenix.Components.Empty
       import BasecoatPhoenix.Components.Collapsible
@@ -54,13 +56,18 @@ defmodule BasecoatPhoenix.Components do
       import BasecoatPhoenix.Components.Breadcrumb
       import BasecoatPhoenix.Components.Pagination
       import BasecoatPhoenix.Components.Tabs
+      import BasecoatPhoenix.Components.Resizable
       import BasecoatPhoenix.Components.DropdownMenu
+      import BasecoatPhoenix.Components.ContextMenu
+      import BasecoatPhoenix.Components.Menubar
+      import BasecoatPhoenix.Components.NavigationMenu
       import BasecoatPhoenix.Components.Command
       import BasecoatPhoenix.Components.ThemeSwitcher
       import BasecoatPhoenix.Components.AlertDialog
       import BasecoatPhoenix.Components.Drawer
       import BasecoatPhoenix.Components.Sheet
       import BasecoatPhoenix.Components.Popover
+      import BasecoatPhoenix.Components.HoverCard
       import BasecoatPhoenix.Components.Toast
       import BasecoatPhoenix.Components.Carousel
     end

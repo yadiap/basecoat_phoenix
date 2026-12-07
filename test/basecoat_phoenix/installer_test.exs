@@ -140,9 +140,56 @@ defmodule BasecoatPhoenix.InstallerTest do
   test "dark mode uses the html.dark contract", ctx do
     assert {:ok, _} = install(ctx)
 
-    basecoat = File.read!(Path.join(ctx.assets, "vendor/basecoat/basecoat.css"))
-    assert basecoat =~ "html.dark"
+    base = File.read!(Path.join(ctx.assets, "vendor/basecoat/base/base.css"))
+    assert base =~ "html.dark"
     refute File.read!(ctx.css_path) =~ "[data-theme=dark]"
+  end
+
+  test "ships the split source tree the style entry imports", ctx do
+    assert {:ok, _} = install(ctx)
+
+    vendor = Path.join(ctx.assets, "vendor/basecoat")
+
+    assert File.read!(Path.join(vendor, "basecoat.css")) =~
+             ~s|@import "./basecoat-base.css";|
+
+    assert File.read!(Path.join(vendor, "basecoat-base.css")) =~
+             ~s|@import "./base/base.css";|
+
+    assert File.exists?(Path.join(vendor, "basecoat-components.css"))
+    assert File.exists?(Path.join(vendor, "base/base.css"))
+    assert File.exists?(Path.join(vendor, "components/dialog.css"))
+    assert File.exists?(Path.join(vendor, "styles/vega.css"))
+    assert File.exists?(Path.join(vendor, "styles/shared/calendar.css"))
+  end
+
+  test "datepicker vendors Flatpickr and the date-picker helper, and imports both", ctx do
+    assert {:ok, _} = install(ctx, datepicker: true)
+
+    vendor = Path.join(ctx.assets, "vendor/basecoat")
+    assert File.exists?(Path.join(vendor, "flatpickr.js"))
+    assert File.exists?(Path.join(vendor, "date-picker.js"))
+
+    js = File.read!(ctx.js_path)
+
+    # Flatpickr before the runtime, the helper after it.
+    assert js =~
+             ~s|import "../vendor/basecoat/flatpickr.js";\nimport "../vendor/basecoat/basecoat.js";|
+
+    assert js =~
+             ~s|import "../vendor/basecoat/basecoat.js";\nimport "../vendor/basecoat/date-picker.js";|
+  end
+
+  test "a later datepicker run adds the imports a first run left out", ctx do
+    assert {:ok, _} = install(ctx)
+    refute File.read!(ctx.js_path) =~ ~s|import "../vendor/basecoat/date-picker.js";|
+
+    assert {:ok, _} = install(ctx, datepicker: true)
+
+    js = File.read!(ctx.js_path)
+    assert js =~ ~s|import "../vendor/basecoat/flatpickr.js";|
+    assert js =~ ~s|import "../vendor/basecoat/date-picker.js";|
+    assert length(String.split(js, "BasecoatHooks} from")) == 2
   end
 
   test "running twice produces identical CSS and JS", ctx do

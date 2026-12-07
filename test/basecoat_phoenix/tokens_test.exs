@@ -25,7 +25,7 @@ defmodule BasecoatPhoenix.TokensTest do
   @bridged_tokens ~w(font-serif destructive-foreground)
 
   test "every shadcn token is mapped to a Tailwind color" do
-    css = File.read!(bundle())
+    css = File.read!(base())
 
     missing =
       Enum.reject(@shadcn_tokens, fn token ->
@@ -55,7 +55,7 @@ defmodule BasecoatPhoenix.TokensTest do
   end
 
   test "the shadcn token set is defined in both light and dark" do
-    css = File.read!(bundle())
+    css = File.read!(base())
 
     [light, dark] =
       Regex.run(~r/:root \{(.*?)\n\}\n\n\.dark \{(.*?)\n\}/s, css, capture: :all_but_first)
@@ -66,8 +66,10 @@ defmodule BasecoatPhoenix.TokensTest do
     end
   end
 
-  defp bundle do
-    Path.join([:code.priv_dir(:basecoat_phoenix), "basecoat", "basecoat-vega.bundle.css"])
+  # Since the split-source layout, tokens live in base/base.css, not in the
+  # per-style entry.
+  defp base do
+    Path.join([:code.priv_dir(:basecoat_phoenix), "basecoat", "base", "base.css"])
   end
 
   defp theme_template do

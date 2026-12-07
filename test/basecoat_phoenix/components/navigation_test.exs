@@ -5,6 +5,9 @@ defmodule BasecoatPhoenix.Components.NavigationFixture do
   import BasecoatPhoenix.Components.Pagination
   import BasecoatPhoenix.Components.Tabs
   import BasecoatPhoenix.Components.DropdownMenu
+  import BasecoatPhoenix.Components.ContextMenu
+  import BasecoatPhoenix.Components.Menubar
+  import BasecoatPhoenix.Components.NavigationMenu
   import BasecoatPhoenix.Components.Command
   import BasecoatPhoenix.Components.ThemeSwitcher
 
@@ -125,6 +128,66 @@ defmodule BasecoatPhoenix.Components.NavigationFixture do
         </.bc_command_list>
       </.bc_command>
     </.bc_command_dialog>
+    """
+  end
+
+  def context_menu(assigns) do
+    ~H"""
+    <.bc_context_menu id="canvas-menu">
+      <.bc_context_menu_target id="canvas-menu" class="rounded-xl border border-dashed">
+        Right click here
+      </.bc_context_menu_target>
+      <.bc_context_menu_content id="canvas-menu" class="w-40">
+        <.bc_context_menu_group>
+          <.bc_context_menu_item>
+            <span>Back</span>
+            <.bc_context_menu_shortcut>⌘[</.bc_context_menu_shortcut>
+          </.bc_context_menu_item>
+          <.bc_context_menu_item disabled>Forward</.bc_context_menu_item>
+        </.bc_context_menu_group>
+        <.bc_context_menu_separator />
+        <.bc_context_menu_group id="canvas-menu-people" label="People">
+          <.bc_context_menu_checkbox_item checked>Show Bookmarks Bar</.bc_context_menu_checkbox_item>
+          <.bc_context_menu_radio_item checked>Andy</.bc_context_menu_radio_item>
+          <.bc_context_menu_item variant="destructive" data-inset>Delete</.bc_context_menu_item>
+        </.bc_context_menu_group>
+      </.bc_context_menu_content>
+    </.bc_context_menu>
+    """
+  end
+
+  def menubar(assigns) do
+    ~H"""
+    <.bc_menubar id="mb-bar" label="Application menu" class="w-72">
+      <.bc_menubar_item id="mb-file" label="File">
+        <.bc_menubar_item_action>
+          <span>New Tab</span>
+          <.bc_menubar_shortcut>⌘T</.bc_menubar_shortcut>
+        </.bc_menubar_item_action>
+        <.bc_menubar_separator />
+        <.bc_menubar_item_action disabled>Print…</.bc_menubar_item_action>
+      </.bc_menubar_item>
+      <.bc_menubar_item id="mb-view" label="View" align="end" class="w-44">
+        <.bc_menubar_item_checkbox checked>Full URLs</.bc_menubar_item_checkbox>
+        <.bc_menubar_item_radio>Light</.bc_menubar_item_radio>
+      </.bc_menubar_item>
+    </.bc_menubar>
+    """
+  end
+
+  def navigation_menu(assigns) do
+    ~H"""
+    <.bc_navigation_menu id="nav-main" label="Main navigation">
+      <.bc_navigation_menu_list>
+        <.bc_navigation_menu_item controls="nav-docs">Documentation</.bc_navigation_menu_item>
+        <.bc_navigation_menu_link href="/about">About</.bc_navigation_menu_link>
+      </.bc_navigation_menu_list>
+      <.bc_navigation_menu_content align="center">
+        <.bc_navigation_menu_panel id="nav-docs" class="w-64">
+          <.bc_navigation_menu_panel_link href="/introduction">Introduction</.bc_navigation_menu_panel_link>
+        </.bc_navigation_menu_panel>
+      </.bc_navigation_menu_content>
+    </.bc_navigation_menu>
     """
   end
 
@@ -261,6 +324,123 @@ defmodule BasecoatPhoenix.Components.NavigationTest do
 
     assert one(menu, "hr[role=separator]")
     assert attr(one(menu, "div[role=menuitem][aria-disabled=true]"), "aria-disabled") == "true"
+  end
+
+  test "bc_context_menu renders the target, native popover menu, and items" do
+    html = render(&BasecoatPhoenix.Components.NavigationFixture.context_menu/1, %{})
+
+    root = one(html, "div.context-menu#canvas-menu")
+    assert attr(root, "phx-hook") == "BasecoatState"
+
+    target = one(root, "div#canvas-menu-target")
+    assert attr(target, "tabindex") == "0"
+    assert attr(target, "aria-controls") == "canvas-menu-menu"
+    assert classes(target) == ["rounded-xl", "border", "border-dashed"]
+
+    menu = one(root, "div#canvas-menu-menu[role=menu]")
+    assert attr(menu, "aria-labelledby") == "canvas-menu-target"
+    assert attr(menu, "popover") == "manual"
+    assert attr(menu, "hidden")
+    assert classes(menu) == ["w-40"]
+
+    group = one(menu, "div[role=group]")
+    refute attr(group, "aria-labelledby")
+
+    item = one(group, "div[role=menuitem]")
+    assert text(one(item, "span")) == "Back"
+    assert text(one(item, "kbd")) == "⌘["
+    assert attr(one(group, "div[role=menuitem][aria-disabled=true]"), "aria-disabled") == "true"
+
+    assert one(menu, "hr[role=separator]")
+
+    labelled =
+      one(menu, "div[role=group]#canvas-menu-people-label") ||
+        one(menu, "div[role=group][aria-labelledby=canvas-menu-people]")
+
+    assert attr(labelled, "aria-labelledby") == "canvas-menu-people"
+
+    group_label = one(menu, "div[data-group-label]#canvas-menu-people")
+    assert attr(group_label, "aria-hidden") == "true"
+    assert text(group_label) |> String.trim() == "People"
+
+    checkbox = one(menu, "div[role=menuitemcheckbox]")
+    assert attr(checkbox, "aria-checked") == "true"
+    assert one(checkbox, "span[data-indicator][aria-hidden=true] svg")
+
+    radio = one(menu, "div[role=menuitemradio]")
+    assert attr(radio, "aria-checked") == "true"
+    assert one(radio, "span[data-indicator] svg")
+
+    destructive = one(menu, "div[role=menuitem][data-variant=destructive]")
+    assert attr(destructive, "data-inset")
+  end
+
+  test "bc_menubar renders the bar, triggers, and inert panels" do
+    html = render(&BasecoatPhoenix.Components.NavigationFixture.menubar/1, %{})
+
+    bar = one(html, "div.menubar[role=menubar]")
+    assert attr(bar, "id") == "mb-bar"
+    assert attr(bar, "aria-label") == "Application menu"
+    assert classes(bar) == ["menubar", "w-72"]
+    assert attr(bar, "phx-hook") == "BasecoatState"
+
+    wrapper = one(bar, "div[role=none]")
+    trigger = one(wrapper, "button[role=menuitem]#mb-file")
+    assert attr(trigger, "type") == "button"
+    assert attr(trigger, "aria-haspopup") == "menu"
+    assert attr(trigger, "aria-expanded") == "false"
+    assert attr(trigger, "aria-controls") == "mb-file-menu"
+    assert text(trigger) |> String.trim() == "File"
+
+    panel = one(wrapper, "div#mb-file-menu[role=menu]")
+    assert attr(panel, "aria-labelledby") == "mb-file"
+    assert attr(panel, "data-popover")
+    assert attr(panel, "aria-hidden") == "true"
+    assert attr(panel, "inert")
+
+    item = one(panel, "div[role=menuitem]")
+    assert text(one(item, "span")) == "New Tab"
+    assert text(one(item, "kbd")) == "⌘T"
+    assert one(panel, "hr[role=separator]")
+    assert attr(one(panel, "div[role=menuitem][aria-disabled=true]"), "aria-disabled") == "true"
+
+    second = one(bar, "div[role=none]:nth-child(2)")
+    aligned = one(second, "div#mb-view-menu[data-align=end]")
+    assert attr(aligned, "aria-hidden") == "true"
+    assert classes(aligned) == ["w-44"]
+    assert attr(one(aligned, "div[role=menuitemcheckbox]"), "aria-checked") == "true"
+    assert attr(one(aligned, "div[role=menuitemradio]"), "aria-checked") == "false"
+  end
+
+  test "bc_navigation_menu renders the landmark, triggers, links, and panels" do
+    html = render(&BasecoatPhoenix.Components.NavigationFixture.navigation_menu/1, %{})
+
+    nav = one(html, "nav.navigation-menu")
+    assert attr(nav, "id") == "nav-main"
+    assert attr(nav, "aria-label") == "Main navigation"
+    assert attr(nav, "phx-hook") == "BasecoatState"
+
+    list = one(nav, "ul")
+    trigger = one(list, "li > button[aria-controls=nav-docs]")
+    assert attr(trigger, "type") == "button"
+    assert attr(trigger, "aria-expanded") == "false"
+    assert text(trigger) =~ "Documentation"
+    assert one(trigger, "svg[aria-hidden=true]")
+
+    assert attr(one(list, "li > a"), "href") == "/about"
+    assert text(one(list, "li > a")) |> String.trim() == "About"
+
+    content = one(nav, "div[data-popover]")
+    assert attr(content, "data-align") == "center"
+    assert attr(content, "aria-hidden") == "true"
+
+    panel = one(content, "ul#nav-docs")
+    assert attr(panel, "aria-hidden") == "true"
+    assert classes(panel) == ["w-64"]
+
+    link = one(panel, "li > a")
+    assert attr(link, "href") == "/introduction"
+    assert text(link) |> String.trim() == "Introduction"
   end
 
   test "bc_command renders the search header, menu, groups, and items" do

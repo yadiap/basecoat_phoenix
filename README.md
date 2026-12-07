@@ -3,7 +3,7 @@
 [Basecoat](https://basecoatui.com) components for Phoenix LiveView, as `bc_*`
 function components with upstream markup, ARIA, and `data-*` attributes intact.
 
-Basecoat 1.3.0 is vendored under `priv/basecoat/`. Installation needs no npm and
+Basecoat 1.4.1 is vendored under `priv/basecoat/`. Installation needs no npm and
 no network.
 
 Source: <https://github.com/yadiap/basecoat_phoenix>. Not published on Hex.
@@ -25,7 +25,7 @@ Add the dependency to `mix.exs`:
 defp deps do
   [
     # ...
-    {:basecoat_phoenix, git: "https://github.com/yadiap/basecoat_phoenix.git", tag: "v0.6.1"}
+    {:basecoat_phoenix, git: "https://github.com/yadiap/basecoat_phoenix.git", tag: "v0.7.0"}
   ]
 end
 ```
@@ -85,8 +85,10 @@ carries over the Gettext backend, and saves the original as
 
 Options: `--style luma|lyra|maia|mira|nova|rhea|sera|vega` (default `vega`),
 `--typeset` (also copy `typeset.css`), `--chart` (also copy and load Chart.js),
-`--dry-run`, `--core-components` (path override for the drop-in target), and
-the path overrides `--assets-path`, `--css`, `--js`, `--source-path`.
+`--datepicker` (also copy Flatpickr and Basecoat's date-picker script for
+`bc_calendar` and `bc_date_picker`), `--dry-run`, `--core-components` (path
+override for the drop-in target), and the path overrides `--assets-path`,
+`--css`, `--js`, `--source-path`.
 
 ## Use
 
@@ -201,7 +203,7 @@ and add its import.
 
 ## Components
 
-51 upstream components, plus one convenience helper (`bc_spinner`, which
+58 upstream components, plus one convenience helper (`bc_spinner`, which
 upstream documents as having no dedicated component). Every subcomponent uses
 the `bc_` prefix, so nothing collides with Phoenix's `core_components`.
 

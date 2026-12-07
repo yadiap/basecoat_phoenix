@@ -12,6 +12,8 @@ defmodule BasecoatPhoenix.Components.FormControlsFixture do
   import BasecoatPhoenix.Components.Toggle
   import BasecoatPhoenix.Components.ToggleGroup
   import BasecoatPhoenix.Components.InputGroup
+  import BasecoatPhoenix.Components.Calendar
+  import BasecoatPhoenix.Components.DatePicker
 
   def input(assigns) do
     ~H"""
@@ -116,6 +118,56 @@ defmodule BasecoatPhoenix.Components.FormControlsFixture do
       <.bc_input_group_addon align="start" aria-hidden="true">Icon</.bc_input_group_addon>
       <.bc_input_group_button label="Clear">Clear</.bc_input_group_button>
     </.bc_input_group>
+    """
+  end
+
+  def calendar(assigns) do
+    ~H"""
+    <.bc_calendar
+      id="trip"
+      name="trip"
+      value="2026-05-01"
+      month_selector="dropdown"
+      class="rounded-lg border"
+    />
+    """
+  end
+
+  def date_picker(assigns) do
+    ~H"""
+    <.bc_date_picker id="pick" name="pick" placeholder="Pick a date" format="F J, Y" />
+    """
+  end
+
+  def date_picker_field(assigns) do
+    ~H"""
+    <.bc_date_picker id="basic" name="basic" label="Date" stay_open />
+    """
+  end
+
+  def date_picker_range(assigns) do
+    ~H"""
+    <.bc_date_picker
+      id="range"
+      name="range-start"
+      end_name="range-end"
+      label="Date Picker Range"
+      value="2026-01-20"
+      end_value="2026-02-09"
+    />
+    """
+  end
+
+  def date_picker_text(assigns) do
+    ~H"""
+    <.bc_date_picker
+      id="subscription"
+      name="subscription"
+      label="Subscription Date"
+      text
+      format="F d, Y"
+      text_value="June 01, 2025"
+    />
     """
   end
 end
@@ -644,5 +696,137 @@ defmodule BasecoatPhoenix.Components.FormControlsTest do
     assert attr(one(html, "input[type=hidden]"), "name") == "order[framework]"
     assert attr(one(html, "input[type=hidden]"), "value") == "Remix"
     assert attr(one(html, "input[role=combobox]"), "value") == "Remix"
+  end
+
+  test "bc_calendar renders the Flatpickr host with a hidden value input" do
+    html = render(&BasecoatPhoenix.Components.FormControlsFixture.calendar/1, %{})
+
+    root = one(html, "div.calendar#trip")
+    assert attr(root, "phx-hook") == "BasecoatState"
+    assert classes(root) == ["calendar", "rounded-lg", "border"]
+
+    input = one(root, "input[hidden]")
+    assert attr(input, "name") == "trip"
+    assert attr(input, "value") == "2026-05-01"
+    assert attr(input, "data-month-selector-type") == "dropdown"
+    refute attr(input, "data-locale")
+  end
+
+  test "bc_date_picker renders the trigger, popup, and nested calendar" do
+    html = render(&BasecoatPhoenix.Components.FormControlsFixture.date_picker/1, %{})
+
+    root = one(html, "div.date-picker")
+    assert attr(root, "id") == "pick"
+    assert attr(root, "phx-hook") == "BasecoatState"
+    refute attr(root, "data-stay-open")
+
+    value = one(root, "input[type=date]#pick-value")
+    assert attr(value, "name") == "pick"
+    assert attr(value, "hidden")
+
+    trigger = one(root, "button#pick-trigger")
+    assert attr(trigger, "type") == "button"
+    assert attr(trigger, "data-variant") == "outline"
+    assert attr(trigger, "aria-haspopup") == "dialog"
+    assert attr(trigger, "aria-controls") == "pick-popup"
+    assert attr(trigger, "aria-expanded") == "false"
+
+    assert classes(trigger) == [
+             "btn",
+             "w-full",
+             "font-normal",
+             "justify-between",
+             "data-empty:text-muted-foreground"
+           ]
+
+    span = one(trigger, "span")
+    assert attr(span, "data-date-format") == "F J, Y"
+    assert text(span) |> String.trim() == "Pick a date"
+    assert one(trigger, "svg[aria-hidden=true]")
+
+    popup = one(root, "div#pick-popup[data-popover]")
+    assert attr(popup, "role") == "dialog"
+    assert attr(popup, "aria-label") == "Pick a date"
+    assert attr(popup, "aria-hidden") == "true"
+    assert classes(popup) == ["w-max", "max-w-[min(90vw,40rem)]", "p-0"]
+    refute attr(popup, "data-align")
+
+    assert one(popup, "div.calendar > input[hidden]")
+  end
+
+  test "bc_date_picker label adds the field layout and keeps the popup open" do
+    html = render(&BasecoatPhoenix.Components.FormControlsFixture.date_picker_field/1, %{})
+
+    root = one(html, "div.date-picker.field")
+    assert attr(root, "data-stay-open")
+
+    assert text(one(root, "label[for=basic-trigger]")) |> String.trim() == "Date"
+
+    trigger = one(root, "button#basic-trigger")
+    assert attr(trigger, "aria-describedby") == "basic-selection"
+    assert classes(trigger) == ["btn", "w-full", "font-normal", "justify-start"]
+    refute one(trigger, "svg")
+
+    span = one(trigger, "span#basic-selection")
+    assert text(span) |> String.trim() == "Pick a date"
+  end
+
+  test "bc_date_picker end_name adds a second input and centers the popup" do
+    html = render(&BasecoatPhoenix.Components.FormControlsFixture.date_picker_range/1, %{})
+
+    root = one(html, "div.date-picker.field")
+
+    start = one(root, "input[type=date]#range-value")
+    assert attr(start, "name") == "range-start"
+    assert attr(start, "value") == "2026-01-20"
+
+    ending = one(root, "input[type=date]#range-end")
+    assert attr(ending, "name") == "range-end"
+    assert attr(ending, "value") == "2026-02-09"
+
+    trigger = one(root, "button#range-trigger")
+    assert one(trigger, "svg")
+
+    popup = one(root, "div#range-popup")
+    assert attr(popup, "data-align") == "center"
+    assert attr(popup, "aria-label") == "Date Picker Range"
+  end
+
+  test "bc_date_picker text mode swaps the trigger for an input-group editor" do
+    html = render(&BasecoatPhoenix.Components.FormControlsFixture.date_picker_text/1, %{})
+
+    root = one(html, "div.date-picker.field")
+
+    value = one(root, "input[type=date]#subscription-value")
+    assert attr(value, "hidden")
+
+    editor = one(root, "div.input-group > input[type=text]#subscription-text")
+    assert attr(editor, "data-date-format") == "F d, Y"
+    assert attr(editor, "value") == "June 01, 2025"
+    assert attr(editor, "placeholder") == "June 01, 2025"
+
+    popover = one(root, "div.input-group > .popover")
+    assert attr(popover, "data-align") == "end"
+
+    trigger = one(popover, "button#subscription-trigger")
+    assert attr(trigger, "data-variant") == "ghost"
+    assert attr(trigger, "data-size") == "icon-xs"
+    assert attr(trigger, "aria-label") == "Choose date"
+    assert one(trigger, "svg")
+
+    popup = one(popover, "div#subscription-popup")
+    assert attr(popup, "data-align") == "end"
+    assert one(popup, "div.calendar")
+    refute one(popup, "input")
+  end
+
+  test "bc_date_picker text mode requires a format" do
+    assert_raise ArgumentError, ~r/text mode requires format/, fn ->
+      render(&BasecoatPhoenix.Components.DatePicker.bc_date_picker/1, %{
+        id: "x",
+        name: "x",
+        text: true
+      })
+    end
   end
 end
