@@ -117,9 +117,13 @@ defmodule BasecoatPhoenix.CoreComponents do
     assigns = assign(assigns, :horizontal, horizontal)
 
     ~H"""
+    <%!-- phx-update="ignore": the runtime owns the toast children; without it
+         LiveView reconciliation strips data-toast-initialized and the CSS hides
+         the toast (translateY 150%). Same pattern as bc_toaster. --%>
     <ol
       :if={msg = render_slot(@inner_block) || Phoenix.Flash.get(@flash, @kind)}
       id={@id}
+      phx-update="ignore"
       class={[
         "toaster w-80 max-w-[calc(100vw-2rem)]",
         @vertical == "top" && "top-4 bottom-auto",

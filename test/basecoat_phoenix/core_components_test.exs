@@ -199,6 +199,7 @@ defmodule BasecoatPhoenix.CoreComponentsTest do
     assert html =~ ~s{role="status"}
     assert html =~ ~s{role="alert"}
     assert html =~ ~s{phx-hook="BasecoatFlash"}
+    assert html =~ ~s{phx-update="ignore"}
     assert html =~ ~s{data-flash-kind="info"}
     assert html =~ ~s{data-flash-kind="error"}
     assert html =~ "Saved"
