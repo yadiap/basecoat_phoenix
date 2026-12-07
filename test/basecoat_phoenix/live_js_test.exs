@@ -25,6 +25,15 @@ defmodule BasecoatPhoenix.LiveJsTest do
     assert js =~ ~s{this.el.dataset.flashKind}
   end
 
+  # Basecoat listens for dismissal on the registered #toaster only, so a click
+  # in the flash container must go through the toast's own close() to animate.
+  test "the flash hook dismisses through the toast's close()", %{js: js} do
+    assert js =~ ~s{event.target.closest(".toast")}
+    assert js =~ ~s{if (toast?.close) toast.close()}
+    assert js =~ ~s{this.el.addEventListener("click", this._onClick)}
+    assert js =~ ~s{this.el.removeEventListener("click", this._onClick)}
+  end
+
   test "wires Basecoat actions and the toast window listener", %{js: js} do
     for marker <-
           ~w(data-basecoat-dialog-open data-basecoat-dialog-close data-basecoat-drawer-open data-basecoat-drawer-close data-basecoat-sidebar-toggle data-basecoat-theme-toggle phx:basecoat_toast basecoat:toast),

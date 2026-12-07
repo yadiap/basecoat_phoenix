@@ -304,6 +304,11 @@ export const BasecoatState = {
 // the flash. Re-flashing the same message then renders an identical <ol> and
 // LiveView patches nothing. Clear the server copy once the last toast is gone,
 // so the next flash is a real change and mounts a fresh toast.
+//
+// Basecoat attaches its dismissal listeners to the registered #toaster only, so
+// the flash container has to drive the toast's own close(): that plays the exit
+// transition before removing the <li>. Clearing the flash on click instead
+// would drop the whole <ol> mid-animation.
 export const BasecoatFlash = {
   mounted() {
     this._observer = new MutationObserver(() => {
@@ -311,10 +316,20 @@ export const BasecoatFlash = {
       this.pushEvent("lv:clear-flash", { key: this.el.dataset.flashKind });
     });
     this._observer.observe(this.el, { childList: true });
+
+    this._onClick = (event) => {
+      const toast = event.target.closest(".toast");
+      // No Basecoat runtime means no close(): clear the flash so the server
+      // patch removes the container, as before.
+      if (toast?.close) toast.close();
+      else this.pushEvent("lv:clear-flash", { key: this.el.dataset.flashKind });
+    };
+    this.el.addEventListener("click", this._onClick);
   },
 
   destroyed() {
     this._observer?.disconnect();
+    this.el.removeEventListener("click", this._onClick);
   },
 };
 

@@ -1123,9 +1123,9 @@ Top right is the default. `position` picks the corner:
 ```
 
 `duration` is milliseconds, defaulting to 3000 for info and 5000 for error.
-`-1` keeps the toast open until it is dismissed. Clicking, swiping, or letting
-it auto-dismiss clears the server flash, so the same message shows again when
-it is flashed a second time.
+`-1` keeps the toast open until it is dismissed. Clicking the toast or letting
+it auto-dismiss animates it out toward its corner and clears the server flash,
+so the same message shows again when it is flashed a second time.
 
 Attrs: `kind` (info, error), `flash`, `title`, `id`, `duration`, `position`
 (top right, top left, bottom right, bottom left).

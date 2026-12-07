@@ -86,7 +86,8 @@ defmodule BasecoatPhoenix.CoreComponents do
   Basecoat removes the toast from the DOM on dismissal, so the `BasecoatFlash`
   hook clears the server flash at the same time. Without that, re-flashing the
   same message would render an identical container and LiveView would patch
-  nothing.
+  nothing. The hook also owns dismissal: a click plays Basecoat's exit
+  animation before the container is patched away.
   """
   attr(:id, :string, doc: "the optional id of flash container")
   attr(:flash, :map, default: %{}, doc: "the map of flash messages to display")
@@ -131,7 +132,6 @@ defmodule BasecoatPhoenix.CoreComponents do
       phx-hook="BasecoatFlash"
       role="list"
       aria-label="Notifications"
-      phx-click={JS.push("lv:clear-flash", value: %{key: @kind})}
       {@rest}
     >
       <.bc_toast
