@@ -22,8 +22,8 @@ defmodule BasecoatPhoenix.Components.Trace do
     """
   end
 
-  attr(:details, :boolean, default: false)
-  attr(:open, :boolean, default: false)
+  attr(:details, :boolean, default: false, doc: "The line is a summary that expands.")
+  attr(:open, :boolean, default: false, doc: "Start the item expanded.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -38,12 +38,12 @@ defmodule BasecoatPhoenix.Components.Trace do
     """
   end
 
-  attr(:as, :string, default: nil)
+  attr(:as, :string, default: nil, doc: "Tag for the line.")
   attr(:href, :string, default: nil)
-  attr(:meta, :string, default: nil)
+  attr(:meta, :string, default: nil, doc: "Text shown after the line.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
-  slot(:icon)
+  slot(:icon, doc: "Decorative SVG before the line.")
   slot(:inner_block, required: true)
 
   def bc_trace_line(assigns) do

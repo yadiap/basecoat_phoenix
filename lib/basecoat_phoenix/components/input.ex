@@ -8,14 +8,19 @@ defmodule BasecoatPhoenix.Components.Input do
 
   attr(:id, :string, default: nil)
   attr(:name, :string, default: nil)
-  attr(:type, :string, default: "text")
-  attr(:value, :any, default: nil)
-  attr(:placeholder, :string, default: nil)
-  attr(:field, :any, default: nil)
-  attr(:errors, :list, default: [])
-  attr(:invalid, :boolean, default: false)
-  attr(:describedby, :string, default: nil)
-  attr(:has_description, :boolean, default: false)
+  attr(:type, :string, default: "text", doc: "Native input type.")
+  attr(:value, :any, default: nil, doc: "Initial value.")
+  attr(:placeholder, :string, default: nil, doc: "Placeholder text.")
+  attr(:field, :any, default: nil, doc: "Ecto field; derives id, name, value, and invalid state.")
+  attr(:errors, :list, default: [], doc: "Error strings rendered by the helper path.")
+  attr(:invalid, :boolean, default: false, doc: "Set aria-invalid and the error styling.")
+  attr(:describedby, :string, default: nil, doc: "Ids of elements describing the control.")
+
+  attr(:has_description, :boolean,
+    default: false,
+    doc: "Point the control at a description with its own id."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 

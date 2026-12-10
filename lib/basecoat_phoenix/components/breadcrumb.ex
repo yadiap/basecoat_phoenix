@@ -5,7 +5,7 @@ defmodule BasecoatPhoenix.Components.Breadcrumb do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:label, :string, default: "Breadcrumb")
+  attr(:label, :string, default: "Breadcrumb", doc: "Accessible name for the landmark.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -36,7 +36,7 @@ defmodule BasecoatPhoenix.Components.Breadcrumb do
     """
   end
 
-  attr(:href, :string, required: true)
+  attr(:href, :string, required: true, doc: "Link target; required for links.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -46,7 +46,7 @@ defmodule BasecoatPhoenix.Components.Breadcrumb do
     """
   end
 
-  attr(:href, :string, default: nil)
+  attr(:href, :string, default: nil, doc: "Link target; required for links.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

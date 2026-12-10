@@ -21,14 +21,19 @@ defmodule BasecoatPhoenix.Components.Combobox do
 
   attr(:id, :string, required: true)
   attr(:name, :string, default: nil)
-  attr(:field, :any, default: nil)
-  attr(:options, :list, default: [])
-  attr(:value, :any, default: nil)
-  attr(:multiple, :boolean, default: false)
-  attr(:format, :string, default: nil)
-  attr(:placeholder, :string, default: nil)
-  attr(:clear, :boolean, default: false)
-  attr(:empty, :string, default: "No items found.")
+  attr(:field, :any, default: nil, doc: "Ecto field; derives id, name, value, and invalid state.")
+  attr(:options, :list, default: [], doc: "Flat list or one level of groups.")
+  attr(:value, :any, default: nil, doc: "Selected value; must match one of the options.")
+  attr(:multiple, :boolean, default: false, doc: "Allow more than one selection.")
+  attr(:format, :string, default: nil, doc: "Submit JSON objects with format: object.")
+  attr(:placeholder, :string, default: nil, doc: "Input placeholder text.")
+  attr(:clear, :boolean, default: false, doc: "Show a control that clears the selection.")
+
+  attr(:empty, :string,
+    default: "No items found.",
+    doc: "Text shown when nothing matches the query."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 
@@ -171,8 +176,8 @@ defmodule BasecoatPhoenix.Components.Combobox do
   defp selected_label(options, value, false), do: Options.value_label(value, options)
 
   attr(:id, :string, required: true)
-  attr(:placeholder, :string, default: nil)
-  attr(:value, :string, default: nil)
+  attr(:placeholder, :string, default: nil, doc: "Input placeholder text.")
+  attr(:value, :string, default: nil, doc: "Selected value; must match one of the options.")
 
   defp combobox_input(assigns) do
     ~H"""

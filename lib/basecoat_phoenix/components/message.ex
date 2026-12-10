@@ -6,8 +6,8 @@ defmodule BasecoatPhoenix.Components.Message do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:as, :string, default: "li")
-  attr(:align, :string, default: nil)
+  attr(:as, :string, default: "li", doc: "Row element; div renders a standalone message.")
+  attr(:align, :string, default: nil, doc: "Row alignment; use end for outgoing messages.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -25,7 +25,7 @@ defmodule BasecoatPhoenix.Components.Message do
     """
   end
 
-  attr(:label, :string, default: nil)
+  attr(:label, :string, default: nil, doc: "Accessible name for the group.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

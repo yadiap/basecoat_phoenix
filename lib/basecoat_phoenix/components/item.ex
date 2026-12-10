@@ -8,10 +8,10 @@ defmodule BasecoatPhoenix.Components.Item do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:href, :string, default: nil)
-  attr(:as, :string, default: "article")
-  attr(:variant, :string, default: nil)
-  attr(:size, :string, default: nil)
+  attr(:href, :string, default: nil, doc: "Render the row as a link.")
+  attr(:as, :string, default: "article", doc: "Root element for the row.")
+  attr(:variant, :string, default: nil, doc: "Upstream row style.")
+  attr(:size, :string, default: nil, doc: "Tighten the row with sm or xs.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -69,7 +69,7 @@ defmodule BasecoatPhoenix.Components.Item do
     """
   end
 
-  attr(:as, :string, default: "h3")
+  attr(:as, :string, default: "h3", doc: "Root element for the row.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

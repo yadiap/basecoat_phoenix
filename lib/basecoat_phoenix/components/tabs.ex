@@ -21,8 +21,13 @@ defmodule BasecoatPhoenix.Components.Tabs do
     """
   end
 
-  attr(:orientation, :string, default: "horizontal")
-  attr(:variant, :string, default: nil)
+  attr(:orientation, :string, default: "horizontal", doc: "Tab list direction.")
+
+  attr(:variant, :string,
+    default: nil,
+    doc: "Upstream tab list style; line is the documented one."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -42,8 +47,8 @@ defmodule BasecoatPhoenix.Components.Tabs do
   end
 
   attr(:id, :string, required: true)
-  attr(:panel, :string, required: true)
-  attr(:selected, :boolean, default: false)
+  attr(:panel, :string, required: true, doc: "Id of the panel this tab controls.")
+  attr(:selected, :boolean, default: false, doc: "This tab is the active one.")
   attr(:disabled, :boolean, default: false)
   attr(:class, :string, default: nil)
   attr(:rest, :global)
@@ -66,8 +71,8 @@ defmodule BasecoatPhoenix.Components.Tabs do
   end
 
   attr(:id, :string, required: true)
-  attr(:labelledby, :string, required: true)
-  attr(:hidden, :boolean, default: false)
+  attr(:labelledby, :string, required: true, doc: "Id of the tab this panel belongs to.")
+  attr(:hidden, :boolean, default: false, doc: "Remove the panel from the tab order.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

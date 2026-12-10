@@ -8,11 +8,16 @@ defmodule BasecoatPhoenix.Components.Dialog do
   attr(:id, :string, required: true)
   attr(:title, :string, required: true)
   attr(:description, :string, default: nil)
-  attr(:open, :boolean, default: false)
+
+  attr(:open, :boolean,
+    default: false,
+    doc: "Render the dialog open on mount; the client owns it afterwards."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block)
-  slot(:footer)
+  slot(:footer, doc: "Dialog actions, after the body content.")
 
   def bc_dialog(assigns) do
     ~H"""
@@ -64,7 +69,7 @@ defmodule BasecoatPhoenix.Components.Dialog do
     """
   end
 
-  attr(:dialog, :string, required: true)
+  attr(:dialog, :string, required: true, doc: "Id of the dialog this trigger opens.")
   attr(:variant, :string, default: "outline")
   attr(:class, :string, default: nil)
   attr(:rest, :global)

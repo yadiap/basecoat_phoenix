@@ -14,8 +14,13 @@ defmodule BasecoatPhoenix.Components.Drawer do
   attr(:id, :string, required: true)
   attr(:title, :string, required: true)
   attr(:description, :string, default: nil)
-  attr(:side, :string, default: nil)
-  attr(:open, :boolean, default: false)
+  attr(:side, :string, default: nil, doc: "Viewport edge the drawer slides in from.")
+
+  attr(:open, :boolean,
+    default: false,
+    doc: "Render the drawer open on mount; the client owns it afterwards."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:footer)
@@ -49,7 +54,7 @@ defmodule BasecoatPhoenix.Components.Drawer do
     """
   end
 
-  attr(:dialog, :string, required: true)
+  attr(:dialog, :string, required: true, doc: "Id of the drawer this trigger opens.")
   attr(:variant, :string, default: "outline")
   attr(:class, :string, default: nil)
   attr(:rest, :global)

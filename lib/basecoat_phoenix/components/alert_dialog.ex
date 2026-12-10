@@ -12,12 +12,17 @@ defmodule BasecoatPhoenix.Components.AlertDialog do
   attr(:id, :string, required: true)
   attr(:title, :string, required: true)
   attr(:description, :string, default: nil)
-  attr(:size, :string, default: nil)
-  attr(:open, :boolean, default: false)
+  attr(:size, :string, default: nil, doc: "Tighten the dialog padding with sm.")
+
+  attr(:open, :boolean,
+    default: false,
+    doc: "Render the dialog open on mount; the client owns it afterwards."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:figure)
-  slot(:footer)
+  slot(:footer, doc: "Actions the user must pick between.")
 
   def bc_alert_dialog(assigns) do
     ~H"""
@@ -43,7 +48,7 @@ defmodule BasecoatPhoenix.Components.AlertDialog do
     """
   end
 
-  attr(:dialog, :string, required: true)
+  attr(:dialog, :string, required: true, doc: "Id of the dialog this trigger opens.")
   attr(:variant, :string, default: "outline")
   attr(:class, :string, default: nil)
   attr(:rest, :global)

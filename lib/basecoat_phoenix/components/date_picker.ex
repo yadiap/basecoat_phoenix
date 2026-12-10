@@ -17,15 +17,25 @@ defmodule BasecoatPhoenix.Components.DatePicker do
 
   attr(:id, :string, required: true)
   attr(:name, :string, required: true)
-  attr(:value, :string, default: nil)
-  attr(:end_name, :string, default: nil)
-  attr(:end_value, :string, default: nil)
-  attr(:label, :string, default: nil)
-  attr(:placeholder, :string, default: "Pick a date")
-  attr(:format, :string, default: nil)
-  attr(:text, :boolean, default: false)
-  attr(:text_value, :string, default: nil)
-  attr(:stay_open, :boolean, default: false)
+
+  attr(:value, :string,
+    default: nil,
+    doc: "Initial date; see bc_calendar for the accepted format."
+  )
+
+  attr(:end_name, :string, default: nil, doc: "Name of the second field for a range.")
+  attr(:end_value, :string, default: nil, doc: "Initial end date for a range.")
+  attr(:label, :string, default: nil, doc: "Accessible name for the trigger.")
+  attr(:placeholder, :string, default: "Pick a date", doc: "Text shown before a date is picked.")
+  attr(:format, :string, default: nil, doc: "Flatpickr date format for the displayed value.")
+
+  attr(:text, :boolean,
+    default: false,
+    doc: "Render a plain text input instead of a calendar trigger."
+  )
+
+  attr(:text_value, :string, default: nil, doc: "Value used by the text input form.")
+  attr(:stay_open, :boolean, default: false, doc: "Keep the popup open after picking a date.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 

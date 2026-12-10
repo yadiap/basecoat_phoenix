@@ -44,8 +44,8 @@ defmodule BasecoatPhoenix.Components.DropdownMenu do
   end
 
   attr(:id, :string, required: true)
-  attr(:side, :string, default: nil)
-  attr(:align, :string, default: nil)
+  attr(:side, :string, default: nil, doc: "Placement relative to the trigger.")
+  attr(:align, :string, default: nil, doc: "Alignment relative to the trigger.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -105,7 +105,7 @@ defmodule BasecoatPhoenix.Components.DropdownMenu do
     """
   end
 
-  attr(:checked, :boolean, default: false)
+  attr(:checked, :boolean, default: false, doc: "Mark the item as selected.")
   attr(:disabled, :boolean, default: false)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -124,7 +124,7 @@ defmodule BasecoatPhoenix.Components.DropdownMenu do
     """
   end
 
-  attr(:checked, :boolean, default: false)
+  attr(:checked, :boolean, default: false, doc: "Mark the item as selected.")
   attr(:disabled, :boolean, default: false)
   attr(:rest, :global)
   slot(:inner_block, required: true)

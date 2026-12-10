@@ -31,10 +31,10 @@ defmodule BasecoatPhoenix.Components.Sidebar do
   @sides ~w(left right)
 
   attr(:id, :string, required: true)
-  attr(:side, :string, default: "left")
-  attr(:initial_open, :string, default: nil)
-  attr(:initial_mobile_open, :string, default: nil)
-  attr(:breakpoint, :any, default: nil)
+  attr(:side, :string, default: "left", doc: "Viewport edge the sidebar sits on.")
+  attr(:initial_open, :string, default: nil, doc: "Desktop state on mount.")
+  attr(:initial_mobile_open, :string, default: nil, doc: "Mobile state on mount.")
+  attr(:breakpoint, :any, default: nil, doc: "Width below which the sidebar behaves as mobile.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -61,7 +61,7 @@ defmodule BasecoatPhoenix.Components.Sidebar do
     """
   end
 
-  attr(:label, :string, default: nil)
+  attr(:label, :string, default: nil, doc: "Accessible name for the navigation.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -93,7 +93,7 @@ defmodule BasecoatPhoenix.Components.Sidebar do
   end
 
   attr(:id, :string, required: true)
-  attr(:label, :string, required: true)
+  attr(:label, :string, required: true, doc: "Accessible name for the navigation.")
   attr(:as, :string, default: "h3")
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -128,7 +128,7 @@ defmodule BasecoatPhoenix.Components.Sidebar do
   attr(:href, :string, default: nil)
   attr(:variant, :string, default: nil)
   attr(:size, :string, default: nil)
-  attr(:active, :boolean, default: false)
+  attr(:active, :boolean, default: false, doc: "Mark the link as the current page.")
   attr(:disabled, :boolean, default: false)
   attr(:class, :string, default: nil)
   attr(:rest, :global)
@@ -160,8 +160,8 @@ defmodule BasecoatPhoenix.Components.Sidebar do
   end
 
   attr(:id, :string, required: true)
-  attr(:label, :string, required: true)
-  attr(:open, :boolean, default: false)
+  attr(:label, :string, required: true, doc: "Accessible name for the navigation.")
+  attr(:open, :boolean, default: false, doc: "Start this menu expanded.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -183,7 +183,7 @@ defmodule BasecoatPhoenix.Components.Sidebar do
     """
   end
 
-  attr(:sidebar, :string, required: true)
+  attr(:sidebar, :string, required: true, doc: "Id of the sidebar this trigger toggles.")
   attr(:variant, :string, default: "outline")
   attr(:class, :string, default: nil)
   attr(:rest, :global)

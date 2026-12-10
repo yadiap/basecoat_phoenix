@@ -33,7 +33,7 @@ defmodule BasecoatPhoenix.Components.Empty do
     """
   end
 
-  attr(:as, :string, default: "h3")
+  attr(:as, :string, default: "h3", doc: "Tag for the title; h3 by default.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

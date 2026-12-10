@@ -6,8 +6,8 @@ defmodule BasecoatPhoenix.Components.ThemeSwitcher do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:label, :string, default: "Toggle dark mode")
-  attr(:side, :string, default: "bottom")
+  attr(:label, :string, default: "Toggle dark mode", doc: "Accessible name and tooltip text.")
+  attr(:side, :string, default: "bottom", doc: "Tooltip placement.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 

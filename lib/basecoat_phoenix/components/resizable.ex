@@ -10,7 +10,7 @@ defmodule BasecoatPhoenix.Components.Resizable do
   # The group. `size` is the primary panel's starting percentage (0-100) and
   # applies before JavaScript loads; it defaults to 50.
   attr(:id, :string, required: true)
-  attr(:size, :integer, default: nil)
+  attr(:size, :integer, default: nil, doc: "Initial size of the second panel, in percent.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -58,10 +58,15 @@ defmodule BasecoatPhoenix.Components.Resizable do
 
   # The handle between two panels. Name the primary panel with `label` or
   # `labelledby`; `aria-orientation="horizontal"` stacks the panels.
-  attr(:controls, :string, required: true)
-  attr(:label, :string, default: nil)
-  attr(:labelledby, :string, default: nil)
-  attr(:orientation, :string, default: nil)
+  attr(:controls, :string, required: true, doc: "Id of the panel this separator resizes.")
+  attr(:label, :string, default: nil, doc: "Accessible name for the separator.")
+
+  attr(:labelledby, :string,
+    default: nil,
+    doc: "Element that labels the separator instead of label."
+  )
+
+  attr(:orientation, :string, default: nil, doc: "Set the separator axis.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 

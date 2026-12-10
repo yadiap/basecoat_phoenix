@@ -9,11 +9,11 @@ defmodule BasecoatPhoenix.Components.ToggleGroup do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:legend, :string, required: true)
+  attr(:legend, :string, required: true, doc: "Legend for the group.")
   attr(:name, :string, default: nil)
-  attr(:options, :list, default: [])
-  attr(:value, :any, default: nil)
-  attr(:single, :boolean, default: false)
+  attr(:options, :list, default: [], doc: "Flat list or one level of groups.")
+  attr(:value, :any, default: nil, doc: "Submitted value for the group.")
+  attr(:single, :boolean, default: false, doc: "Render radios so only one value is submitted.")
   attr(:variant, :string, default: "outline")
   attr(:size, :string, default: nil)
   attr(:rest, :global)
@@ -50,7 +50,7 @@ defmodule BasecoatPhoenix.Components.ToggleGroup do
   end
 
   attr(:name, :string, required: true)
-  attr(:value, :string, required: true)
+  attr(:value, :string, required: true, doc: "Submitted value for the group.")
   attr(:type, :string, default: "checkbox")
   attr(:checked, :boolean, default: false)
   attr(:disabled, :boolean, default: false)

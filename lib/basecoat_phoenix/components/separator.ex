@@ -4,8 +4,8 @@ defmodule BasecoatPhoenix.Components.Separator do
   """
   use Phoenix.Component
 
-  attr(:orientation, :string, default: nil)
-  attr(:decorative, :boolean, default: false)
+  attr(:orientation, :string, default: nil, doc: "Rule direction.")
+  attr(:decorative, :boolean, default: false, doc: "Hide the rule from assistive technology.")
   attr(:rest, :global)
 
   def bc_separator(assigns) do

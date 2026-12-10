@@ -6,7 +6,11 @@ defmodule BasecoatPhoenix.Components.Alert do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:variant, :string, default: nil)
+  attr(:variant, :string,
+    default: nil,
+    doc: "Upstream alert style; only destructive is documented."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:icon)

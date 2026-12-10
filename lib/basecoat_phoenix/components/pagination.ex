@@ -46,7 +46,12 @@ defmodule BasecoatPhoenix.Components.Pagination do
   end
 
   attr(:href, :string, required: true)
-  attr(:current, :boolean, default: false)
+
+  attr(:current, :boolean,
+    default: false,
+    doc: "Mark the active page and give it the outline style."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

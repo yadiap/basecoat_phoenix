@@ -16,10 +16,15 @@ defmodule BasecoatPhoenix.Components.Calendar do
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
   attr(:id, :string, required: true)
-  attr(:name, :string, default: nil)
-  attr(:value, :string, default: nil)
-  attr(:locale, :string, default: nil)
-  attr(:month_selector, :string, default: nil)
+  attr(:name, :string, default: nil, doc: "Form field name; omit to render outside a form.")
+  attr(:value, :string, default: nil, doc: "Initial date as a string Flatpickr can parse.")
+  attr(:locale, :string, default: nil, doc: "Flatpickr locale code, for example en or de.")
+
+  attr(:month_selector, :string,
+    default: nil,
+    doc: "Swap the month header for a select with dropdown."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 

@@ -8,11 +8,11 @@ defmodule BasecoatPhoenix.Components.Marker do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:variant, :string, default: nil)
-  attr(:shimmer, :boolean, default: false)
+  attr(:variant, :string, default: nil, doc: "Separator draws rules; border draws a row border.")
+  attr(:shimmer, :boolean, default: false, doc: "Animate the text while the work is pending.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
-  slot(:icon)
+  slot(:icon, doc: "Decorative SVG before the text.")
   slot(:inner_block, required: true)
 
   def bc_marker(assigns) do
