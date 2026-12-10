@@ -2,6 +2,27 @@ defmodule BasecoatPhoenix.Components.Bubble do
   @moduledoc """
   Basecoat bubble. The default slot is the content; the optional `:reactions`
   slot renders a direct `<div role="img">` after it. No `bubble-content` class.
+
+  ## Usage
+
+  ```heex
+    <.bc_bubble_chart
+      id="deals"
+      chart_data={%{
+        datasets: [
+          %{
+            label: "Deals",
+            data: [%{x: 10, y: 20, r: 12}, %{x: 15, y: 10, r: 8}, %{x: 22, y: 18, r: 16}],
+            backgroundColor: "color-mix(in oklab, var(--chart-2) 50%, transparent)",
+            borderColor: "var(--chart-2)"
+          }
+        ]
+      }}
+      options={%{scales: %{x: %{type: "linear"}}}}
+    />
+  ```
+
+  Full reference: docs/examples.md#bubble
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

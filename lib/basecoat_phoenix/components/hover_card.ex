@@ -2,6 +2,24 @@ defmodule BasecoatPhoenix.Components.HoverCard do
   @moduledoc """
   Basecoat hover card: a CSS-only preview that opens after 200ms on hover or
   immediately on keyboard focus. No JavaScript needed.
+
+  ## Usage
+
+  ```heex
+    <.bc_hover_card class="w-fit">
+      <.bc_button variant="link">Hover Here</.bc_button>
+      <.bc_hover_card_content side="top" class="w-64">
+        <div class="font-semibold">Basecoat</div>
+        <div>shadcn/ui components for any web stack, built with Tailwind CSS.</div>
+      </.bc_hover_card_content>
+    </.bc_hover_card>
+  ```
+
+  Full reference: docs/examples.md#hover-card
+
+  ## Notes
+
+    CSS only: no hook and no JavaScript. The preview opens after 200ms on hover.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

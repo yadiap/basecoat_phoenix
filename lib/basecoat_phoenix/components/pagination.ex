@@ -2,6 +2,32 @@ defmodule BasecoatPhoenix.Components.Pagination do
   @moduledoc """
   Basecoat pagination. Upstream documents no dedicated component: this renders
   the documented nav, list, button, and ellipsis markup. No `.pagination` class.
+
+  ## Usage
+
+  ```heex
+    <.bc_pagination>
+      <.bc_pagination_list>
+        <.bc_pagination_item>
+          <.bc_pagination_previous href="/page/1" />
+        </.bc_pagination_item>
+        <.bc_pagination_item>
+          <.bc_pagination_link href="/page/1">1</.bc_pagination_link>
+        </.bc_pagination_item>
+        <.bc_pagination_item>
+          <.bc_pagination_link href="/page/2" current>2</.bc_pagination_link>
+        </.bc_pagination_item>
+        <.bc_pagination_item>
+          <.bc_pagination_ellipsis />
+        </.bc_pagination_item>
+        <.bc_pagination_item>
+          <.bc_pagination_next href="/page/3" />
+        </.bc_pagination_item>
+      </.bc_pagination_list>
+    </.bc_pagination>
+  ```
+
+  Full reference: docs/examples.md#pagination
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

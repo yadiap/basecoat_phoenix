@@ -4,6 +4,35 @@ defmodule BasecoatPhoenix.Components.Tabs do
   caller composes `bc_tab_list`, one `bc_tab` per tab, and one `bc_tab_panel`
   per panel. `selected` and `hidden` are caller-owned; Basecoat's script keeps
   them in sync in the browser.
+
+  ## Usage
+
+  ```heex
+    <.bc_tabs id="settings">
+      <.bc_tab_list variant="line">
+        <.bc_tab id="settings-tab-account" panel="settings-panel-account" selected>
+          Account
+        </.bc_tab>
+        <.bc_tab id="settings-tab-password" panel="settings-panel-password">Password</.bc_tab>
+        <.bc_tab id="settings-tab-billing" panel="settings-panel-billing" disabled>Billing</.bc_tab>
+      </.bc_tab_list>
+      <.bc_tab_panel id="settings-panel-account" labelledby="settings-tab-account">
+        Account settings.
+      </.bc_tab_panel>
+      <.bc_tab_panel id="settings-panel-password" labelledby="settings-tab-password" hidden>
+        Password settings.
+      </.bc_tab_panel>
+      <.bc_tab_panel id="settings-panel-billing" labelledby="settings-tab-billing" hidden>
+        Billing settings.
+      </.bc_tab_panel>
+    </.bc_tabs>
+  ```
+
+  Full reference: docs/examples.md#tabs
+
+  ## Notes
+
+    The caller pairs each tab with its panel and marks one `selected`. Do not re-render the selection on every event.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

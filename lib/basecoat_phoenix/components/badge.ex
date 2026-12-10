@@ -1,6 +1,19 @@
 defmodule BasecoatPhoenix.Components.Badge do
   @moduledoc """
   Basecoat badge. Omit the variant for the primary style.
+
+  ## Usage
+
+  ```heex
+    <.bc_badge>New</.bc_badge>
+    <.bc_badge variant="secondary">Draft</.bc_badge>
+    <.bc_badge variant="destructive">Failed</.bc_badge>
+    <.bc_badge variant="outline">v1.3.0</.bc_badge>
+    <.bc_badge variant="ghost">Beta</.bc_badge>
+    <.bc_badge variant="link">Docs</.bc_badge>
+  ```
+
+  Full reference: docs/examples.md#badge
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

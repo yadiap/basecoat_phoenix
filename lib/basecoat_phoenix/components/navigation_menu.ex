@@ -4,6 +4,33 @@ defmodule BasecoatPhoenix.Components.NavigationMenu do
   plain links. Each trigger owns its popover panel inside the same `<li>`, so
   every panel aligns to its own trigger. The trigger's `aria-controls` names
   the popover `<div>`, matching upstream.
+
+  ## Usage
+
+  ```heex
+    <.bc_navigation_menu id="main-nav" label="Main navigation">
+      <.bc_navigation_menu_list>
+        <.bc_navigation_menu_item controls="nav-docs" align="center">
+          Documentation
+          <:content>
+            <.bc_navigation_menu_panel class="w-64">
+              <.bc_navigation_menu_panel_link href="/introduction">
+                Introduction
+                <p>Re-usable components built with Tailwind CSS.</p>
+              </.bc_navigation_menu_panel_link>
+            </.bc_navigation_menu_panel>
+          </:content>
+        </.bc_navigation_menu_item>
+        <.bc_navigation_menu_link href="/about">About</.bc_navigation_menu_link>
+      </.bc_navigation_menu_list>
+    </.bc_navigation_menu>
+  ```
+
+  Full reference: docs/examples.md#navigation-menu
+
+  ## Notes
+
+    Each trigger owns its popover through the required `:content` slot, inside the same `<li>`.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

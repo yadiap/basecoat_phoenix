@@ -9,6 +9,30 @@ defmodule BasecoatPhoenix.Components.Select do
 
   Values are stored in Basecoat's hidden input: a string for single select,
   JSON for multiple select, and JSON objects with `format: "object"`.
+
+  ## Usage
+
+  ```heex
+    <.bc_select
+      id="framework"
+      name="framework"
+      placeholder="Select a framework"
+      value="remix"
+      options={[
+        %{value: "next", label: "Next.js"},
+        %{value: "remix", label: "Remix"},
+        %{
+          label: "Others",
+          options: [
+            %{value: "astro", label: "Astro"},
+            %{value: "svelte", label: "SvelteKit"}
+          ]
+        }
+      ]}
+    />
+  ```
+
+  Full reference: docs/examples.md#select
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

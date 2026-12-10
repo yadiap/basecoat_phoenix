@@ -11,6 +11,24 @@ defmodule BasecoatPhoenix.Components.DatePicker do
   Selecting a day fires `input` and `change` on the hidden date input, so the
   picker submits and validates like any other field. Pass `end_name` for a
   range, `label` for the field layout, and `text` for the text-editor layout.
+
+  ## Usage
+
+  ```heex
+    <.bc_date_picker id="pick" name="pick" />
+
+    <.bc_date_picker id="basic" name="basic" label="Date" stay_open />
+
+    <.bc_date_picker id="range" name="range-start" end_name="range-end" label="Date range" />
+
+    <.bc_date_picker id="subscription" name="subscription" label="Subscription date" text format="F d, Y" />
+  ```
+
+  Full reference: docs/examples.md#date-picker
+
+  ## Notes
+
+    Requires `mix basecoat.install --datepicker`. The hidden input submits and validates like any other field.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

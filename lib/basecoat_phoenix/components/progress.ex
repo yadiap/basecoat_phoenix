@@ -6,6 +6,17 @@ defmodule BasecoatPhoenix.Components.Progress do
   label and the current percentage, then the bar. Without it the bar renders
   alone and `label` is not used. Use `labelledby` when an element elsewhere on
   the page names the bar.
+
+  ## Usage
+
+  ```heex
+    <.bc_progress value={30} label="Upload" />
+    <.bc_progress value={7} max={10} label="Steps" />
+    <.bc_progress value={66} />
+    <.bc_progress value={40} labelledby="storage-heading" />
+  ```
+
+  Full reference: docs/examples.md#progress
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

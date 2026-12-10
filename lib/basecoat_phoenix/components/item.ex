@@ -4,6 +4,44 @@ defmodule BasecoatPhoenix.Components.Item do
 
   Renders `<article class="item">`, `<a class="item">` with `href`, or any
   element named by `as` (e.g. `as="li"` inside a `bc_item_group`).
+
+  ## Usage
+
+  ```heex
+    <.bc_item_group>
+      <.bc_item as="li">
+        <.bc_item_media>
+          <.bc_avatar><.bc_avatar_fallback>AL</.bc_avatar_fallback></.bc_avatar>
+        </.bc_item_media>
+        <.bc_item_content>
+          <.bc_item_title>Ada Lovelace</.bc_item_title>
+          <.bc_item_description>First programmer</.bc_item_description>
+        </.bc_item_content>
+        <.bc_item_actions>
+          <.bc_button variant="outline" size="sm">Follow</.bc_button>
+        </.bc_item_actions>
+      </.bc_item>
+    </.bc_item_group>
+
+    <.bc_item href="/invoices/42" variant="outline" size="sm">
+      <.bc_item_content>
+        <.bc_item_title>Invoice 42</.bc_item_title>
+        <.bc_item_description>Paid on Monday</.bc_item_description>
+      </.bc_item_content>
+    </.bc_item>
+
+    <.bc_item variant="muted">
+      <.bc_item_header>
+        <.bc_item_title as="h4">Deploy</.bc_item_title>
+      </.bc_item_header>
+      <.bc_item_content>All checks passed.</.bc_item_content>
+      <.bc_item_footer>
+        <.bc_badge variant="secondary">2 minutes ago</.bc_badge>
+      </.bc_item_footer>
+    </.bc_item>
+  ```
+
+  Full reference: docs/examples.md#item
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

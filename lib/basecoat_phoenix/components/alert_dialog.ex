@@ -5,6 +5,31 @@ defmodule BasecoatPhoenix.Components.AlertDialog do
 
   There is no close button and no backdrop close: the user must choose an
   action, as upstream requires.
+
+  ## Usage
+
+  ```heex
+    <.bc_alert_dialog_trigger dialog="delete-account" variant="destructive">
+      Delete account
+    </.bc_alert_dialog_trigger>
+
+    <.bc_alert_dialog
+      id="delete-account"
+      title="Are you absolutely sure?"
+      description="This action cannot be undone."
+    >
+      <:footer>
+        <.bc_button variant="outline" data-basecoat-dialog-close>Cancel</.bc_button>
+        <.bc_button variant="destructive" phx-click="delete_account">Delete</.bc_button>
+      </:footer>
+    </.bc_alert_dialog>
+  ```
+
+  Full reference: docs/examples.md#alert-dialog
+
+  ## Notes
+
+    There is no close button and no backdrop close, so always render a cancel action.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

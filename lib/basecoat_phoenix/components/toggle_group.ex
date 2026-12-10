@@ -5,6 +5,30 @@ defmodule BasecoatPhoenix.Components.ToggleGroup do
   Pass `options` for the common case (`single: true` renders radios, otherwise
   checkboxes). Use the `inner_block` slot with `bc_toggle_group_item` when the
   items need custom content.
+
+  ## Usage
+
+  ```heex
+    <.bc_toggle_group
+      legend="Alignment"
+      name="align"
+      single
+      value="left"
+      variant="outline"
+      size="sm"
+      options={[
+        %{value: "left", label: "Left"},
+        %{value: "center", label: "Center"},
+        %{value: "right", label: "Right"}
+      ]}
+    />
+  ```
+
+  Full reference: docs/examples.md#toggle-group
+
+  ## Notes
+
+    `single: true` renders radios so only one value is submitted.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

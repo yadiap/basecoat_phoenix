@@ -2,6 +2,31 @@ defmodule BasecoatPhoenix.Components.Questionnaire do
   @moduledoc """
   Basecoat questionnaire: a native form with one fieldset per question and a
   footer for navigation or submission. Step behavior belongs to the app.
+
+  ## Usage
+
+  ```heex
+    <.bc_questionnaire action="/survey" method="post">
+      <.bc_questionnaire_question legend="What should we review?">
+        <.bc_questionnaire_choice type="radio" name="review" value="code" checked>
+          Code
+          <:shortcut>1</:shortcut>
+        </.bc_questionnaire_choice>
+        <.bc_questionnaire_choice type="radio" name="review" value="docs">
+          Documentation
+        </.bc_questionnaire_choice>
+      </.bc_questionnaire_question>
+      <.bc_questionnaire_footer>
+        <.bc_button type="submit" class="ms-auto">Submit</.bc_button>
+      </.bc_questionnaire_footer>
+    </.bc_questionnaire>
+  ```
+
+  Full reference: docs/examples.md#questionnaire
+
+  ## Notes
+
+    Step navigation, validation, and keyboard shortcuts belong to the app.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

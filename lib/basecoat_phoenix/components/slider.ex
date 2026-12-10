@@ -7,6 +7,18 @@ defmodule BasecoatPhoenix.Components.Slider do
   stale. The component renders `--slider-value` itself, computed the way
   Basecoat computes it, and `BasecoatState` preserves the client-written style
   across patches.
+
+  ## Usage
+
+  ```heex
+    <.bc_slider id="volume" name="volume" value={30} min={0} max={100} step={5} />
+  ```
+
+  Full reference: docs/examples.md#slider
+
+  ## Notes
+
+    Basecoat's range controller has no registry refresh, so a server-side value change needs a re-render of that node.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

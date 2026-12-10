@@ -1,6 +1,30 @@
 defmodule BasecoatPhoenix.Components.Breadcrumb do
   @moduledoc """
   Basecoat breadcrumb: a navigation landmark around an ordered list.
+
+  ## Usage
+
+  ```heex
+    <.bc_breadcrumb>
+      <.bc_breadcrumb_list>
+        <.bc_breadcrumb_item>
+          <.bc_breadcrumb_link href="/">Home</.bc_breadcrumb_link>
+        </.bc_breadcrumb_item>
+        <.bc_breadcrumb_separator />
+        <.bc_breadcrumb_ellipsis />
+        <.bc_breadcrumb_separator />
+        <.bc_breadcrumb_item>
+          <.bc_breadcrumb_link href="/components">Components</.bc_breadcrumb_link>
+        </.bc_breadcrumb_item>
+        <.bc_breadcrumb_separator />
+        <.bc_breadcrumb_item>
+          <.bc_breadcrumb_page>Breadcrumb</.bc_breadcrumb_page>
+        </.bc_breadcrumb_item>
+      </.bc_breadcrumb_list>
+    </.bc_breadcrumb>
+  ```
+
+  Full reference: docs/examples.md#breadcrumb
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

@@ -1,6 +1,43 @@
 defmodule BasecoatPhoenix.Components.Table do
   @moduledoc """
   Basecoat table. Wrap it in `bc_table_container` so wide tables scroll.
+
+  ## Usage
+
+  ```heex
+    <.bc_table_container>
+      <.bc_table>
+        <.bc_table_caption>Invoices</.bc_table_caption>
+        <.bc_table_header>
+          <.bc_table_row>
+            <.bc_table_head scope="col">Invoice</.bc_table_head>
+            <.bc_table_head scope="col">Status</.bc_table_head>
+            <.bc_table_head scope="col" class="text-end">Amount</.bc_table_head>
+          </.bc_table_row>
+        </.bc_table_header>
+        <.bc_table_body>
+          <.bc_table_row>
+            <.bc_table_cell class="font-medium">INV001</.bc_table_cell>
+            <.bc_table_cell>Paid</.bc_table_cell>
+            <.bc_table_cell class="text-end">$250.00</.bc_table_cell>
+          </.bc_table_row>
+          <.bc_table_row>
+            <.bc_table_cell>INV002</.bc_table_cell>
+            <.bc_table_cell>Pending</.bc_table_cell>
+            <.bc_table_cell class="text-end">$150.00</.bc_table_cell>
+          </.bc_table_row>
+        </.bc_table_body>
+        <.bc_table_footer>
+          <.bc_table_row>
+            <.bc_table_cell colspan="2">Total</.bc_table_cell>
+            <.bc_table_cell class="text-end">$400.00</.bc_table_cell>
+          </.bc_table_row>
+        </.bc_table_footer>
+      </.bc_table>
+    </.bc_table_container>
+  ```
+
+  Full reference: docs/examples.md#table
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

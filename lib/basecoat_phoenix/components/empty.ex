@@ -1,6 +1,30 @@
 defmodule BasecoatPhoenix.Components.Empty do
   @moduledoc """
   Basecoat empty state.
+
+  ## Usage
+
+  ```heex
+    <.bc_empty>
+      <.bc_empty_header>
+        <.bc_empty_media>
+          <.bc_spinner />
+        </.bc_empty_media>
+        <.bc_empty_title>No projects</.bc_empty_title>
+        <.bc_empty_description>Create your first project to get started.</.bc_empty_description>
+      </.bc_empty_header>
+      <.bc_empty_content>Projects hold your files.</.bc_empty_content>
+      <.bc_empty_footer>
+        <.bc_button phx-click="new_project">New project</.bc_button>
+      </.bc_empty_footer>
+    </.bc_empty>
+  ```
+
+  Full reference: docs/examples.md#empty
+
+  ## Notes
+
+    Render one empty state per region. `as` on the title changes the heading level.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

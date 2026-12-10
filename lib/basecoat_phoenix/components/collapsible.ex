@@ -1,6 +1,28 @@
 defmodule BasecoatPhoenix.Components.Collapsible do
   @moduledoc """
   Basecoat collapsible: a native `<details>` disclosure.
+
+  ## Usage
+
+  ```heex
+    <.bc_collapsible>
+      <.bc_collapsible_trigger>Show details</.bc_collapsible_trigger>
+      <.bc_collapsible_content>
+        <p>Hidden until opened.</p>
+      </.bc_collapsible_content>
+    </.bc_collapsible>
+
+    <.bc_collapsible open>
+      <.bc_collapsible_trigger>Open by default</.bc_collapsible_trigger>
+      <.bc_collapsible_content>Visible now.</.bc_collapsible_content>
+    </.bc_collapsible>
+  ```
+
+  Full reference: docs/examples.md#collapsible
+
+  ## Notes
+
+    Native `<details>`, so `open` is initial state only.
   """
   use Phoenix.Component
 

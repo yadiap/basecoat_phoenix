@@ -1,6 +1,16 @@
 defmodule BasecoatPhoenix.Components.Switch do
   @moduledoc """
   Basecoat switch: a native checkbox with `role="switch"`.
+
+  ## Usage
+
+  ```heex
+    <.bc_switch id="airplane" name="airplane">Airplane mode</.bc_switch>
+    <.bc_switch id="wifi" name="wifi" checked>Wi-Fi</.bc_switch>
+    <.bc_switch id="locked" name="locked" checked disabled>Locked</.bc_switch>
+  ```
+
+  Full reference: docs/examples.md#switch
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

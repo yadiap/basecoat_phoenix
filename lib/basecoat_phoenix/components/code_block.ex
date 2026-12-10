@@ -3,6 +3,22 @@ defmodule BasecoatPhoenix.Components.CodeBlock do
   Basecoat code block. The code body is a plain `<pre class="scrollbar">` you
   pass in, so syntax highlighting, wrapping, and `data-line-numbers` stay
   caller-owned. `size` sets the root `data-size`.
+
+  ## Usage
+
+  ```heex
+    <.bc_code_block size="sm">
+      <.bc_code_block_header>
+        <.bc_code_block_title>Terminal</.bc_code_block_title>
+        <.bc_code_block_actions>
+          <.bc_code_block_copy>Copy</.bc_code_block_copy>
+        </.bc_code_block_actions>
+      </.bc_code_block_header>
+      <pre class="scrollbar" tabindex="0" aria-label="Terminal output"><code>mix phx.server</code></pre>
+    </.bc_code_block>
+  ```
+
+  Full reference: docs/examples.md#code-block
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

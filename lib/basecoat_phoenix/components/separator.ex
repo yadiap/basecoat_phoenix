@@ -1,6 +1,16 @@
 defmodule BasecoatPhoenix.Components.Separator do
   @moduledoc """
   Basecoat separator. `decorative` renders `role="none"`.
+
+  ## Usage
+
+  ```heex
+    <.bc_separator />
+    <.bc_separator orientation="vertical" class="h-6" />
+    <.bc_separator decorative />
+  ```
+
+  Full reference: docs/examples.md#separator
   """
   use Phoenix.Component
 

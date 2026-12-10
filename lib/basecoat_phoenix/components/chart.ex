@@ -13,6 +13,18 @@ defmodule BasecoatPhoenix.Components.Chart do
   Use `chart_data` for a complete Chart.js data object, which `scatter` and
   `bubble` need, and `options` for raw Chart.js options such as `indexAxis`.
   Both override the row mapper the same way they do in `basecoat.chart/2`.
+
+  ## Usage
+
+  ```heex
+    <.bc_chart id="visitors" type={@type} label_key="month" data={@rows} series={@series} />
+  ```
+
+  Full reference: docs/examples.md#chart
+
+  ## Notes
+
+    Requires `mix basecoat.install --chart`; Chart.js must be loaded by the host app.
   """
   use Phoenix.Component
 

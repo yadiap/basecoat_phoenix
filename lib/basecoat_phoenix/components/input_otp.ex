@@ -5,6 +5,19 @@ defmodule BasecoatPhoenix.Components.InputOtp do
   Basecoat writes each character into the pre-rendered slot spans, so the root
   carries `phx-update="ignore"`: a patch would delete that client state. The
   real input still submits normally.
+
+  ## Usage
+
+  ```heex
+    <.bc_input_otp id="code" name="code" length={6} />
+    <.bc_input_otp id="pin" name="pin" length={4} label="PIN" pattern="[0-9]*" />
+  ```
+
+  Full reference: docs/examples.md#input-otp
+
+  ## Notes
+
+    The root carries `phx-update="ignore"`; a patch would wipe the slots the user typed into.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

@@ -8,6 +8,18 @@ defmodule BasecoatPhoenix.Components.Toast do
 
   `bc_toast` renders one toast. Use it for server-rendered notifications; for
   client-side ones use `BasecoatPhoenix.Toast.push/2`.
+
+  ## Usage
+
+  ```heex
+    <.bc_toaster />
+  ```
+
+  Full reference: docs/examples.md#toast
+
+  ## Notes
+
+    One `bc_toaster` per layout. Push from any LiveView with `BasecoatPhoenix.Toast.push/2`.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

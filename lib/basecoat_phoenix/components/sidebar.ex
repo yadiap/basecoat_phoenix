@@ -24,6 +24,55 @@ defmodule BasecoatPhoenix.Components.Sidebar do
       <main>
         <.bc_sidebar_trigger sidebar="app-sidebar">Menu</.bc_sidebar_trigger>
       </main>
+
+  ## Usage
+
+  ```heex
+    <.bc_sidebar id="app-sidebar" side="left">
+      <.bc_sidebar_nav label="Main">
+        <.bc_sidebar_header>
+          <.bc_button href="/" variant="ghost">Acme</.bc_button>
+        </.bc_sidebar_header>
+        <.bc_sidebar_content>
+          <.bc_sidebar_group id="projects-group" label="Projects">
+            <.bc_sidebar_menu>
+              <.bc_sidebar_menu_item>
+                <.bc_sidebar_menu_button href="/projects" active>All projects</.bc_sidebar_menu_button>
+              </.bc_sidebar_menu_item>
+              <.bc_sidebar_menu_item>
+                <.bc_sidebar_menu_button href="/projects/new">New project</.bc_sidebar_menu_button>
+              </.bc_sidebar_menu_item>
+            </.bc_sidebar_menu>
+          </.bc_sidebar_group>
+          <.bc_sidebar_group id="team-group" label="Team">
+            <.bc_sidebar_menu>
+              <.bc_sidebar_menu_item>
+                <.bc_sidebar_menu_sub id="members" label="Members">
+                  <.bc_sidebar_menu_item>
+                    <.bc_sidebar_menu_button href="/team/ada">Ada</.bc_sidebar_menu_button>
+                  </.bc_sidebar_menu_item>
+                </.bc_sidebar_menu_sub>
+              </.bc_sidebar_menu_item>
+            </.bc_sidebar_menu>
+          </.bc_sidebar_group>
+        </.bc_sidebar_content>
+        <.bc_sidebar_footer>
+          <.bc_theme_switcher />
+        </.bc_sidebar_footer>
+      </.bc_sidebar_nav>
+    </.bc_sidebar>
+
+    <main>
+      <.bc_sidebar_trigger sidebar="app-sidebar">Menu</.bc_sidebar_trigger>
+      <h1>Content</h1>
+    </main>
+  ```
+
+  Full reference: docs/examples.md#sidebar
+
+  ## Notes
+
+    Render `bc_sidebar` as a sibling before the content wrapper: the wrapper receives the desktop margin.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

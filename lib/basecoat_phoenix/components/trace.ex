@@ -5,6 +5,25 @@ defmodule BasecoatPhoenix.Components.Trace do
   Each item holds one line. With `details`, the line is a `<summary>` and the
   detail slot expands below it; otherwise the line is static, a paragraph, or a
   link (`href`).
+
+  ## Usage
+
+  ```heex
+    <.bc_trace label="Agent steps">
+      <.bc_trace_item details open>
+        <.bc_trace_line meta="1.2s">Searched the docs</.bc_trace_line>
+        <.bc_trace_detail>Found 3 relevant pages.</.bc_trace_detail>
+      </.bc_trace_item>
+      <.bc_trace_item>
+        <.bc_trace_line>Wrote the summary</.bc_trace_line>
+      </.bc_trace_item>
+      <.bc_trace_item>
+        <.bc_trace_line href="/runs/42" meta="view">Open run</.bc_trace_line>
+      </.bc_trace_item>
+    </.bc_trace>
+  ```
+
+  Full reference: docs/examples.md#trace
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

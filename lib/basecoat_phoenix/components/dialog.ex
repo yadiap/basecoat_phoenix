@@ -1,6 +1,26 @@
 defmodule BasecoatPhoenix.Components.Dialog do
   @moduledoc """
   Basecoat dialog built on the native `<dialog>` element.
+
+  ## Usage
+
+  ```heex
+    <.bc_dialog_trigger dialog="edit-profile">Edit profile</.bc_dialog_trigger>
+
+    <.bc_dialog id="edit-profile" title="Edit profile" description="Update your details.">
+      <p>Body content.</p>
+      <:footer>
+        <.bc_button variant="outline" data-basecoat-dialog-close>Cancel</.bc_button>
+        <.bc_button phx-click="save">Save</.bc_button>
+      </:footer>
+    </.bc_dialog>
+  ```
+
+  Full reference: docs/examples.md#dialog
+
+  ## Notes
+
+    After mount the open state belongs to the client. Render `open` to show it on mount.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

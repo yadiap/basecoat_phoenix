@@ -1,6 +1,26 @@
 defmodule BasecoatPhoenix.Components.Card do
   @moduledoc """
   Basecoat card components.
+
+  ## Usage
+
+  ```heex
+    <.bc_card>
+      <.bc_card_header>
+        <.bc_card_title>Team</.bc_card_title>
+        <.bc_card_description>Invite your teammates.</.bc_card_description>
+        <.bc_card_action>
+          <.bc_button variant="outline" size="sm">Edit</.bc_button>
+        </.bc_card_action>
+      </.bc_card_header>
+      <.bc_card_content>No members yet.</.bc_card_content>
+      <.bc_card_footer>
+        <.bc_button phx-click="invite">Invite</.bc_button>
+      </.bc_card_footer>
+    </.bc_card>
+  ```
+
+  Full reference: docs/examples.md#card
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic
