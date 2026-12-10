@@ -47,6 +47,25 @@ defmodule BasecoatPhoenix.Catalog do
     path
   end
 
+  @doc """
+  Returns the contents of `docs/examples.md` with the generated attr and slot
+  tables in place.
+
+  Each component gets one table at the end of the section that documents it.
+  Existing generated blocks are replaced, so running this twice changes nothing.
+  """
+  def render_docs(path \\ Path.expand(@examples_path)) do
+    markdown = File.read!(path)
+    markdown |> strip_generated() |> inject(markdown)
+  end
+
+  @doc "Writes the generated tables to `docs/examples.md` and returns the contents."
+  def sync_docs(path \\ Path.expand(@examples_path)) do
+    contents = render_docs(path)
+    File.write!(path, contents)
+    contents
+  end
+
   @doc "Returns the catalog as JSON-ready data."
   def document do
     sections = sections(File.read!(Path.expand(@examples_path)))
@@ -83,6 +102,139 @@ defmodule BasecoatPhoenix.Catalog do
   def section_slug(name, sections) do
     slug = String.replace_prefix(name, "bc_", "") |> String.replace("_", "-")
     Map.get(@section_aliases, name) || resolve(slug, sections)
+  end
+
+  @marker "<!-- basecoat:attrs:"
+
+  defp strip_generated(markdown) do
+    {lines, _} =
+      markdown
+      |> String.split("\n")
+      |> Enum.reduce({[], :out}, fn line, {kept, state} ->
+        cond do
+          state == :in and String.ends_with?(line, "end -->") -> {kept, :after}
+          state == :in -> {kept, :in}
+          state == :after and line == "" -> {kept, :out}
+          String.starts_with?(line, @marker) -> {kept, :in}
+          true -> {[line | kept], :out}
+        end
+      end)
+
+    Enum.reverse(lines)
+  end
+
+  defp inject(stripped, markdown) do
+    lines = stripped
+    sections = sections(markdown)
+    headings = heading_lines(lines)
+
+    placements =
+      for component <- document()["components"],
+          slug = section_slug(component["name"], sections),
+          index = Map.get(headings, slug),
+          do: {section_end(lines, index), {component["name"], block(component)}}
+
+    placements =
+      placements
+      |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
+      |> Map.new(fn {at, entries} -> {at, Enum.sort_by(entries, &elem(&1, 0))} end)
+
+    tail = length(lines)
+
+    contents =
+      lines
+      |> Enum.with_index()
+      |> Enum.flat_map(fn {line, index} ->
+        case Map.fetch(placements, index) do
+          {:ok, entries} -> Enum.flat_map(entries, &elem(&1, 1)) ++ ["", line]
+          :error -> [line]
+        end
+      end)
+      # The last section has no following heading to insert before.
+      |> Kernel.++(Enum.flat_map(Map.get(placements, tail, []), &elem(&1, 1)))
+      |> Enum.join("\n")
+
+    if String.ends_with?(contents, "\n"), do: contents, else: contents <> "\n"
+  end
+
+  # Sections are identified by heading, and `sections/1` keeps the last of a
+  # repeated heading, so mirror that here.
+  defp heading_lines(lines) do
+    lines
+    |> Enum.with_index()
+    |> Enum.filter(fn {line, _index} -> heading?(line) end)
+    |> Enum.reduce(%{}, fn {line, index}, acc ->
+      Map.put(acc, slug(String.replace(line, ~r/^#+\s*/, "")), index)
+    end)
+  end
+
+  defp heading?(line), do: String.match?(line, ~r/^###? /)
+
+  defp section_end(lines, index) do
+    lines
+    |> Enum.drop(index + 1)
+    |> Enum.find_index(&heading?/1)
+    |> case do
+      nil -> length(lines)
+      offset -> index + 1 + offset
+    end
+  end
+
+  defp block(%{"name" => name} = component) do
+    body =
+      ["", "#### #{name}", ""] ++
+        install_note(component) ++
+        attrs_table(component["attrs"]) ++
+        slots_table(component["slots"])
+
+    ["#{@marker}#{name} begin -->"] ++ body ++ ["#{@marker}#{name} end -->"]
+  end
+
+  defp install_note(%{"install_flags" => []}), do: []
+
+  defp install_note(%{"install_flags" => flags}) do
+    ["> Requires `mix basecoat.install #{Enum.join(flags, " ")}`.", ""]
+  end
+
+  defp attrs_table(attrs) do
+    [
+      "| Attr | Type | Required | Default | Notes |",
+      "| --- | --- | --- | --- | --- |" | Enum.map(attrs, &attr_row/1)
+    ]
+  end
+
+  defp attr_row(attr) do
+    "| `#{cell(attr["name"])}` | #{cell(attr["type"])} | #{yes_no(attr["required"])} | " <>
+      "#{default_cell(attr["default"])} | #{note(attr["doc"])} |"
+  end
+
+  defp slots_table([]), do: []
+
+  defp slots_table(slots) do
+    ["", "| Slot | Required | Notes |", "| --- | --- | --- |"] ++
+      Enum.map(slots, &slot_row/1)
+  end
+
+  defp slot_row(slot) do
+    "| `#{cell(slot["name"])}` | #{yes_no(slot["required"])} | #{note(slot["doc"])} |"
+  end
+
+  defp yes_no(true), do: "yes"
+  defp yes_no(false), do: "no"
+
+  defp note(nil), do: "—"
+  defp note(text), do: cell(text)
+
+  defp cell(value) do
+    value |> to_string() |> String.replace("|", "\\|")
+  end
+
+  defp default_cell(nil), do: "—"
+  defp default_cell(value) when is_binary(value), do: "`#{value}`"
+  defp default_cell(value) when is_number(value) or is_boolean(value), do: to_string(value)
+
+  defp default_cell(value) do
+    value |> inspect() |> String.slice(0, 40) |> then(&"`#{&1}…`")
   end
 
   defp components do

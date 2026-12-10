@@ -16,6 +16,27 @@ defmodule BasecoatPhoenix.CatalogTest do
     assert File.read!(@path) == Catalog.render()
   end
 
+  # The attr tables are generated into the reference docs the same way.
+  test "docs/examples.md attr tables match the component code" do
+    assert File.read!(@examples) == Catalog.render_docs(@examples)
+  end
+
+  test "every public bc_* function has an attr table", %{components: components} do
+    docs = File.read!(@examples)
+
+    for component <- components do
+      assert docs =~ "<!-- basecoat:attrs:#{component["name"]} begin -->",
+             "#{component["name"]} has no generated table"
+    end
+  end
+
+  test "generated attr tables are balanced" do
+    docs = File.read!(@examples)
+
+    assert docs |> String.split("begin -->") |> length() ==
+             docs |> String.split("end -->") |> length()
+  end
+
   test "every public bc_* function is listed once", %{components: components} do
     listed = components |> Enum.map(& &1["name"]) |> Enum.sort()
 
