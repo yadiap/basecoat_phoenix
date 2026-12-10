@@ -9,7 +9,16 @@ defmodule BasecoatPhoenix.MixProject do
       start_permanent: Mix.env() == :prod,
       elixirc_paths: elixirc_paths(Mix.env()),
       deps: deps(),
-      docs: [extras: ["README.md", "docs/examples.md"]],
+      docs: [
+        extras: [
+          "README.md",
+          "docs/examples.md",
+          "docs/recipes.md",
+          "docs/manual-verification.md",
+          "AGENTS.md",
+          "llms.txt"
+        ]
+      ],
       description: "Basecoat UI components for Phoenix LiveView",
       package: package()
     ]

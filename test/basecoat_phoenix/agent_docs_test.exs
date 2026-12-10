@@ -4,6 +4,7 @@ defmodule BasecoatPhoenix.AgentDocsTest do
   @root Path.expand("../..", __DIR__)
   @llms Path.join(@root, "llms.txt")
   @examples Path.join(@root, "docs/examples.md")
+  @recipes Path.join(@root, "docs/recipes.md")
 
   # Agents read llms.txt first, so it must list the whole public API and link
   # only to sections that exist.
@@ -43,6 +44,26 @@ defmodule BasecoatPhoenix.AgentDocsTest do
       |> List.flatten()
 
     assert Enum.uniq(links) -- Enum.to_list(anchors) == []
+  end
+
+  test "recipes only call components that exist" do
+    known = BasecoatPhoenix.Catalog.names() |> MapSet.new()
+
+    used =
+      @recipes
+      |> File.read!()
+      |> then(&Regex.scan(~r/\.(bc_[a-z0-9_]+)/, &1, capture: :all_but_first))
+      |> List.flatten()
+      |> MapSet.new()
+
+    assert MapSet.difference(used, known) |> Enum.sort() == []
+  end
+
+  test "llms.txt links the catalog and the recipes" do
+    doc = File.read!(@llms)
+
+    assert doc =~ "docs/components.json"
+    assert doc =~ "docs/recipes.md"
   end
 
   # GitHub appends -1, -2 to repeated headings; mirror that.
