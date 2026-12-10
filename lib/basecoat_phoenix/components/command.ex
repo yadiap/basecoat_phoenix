@@ -5,6 +5,35 @@ defmodule BasecoatPhoenix.Components.Command do
   Ids follow the upstream pattern: `bc_command_input` and `bc_command_list`
   take the base id and derive `ID-input` and `ID-menu`. Inside a dialog the base
   id is the dialog id, so `bc_command` itself needs no id.
+
+  ## Usage
+
+  ```heex
+    <.bc_command label="Command menu">
+      <.bc_command_input id="commands" placeholder="Type a command or search..." />
+      <.bc_command_list id="commands" empty="No results found.">
+        <.bc_command_group id="commands-suggestions" label="Suggestions">
+          <.bc_command_item filter="Calendar" keywords="date event schedule">
+            <span>Calendar</span>
+            <.bc_command_shortcut>⌘K</.bc_command_shortcut>
+          </.bc_command_item>
+          <.bc_command_item filter="Search" phx-click="search">Search</.bc_command_item>
+          <.bc_command_item filter="Calculator" disabled>Calculator</.bc_command_item>
+        </.bc_command_group>
+        <.bc_command_separator />
+        <.bc_command_group id="commands-settings" label="Settings">
+          <.bc_command_item filter="Profile" keep_open>Profile</.bc_command_item>
+          <.bc_command_item filter="Docs" href="/docs">Docs</.bc_command_item>
+        </.bc_command_group>
+      </.bc_command_list>
+    </.bc_command>
+  ```
+
+  Full reference: docs/examples.md#command
+
+  ## Notes
+
+    Ids follow `ID-input` and `ID-menu`. Inside `bc_command_dialog` the base id is the dialog id.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

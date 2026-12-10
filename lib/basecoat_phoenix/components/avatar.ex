@@ -1,6 +1,30 @@
 defmodule BasecoatPhoenix.Components.Avatar do
   @moduledoc """
   Basecoat avatar, its image, fallback, badge, and group.
+
+  ## Usage
+
+  ```heex
+    <.bc_avatar>
+      <.bc_avatar_image src="/images/ada.jpg" alt="Ada Lovelace" />
+    </.bc_avatar>
+
+    <.bc_avatar>
+      <.bc_avatar_fallback>AL</.bc_avatar_fallback>
+    </.bc_avatar>
+
+    <.bc_avatar size="lg">
+      <.bc_avatar_image src="/images/ada.jpg" alt="Ada Lovelace" />
+      <.bc_avatar_badge>3</.bc_avatar_badge>
+    </.bc_avatar>
+
+    <.bc_avatar_group>
+      <.bc_avatar><.bc_avatar_fallback>AL</.bc_avatar_fallback></.bc_avatar>
+      <.bc_avatar><.bc_avatar_fallback>GH</.bc_avatar_fallback></.bc_avatar>
+    </.bc_avatar_group>
+  ```
+
+  Full reference: docs/examples.md#avatar
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic

@@ -1,6 +1,24 @@
 defmodule BasecoatPhoenix.Components.RadioGroup do
   @moduledoc """
   Basecoat radio group and items.
+
+  ## Usage
+
+  ```heex
+    <.bc_radio_group label="Plan">
+      <.bc_radio_group_item id="plan-free" name="plan" value="free" checked>
+        Free
+      </.bc_radio_group_item>
+      <.bc_radio_group_item id="plan-pro" name="plan" value="pro">
+        Pro
+      </.bc_radio_group_item>
+      <.bc_radio_group_item id="plan-team" name="plan" value="team" disabled>
+        Team
+      </.bc_radio_group_item>
+    </.bc_radio_group>
+  ```
+
+  Full reference: docs/examples.md#radio-group
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

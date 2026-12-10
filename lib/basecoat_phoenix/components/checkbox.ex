@@ -1,6 +1,22 @@
 defmodule BasecoatPhoenix.Components.Checkbox do
   @moduledoc """
   Basecoat checkbox with its field wrapper.
+
+  ## Usage
+
+  ```heex
+    <.bc_checkbox id="terms" name="terms">Accept the terms</.bc_checkbox>
+
+    <.bc_checkbox id="news" name="news" description="One email per week.">
+      Product news
+    </.bc_checkbox>
+
+    <.bc_checkbox id="locked" name="locked" checked disabled>
+      Locked
+    </.bc_checkbox>
+  ```
+
+  Full reference: docs/examples.md#checkbox
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

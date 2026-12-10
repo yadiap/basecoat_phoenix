@@ -12,6 +12,22 @@ defmodule BasecoatPhoenix.Components.Combobox do
 
   Values are stored in Basecoat's hidden input: a string for single select,
   JSON for multiple select, and JSON objects with `format: "object"`.
+
+  ## Usage
+
+  ```heex
+    <.bc_combobox
+      id="assignee"
+      name="assignee"
+      placeholder="Assign to…"
+      options={[
+        %{value: "ada", label: "Ada Lovelace"},
+        %{value: "grace", label: "Grace Hopper"}
+      ]}
+    />
+  ```
+
+  Full reference: docs/examples.md#combobox
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

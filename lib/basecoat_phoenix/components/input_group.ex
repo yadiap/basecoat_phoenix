@@ -1,6 +1,18 @@
 defmodule BasecoatPhoenix.Components.InputGroup do
   @moduledoc """
   Basecoat input group shell, addons, and action buttons.
+
+  ## Usage
+
+  ```heex
+    <.bc_input_group>
+      <.bc_input_group_addon>https://</.bc_input_group_addon>
+      <.bc_input id="site" name="site" placeholder="example.com" />
+      <.bc_input_group_button label="Copy" phx-click="copy">.com</.bc_input_group_button>
+    </.bc_input_group>
+  ```
+
+  Full reference: docs/examples.md#input-group
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

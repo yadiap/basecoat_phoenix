@@ -2,6 +2,26 @@ defmodule BasecoatPhoenix.Components.Message do
   @moduledoc """
   Basecoat message: one conversation turn. The caller composes the avatar,
   sender, and bubble inside the default slot. No `message-content` class.
+
+  ## Usage
+
+  ```heex
+    <.bc_message_group label="Conversation">
+      <.bc_message>
+        <.bc_avatar><.bc_avatar_fallback>AL</.bc_avatar_fallback></.bc_avatar>
+        <.bc_bubble>Ship it.</.bc_bubble>
+      </.bc_message>
+      <.bc_message align="end">
+        <.bc_bubble>Shipped.</.bc_bubble>
+      </.bc_message>
+    </.bc_message_group>
+  ```
+
+  Full reference: docs/examples.md#message
+
+  ## Notes
+
+    Compose the avatar, sender, and bubble inside the default slot.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

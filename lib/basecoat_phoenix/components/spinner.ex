@@ -5,6 +5,15 @@ defmodule BasecoatPhoenix.Components.Spinner do
 
   `label` is visible text placed after the spinner. Without it the SVG keeps
   `aria-label="Loading"`, exactly as upstream.
+
+  ## Usage
+
+  ```heex
+    <.bc_spinner />
+    <.bc_spinner label="Saving" class="size-4" />
+  ```
+
+  Full reference: docs/examples.md#spinner
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

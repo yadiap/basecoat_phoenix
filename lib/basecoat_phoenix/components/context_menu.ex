@@ -3,6 +3,37 @@ defmodule BasecoatPhoenix.Components.ContextMenu do
   Basecoat context menu: a focusable target that opens a native popover menu
   on right-click, or on Shift+F10 and the Menu key. Ids follow the upstream
   `ID-target` and `ID-menu` pattern.
+
+  ## Usage
+
+  ```heex
+    <.bc_context_menu id="canvas">
+      <.bc_context_menu_target id="canvas" class="flex h-40 items-center justify-center rounded-xl border border-dashed">
+        Right click here
+      </.bc_context_menu_target>
+      <.bc_context_menu_content id="canvas" class="w-40">
+        <.bc_context_menu_group>
+          <.bc_context_menu_item>
+            <span>Back</span>
+            <.bc_context_menu_shortcut>⌘[</.bc_context_menu_shortcut>
+          </.bc_context_menu_item>
+          <.bc_context_menu_item disabled>Forward</.bc_context_menu_item>
+        </.bc_context_menu_group>
+        <.bc_context_menu_separator />
+        <.bc_context_menu_group id="canvas-people" label="People">
+          <.bc_context_menu_checkbox_item checked>Show Bookmarks Bar</.bc_context_menu_checkbox_item>
+          <.bc_context_menu_radio_item checked>Andy</.bc_context_menu_radio_item>
+          <.bc_context_menu_item variant="destructive" data-inset phx-click="delete">Delete</.bc_context_menu_item>
+        </.bc_context_menu_group>
+      </.bc_context_menu_content>
+    </.bc_context_menu>
+  ```
+
+  Full reference: docs/examples.md#context-menu
+
+  ## Notes
+
+    Opens on right-click, Shift+F10, or the Menu key. Basecoat owns the open state.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

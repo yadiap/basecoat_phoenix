@@ -11,6 +11,20 @@ defmodule BasecoatPhoenix.Components.Calendar do
   JavaScript — range mode, default dates, disabled dates — are set by calling
   `basecoat.calendar(root, options)` yourself; the component covers the
   options Flatpickr reads from data attributes.
+
+  ## Usage
+
+  ```heex
+    <.bc_calendar id="trip" name="trip" class="rounded-lg border" />
+
+    <.bc_calendar id="archive" name="archive" month_selector="dropdown" locale="fr" />
+  ```
+
+  Full reference: docs/examples.md#calendar
+
+  ## Notes
+
+    Requires `mix basecoat.install --datepicker`; the Flatpickr script must be on the page.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

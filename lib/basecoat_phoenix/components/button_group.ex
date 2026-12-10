@@ -1,6 +1,17 @@
 defmodule BasecoatPhoenix.Components.ButtonGroup do
   @moduledoc """
   Basecoat button group.
+
+  ## Usage
+
+  ```heex
+    <.bc_button_group label="Zoom">
+      <.bc_button variant="outline" size="sm" phx-click="zoom_out">−</.bc_button>
+      <.bc_button variant="outline" size="sm" phx-click="zoom_in">+</.bc_button>
+    </.bc_button_group>
+  ```
+
+  Full reference: docs/examples.md#button-group
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

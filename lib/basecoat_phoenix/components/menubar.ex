@@ -3,6 +3,31 @@ defmodule BasecoatPhoenix.Components.Menubar do
   Basecoat menubar: a row of application menus with a single Tab stop. The
   runtime manages trigger tab stops, expanded state, and panel `inert`. Ids
   follow the upstream `ID` (trigger) and `ID-menu` (panel) pattern.
+
+  ## Usage
+
+  ```heex
+    <.bc_menubar id="app-menu" label="Application menu">
+      <.bc_menubar_item id="file" label="File">
+        <.bc_menubar_item_action>
+          <span>New Tab</span>
+          <.bc_menubar_shortcut>⌘T</.bc_menubar_shortcut>
+        </.bc_menubar_item_action>
+        <.bc_menubar_separator />
+        <.bc_menubar_item_action disabled>Print…</.bc_menubar_item_action>
+      </.bc_menubar_item>
+      <.bc_menubar_item id="view" label="View" align="end" class="w-44">
+        <.bc_menubar_item_checkbox checked>Full URLs</.bc_menubar_item_checkbox>
+        <.bc_menubar_item_radio checked>Light</.bc_menubar_item_radio>
+      </.bc_menubar_item>
+    </.bc_menubar>
+  ```
+
+  Full reference: docs/examples.md#menubar
+
+  ## Notes
+
+    One Tab stop for the whole bar. Basecoat owns trigger tab stops and panel `inert`.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

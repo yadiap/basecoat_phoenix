@@ -4,6 +4,29 @@ defmodule BasecoatPhoenix.Components.NativeSelect do
 
   Pass `options` (`%{value:, label:, disabled:, selected:}`), or use the
   `inner_block` slot for custom `<option>` children.
+
+  ## Usage
+
+  ```heex
+    <.bc_native_select
+      id="fruit"
+      name="fruit"
+      value="banana"
+      options={[
+        %{value: "apple", label: "Apple"},
+        %{value: "banana", label: "Banana"},
+        %{value: "cherry", label: "Cherry", disabled: true}
+      ]}
+    />
+
+    <.bc_native_select id="size" name="size">
+      <option value="s">Small</option>
+      <option value="m" selected>Medium</option>
+      <option value="l">Large</option>
+    </.bc_native_select>
+  ```
+
+  Full reference: docs/examples.md#native-select
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

@@ -2,6 +2,19 @@ defmodule BasecoatPhoenix.Components.ThemeSwitcher do
   @moduledoc """
   Basecoat theme switcher. Renders the upstream button; `basecoat_live.js`
   toggles the theme when `data-basecoat-theme-toggle` is clicked.
+
+  ## Usage
+
+  ```heex
+    <.bc_theme_switcher />
+    <.bc_theme_switcher label="Switch theme" side="top" />
+  ```
+
+  Full reference: docs/examples.md#theme-switcher
+
+  ## Notes
+
+    Toggles `html.dark` and stores the choice in `localStorage.themeMode`.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

@@ -5,6 +5,25 @@ defmodule BasecoatPhoenix.Components.Attachment do
   The root is `<div>` by default; `as="li"` renders a list item. Children go in
   upstream order: media, content, optional full-card `<a>`/`<button>`, actions.
   No `attachment-*` classes.
+
+  ## Usage
+
+  ```heex
+    <.bc_attachment>
+      <.bc_attachment_media>
+        <.bc_avatar><.bc_avatar_fallback>PDF</.bc_avatar_fallback></.bc_avatar>
+      </.bc_attachment_media>
+      <.bc_attachment_content>
+        <.bc_attachment_title>invoice.pdf</.bc_attachment_title>
+        <.bc_attachment_description>128 KB</.bc_attachment_description>
+      </.bc_attachment_content>
+      <.bc_attachment_actions>
+        <.bc_button variant="ghost" size="icon-sm" aria-label="Remove">×</.bc_button>
+      </.bc_attachment_actions>
+    </.bc_attachment>
+  ```
+
+  Full reference: docs/examples.md#attachment
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

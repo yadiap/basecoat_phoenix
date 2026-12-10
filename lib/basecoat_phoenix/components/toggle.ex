@@ -1,6 +1,17 @@
 defmodule BasecoatPhoenix.Components.Toggle do
   @moduledoc """
   Basecoat toggle: a native checkbox or radio styled as a button.
+
+  ## Usage
+
+  ```heex
+    <.bc_toggle name="bold" value="bold">Bold</.bc_toggle>
+    <.bc_toggle name="italic" value="italic" checked variant="outline">Italic</.bc_toggle>
+    <.bc_toggle name="strike" value="strike" variant="ghost" size="sm">Strike</.bc_toggle>
+    <.bc_toggle type="radio" name="align" value="left" checked>Left</.bc_toggle>
+  ```
+
+  Full reference: docs/examples.md#toggle
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

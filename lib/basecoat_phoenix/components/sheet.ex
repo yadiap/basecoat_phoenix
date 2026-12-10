@@ -2,6 +2,22 @@ defmodule BasecoatPhoenix.Components.Sheet do
   @moduledoc """
   Basecoat sheet: a native `<dialog class="sheet">` panel pinned to a viewport
   edge. Defaults to the right side; it reuses Basecoat's drawer script.
+
+  ## Usage
+
+  ```heex
+    <.bc_sheet_trigger dialog="edit-sheet">Edit profile</.bc_sheet_trigger>
+
+    <.bc_sheet id="edit-sheet" title="Edit profile" description="Changes are saved immediately.">
+      <p>Body content.</p>
+      <:footer>
+        <.bc_button phx-click="save">Save</.bc_button>
+        <.bc_button variant="outline" data-basecoat-dialog-close>Close</.bc_button>
+      </:footer>
+    </.bc_sheet>
+  ```
+
+  Full reference: docs/examples.md#sheet
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

@@ -5,6 +5,29 @@ defmodule BasecoatPhoenix.Components.Carousel do
 
   The buttons are direct children of `.carousel`, Previous before Next, and
   stay `hidden` until Basecoat's carousel script initializes them.
+
+  ## Usage
+
+  ```heex
+    <.bc_carousel id="featured" label="Featured items" class="max-w-xs">
+      <.bc_carousel_content label="Slides">
+        <.bc_carousel_item>
+          <.bc_card>
+            <.bc_card_content>First</.bc_card_content>
+          </.bc_card>
+        </.bc_carousel_item>
+        <.bc_carousel_item>
+          <.bc_card>
+            <.bc_card_content>Second</.bc_card_content>
+          </.bc_card>
+        </.bc_carousel_item>
+      </.bc_carousel_content>
+      <.bc_carousel_previous />
+      <.bc_carousel_next />
+    </.bc_carousel>
+  ```
+
+  Full reference: docs/examples.md#carousel
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

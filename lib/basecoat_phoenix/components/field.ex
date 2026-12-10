@@ -1,6 +1,31 @@
 defmodule BasecoatPhoenix.Components.Field do
   @moduledoc """
   Basecoat field layout: fieldset, field, label, description, and error.
+
+  ## Usage
+
+  ```heex
+    <.bc_fieldset legend="Notification preferences">
+      <.bc_field>
+        <.bc_field_label for="digest">Weekly digest</.bc_field_label>
+        <.bc_native_select
+          id="digest"
+          name="digest"
+          options={[
+            %{value: "daily", label: "Daily"},
+            %{value: "weekly", label: "Weekly"},
+            %{value: "never", label: "Never"}
+          ]}
+        />
+      </.bc_field>
+    </.bc_fieldset>
+  ```
+
+  Full reference: docs/examples.md#fieldset
+
+  ## Notes
+
+    Use `bc_field` for one row: label, control, and optional description or error.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic

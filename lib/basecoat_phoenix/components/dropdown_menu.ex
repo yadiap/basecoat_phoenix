@@ -3,6 +3,39 @@ defmodule BasecoatPhoenix.Components.DropdownMenu do
   Basecoat dropdown menu: a relative wrapper around a trigger button and an
   inline popover. Ids follow the upstream `ID-trigger`, `ID-popover`, and
   `ID-menu` pattern.
+
+  ## Usage
+
+  ```heex
+    <.bc_dropdown_menu id="account-menu">
+      <.bc_dropdown_menu_trigger id="account-menu">Open</.bc_dropdown_menu_trigger>
+      <.bc_dropdown_menu_content id="account-menu" class="w-40">
+        <.bc_dropdown_menu_group id="account-menu-profile" label="My Account">
+          <.bc_dropdown_menu_item>
+            <span>Profile</span>
+            <.bc_dropdown_menu_shortcut>⇧⌘P</.bc_dropdown_menu_shortcut>
+          </.bc_dropdown_menu_item>
+          <.bc_dropdown_menu_item phx-click="billing">Billing</.bc_dropdown_menu_item>
+          <.bc_dropdown_menu_checkbox_item checked>Status bar</.bc_dropdown_menu_checkbox_item>
+          <.bc_dropdown_menu_radio_item checked>Bottom</.bc_dropdown_menu_radio_item>
+        </.bc_dropdown_menu_group>
+        <.bc_dropdown_menu_separator />
+        <.bc_dropdown_menu_group id="account-menu-more">
+          <.bc_dropdown_menu_label id="account-menu-more-label">More</.bc_dropdown_menu_label>
+          <.bc_dropdown_menu_item>Help</.bc_dropdown_menu_item>
+        </.bc_dropdown_menu_group>
+        <.bc_dropdown_menu_separator />
+        <.bc_dropdown_menu_item disabled>API</.bc_dropdown_menu_item>
+        <.bc_dropdown_menu_item variant="destructive" phx-click="logout">Log out</.bc_dropdown_menu_item>
+      </.bc_dropdown_menu_content>
+    </.bc_dropdown_menu>
+  ```
+
+  Full reference: docs/examples.md#dropdown-menu
+
+  ## Notes
+
+    Basecoat owns the open state; Tab closes it and moves focus to the next control.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]

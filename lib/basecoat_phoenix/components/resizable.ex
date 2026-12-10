@@ -3,6 +3,26 @@ defmodule BasecoatPhoenix.Components.Resizable do
   Basecoat resizable: two panels separated by a handle you can drag or adjust
   with the keyboard. The runtime makes the separator focusable and updates
   `aria-valuenow` as the size changes.
+
+  ## Usage
+
+  ```heex
+    <.bc_resizable id="workspace" size={25} class="rounded-lg border" style="height: 200px">
+      <.bc_resizable_panel id="one">
+        <div class="flex h-full items-center justify-center p-6">One</div>
+      </.bc_resizable_panel>
+      <.bc_resizable_separator controls="one" label="One" />
+      <.bc_resizable_panel>
+        <div class="flex h-full items-center justify-center p-6">Two</div>
+      </.bc_resizable_panel>
+    </.bc_resizable>
+  ```
+
+  Full reference: docs/examples.md#resizable
+
+  ## Notes
+
+    The separator is focusable, and Basecoat updates `aria-valuenow` while dragging.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
