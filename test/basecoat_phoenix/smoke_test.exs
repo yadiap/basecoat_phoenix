@@ -5,7 +5,7 @@ defmodule BasecoatPhoenix.SmokeTest do
     assert Code.ensure_loaded?(BasecoatPhoenix)
   end
 
-  test "every 1.4.1 component module is loaded" do
+  test "every component added from 1.4.0 through 1.4.5 is loaded" do
     for module <- [
           ContextMenu,
           Menubar,
@@ -13,7 +13,10 @@ defmodule BasecoatPhoenix.SmokeTest do
           Resizable,
           HoverCard,
           Calendar,
-          DatePicker
+          DatePicker,
+          Questionnaire,
+          ScrollArea,
+          MessageScroller
         ] do
       assert Code.ensure_loaded?(Module.concat(BasecoatPhoenix.Components, module)),
              "#{module} is not loaded"

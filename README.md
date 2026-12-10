@@ -203,13 +203,13 @@ and add its import.
 
 ## Components
 
-58 upstream components, plus one convenience helper (`bc_spinner`, which
+61 upstream components, plus one convenience helper (`bc_spinner`, which
 upstream documents as having no dedicated component). Every subcomponent uses
 the `bc_` prefix, so nothing collides with Phoenix's `core_components`.
 
-Five upstream pages are patterns, not components, and ship as documented
-attributes and utility classes only: Direction, Aspect Ratio, Scroll Area, Data
-Table, and Tooltip.
+Four upstream pages are patterns, not components, and ship as documented
+attributes and utility classes only: Direction, Aspect Ratio, Data Table, and
+Tooltip.
 
 Copy-paste examples for every component are in
 [`docs/examples.md`](docs/examples.md). A test fails if a component ships

@@ -31,6 +31,7 @@ defmodule BasecoatPhoenix.Components do
       import BasecoatPhoenix.Components.Checkbox
       import BasecoatPhoenix.Components.RadioGroup
       import BasecoatPhoenix.Components.Switch
+      import BasecoatPhoenix.Components.Questionnaire
       import BasecoatPhoenix.Components.Toggle
       import BasecoatPhoenix.Components.ToggleGroup
       import BasecoatPhoenix.Components.InputGroup
@@ -40,6 +41,7 @@ defmodule BasecoatPhoenix.Components do
       import BasecoatPhoenix.Components.Calendar
       import BasecoatPhoenix.Components.DatePicker
       import BasecoatPhoenix.Components.Item
+      import BasecoatPhoenix.Components.ScrollArea
       import BasecoatPhoenix.Components.Empty
       import BasecoatPhoenix.Components.Collapsible
       import BasecoatPhoenix.Components.Accordion
@@ -47,6 +49,7 @@ defmodule BasecoatPhoenix.Components do
       import BasecoatPhoenix.Components.Alert
       import BasecoatPhoenix.Components.Bubble
       import BasecoatPhoenix.Components.Message
+      import BasecoatPhoenix.Components.MessageScroller
       import BasecoatPhoenix.Components.Marker
       import BasecoatPhoenix.Components.Attachment
       import BasecoatPhoenix.Components.Trace

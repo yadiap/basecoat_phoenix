@@ -319,6 +319,25 @@ Renders `<section class="empty">`. `bc_empty_title` renders `h3` by default; `as
 
 Attrs: `bc_empty` — `class`; `bc_empty_title` — `as` (default `"h3"`); the other helpers take `class`.
 
+## Scroll area
+
+```heex
+<.bc_scroll_area
+  label="Release notes"
+  class="h-72 w-48 overflow-y-auto rounded-md border"
+  thin
+>
+  <ul class="p-4">
+    <li>v1.2.0</li>
+    <li>v1.1.0</li>
+  </ul>
+</.bc_scroll_area>
+```
+
+A focusable native scroller: `role="region"` and `tabindex="0"` so keyboard users can scroll it. Give it a height or width plus `overflow-y-auto` or `overflow-x-auto`. `thin` adds the compact `scrollbar-thin` style; pair it with `scroll-fade` or `scroll-fade-x` to fade the edges.
+
+Attrs: `bc_scroll_area` — `label` (required), `thin`, `class`.
+
 ## Table
 
 ```heex
@@ -1649,6 +1668,29 @@ name, value, and error state:
 `bc_switch`, `bc_toggle`, `bc_radio_group_item`, `bc_slider`, `bc_input_otp`,
 `bc_native_select`, `bc_select`, and `bc_combobox` accept `field` too.
 
+## Questionnaire
+
+```heex
+<.bc_questionnaire action="/survey" method="post">
+  <.bc_questionnaire_question legend="What should we review?">
+    <.bc_questionnaire_choice type="radio" name="review" value="code" checked>
+      Code
+      <:shortcut>1</:shortcut>
+    </.bc_questionnaire_choice>
+    <.bc_questionnaire_choice type="radio" name="review" value="docs">
+      Documentation
+    </.bc_questionnaire_choice>
+  </.bc_questionnaire_question>
+  <.bc_questionnaire_footer>
+    <.bc_button type="submit" class="ms-auto">Submit</.bc_button>
+  </.bc_questionnaire_footer>
+</.bc_questionnaire>
+```
+
+A native form with one `<fieldset>` and `<legend>` per question. Choices are labels wrapping the control, a `<span>`, and an optional shortcut `<kbd>`. Step navigation, validation, and keyboard shortcuts belong to the app; `method` defaults to `"post"`.
+
+Attrs: `bc_questionnaire` — `action`, `method` (default `"post"`), `class`; `bc_questionnaire_question` — `legend` (required), `class`; `bc_questionnaire_choice` — `type` (default `"radio"`), `name` (required), `value` (required), `checked`, `disabled`, `required`, `shortcut` slot, `class`; `bc_questionnaire_footer` — `class`.
+
 ---
 
 ## Messaging
@@ -1697,6 +1739,23 @@ Attrs: `bc_bubble` — `variant` (secondary, muted, tinted, outline, ghost, dest
 One conversation turn per message. The caller composes the avatar, sender, and bubble inside the slot; the component only supplies the row. `bc_message` renders `<li>` by default and `bc_message_group` renders a labelled list.
 
 Attrs: `bc_message` — `as` (default `"li"`), `align` (start, end), `class`; `bc_message_group` — `label`, `class`.
+
+### Message scroller
+
+```heex
+<.bc_message_scroller label="Messages" class="h-96">
+  <.bc_message_group label="Conversation">
+    <.bc_message>
+      <.bc_avatar><.bc_avatar_fallback>AL</.bc_avatar_fallback></.bc_avatar>
+      <.bc_bubble>Ship it.</.bc_bubble>
+    </.bc_message>
+  </.bc_message_group>
+</.bc_message_scroller>
+```
+
+A height-constrained `role="log"` region with `tabindex="0"`. The app decides when to follow streamed replies or load older messages; scroll only when the reader is already at the bottom.
+
+Attrs: `label` (required), `class`.
 
 ### Marker
 
@@ -1786,7 +1845,6 @@ directly in your markup:
 - **Direction** — set `dir="rtl"` on a wrapper; icons marked `data-rtl-flip`
   mirror.
 - **Aspect ratio** — `<div class="aspect-video">…</div>`.
-- **Scroll area** — add `class="scrollbar"` to a scrollable element.
 - **Data table** — compose `bc_table_*` with your own sorting and paging.
 - **Tooltip** — `<button data-tooltip="Copy" data-side="bottom">…</button>`.
   It shows on hover and on keyboard focus; `data-side` is `top`, `right`,
