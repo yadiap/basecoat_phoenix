@@ -144,6 +144,16 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 - Keyboard: Tab reaches each control, Space toggles it, arrow keys move within
   a radio group.
 
+## Questionnaire
+
+- The root is a native `<form>` with one `<fieldset>` and `<legend>` per
+  question and a `<footer>` for actions.
+- Each choice is a `<label>` with the input, a `<span>`, and an optional
+  `<kbd>` shortcut; the whole row is clickable.
+- Submit with JavaScript disabled; the named control still posts.
+- If the app adds step navigation, advancing keeps focus inside the new
+  question and keyboard shortcuts do not fire while typing in freeform answers.
+
 ## Input group
 
 - `bc_input_group` renders a borderless input inside the group shell.
@@ -192,6 +202,14 @@ installer already wires `priv/basecoat/basecoat_live.js` through
   description.
 - An icon-only figure is styled automatically.
 - `bc_empty_content` or `bc_empty_footer` holds the actions.
+
+## Scroll Area
+
+- Give the viewport a height and `overflow-y-auto`; the scrollbar picks up
+  Basecoat tokens.
+- `thin` uses the compact scrollbar width.
+- Tab focuses the viewport; arrow keys, Page Down, and End scroll it.
+- Add `scroll-fade`; the top and bottom edges fade as the content scrolls.
 
 ## Collapsible
 
@@ -247,6 +265,14 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 - `align="end"` reverses the row for outgoing messages.
 - `as="div"` renders a standalone message outside a list.
 - `bc_message_group` with `class="message-group"` hides the repeated avatar.
+
+## Message Scroller
+
+- The root is a `role="log"` region with `tabindex="0"` and the label as its
+  accessible name.
+- Focus the scroller and press Page Down / End; the transcript scrolls.
+- Append a message while the reader is at the bottom; it stays pinned to the
+  bottom. Append while the reader is scrolled up; the position does not jump.
 
 ## Marker
 
@@ -374,10 +400,13 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 
 ## Popover
 
-- The trigger toggles `aria-expanded` and the content's `aria-hidden`.
+- The trigger toggles `aria-expanded`, the content's `aria-hidden`, and its
+  `inert` state.
+- A closed popover starts `inert`; Tab never enters its controls.
 - An outside click closes it.
 - `side` and `align` position the panel against the trigger.
-- An open popover survives an unrelated LiveView update.
+- An open popover survives an unrelated LiveView update, stays open, and stays
+  focusable after the morph.
 
 ## Toast
 
@@ -388,6 +417,8 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 - `category="error"` renders `role="alert"`; everything else uses `status`.
 - `duration="-1"` keeps a toast open; `close_button={false}` removes the icon.
 - A server-rendered `bc_toast` inside the toaster is initialized on mount.
+- A new toast enters with the CSS `@starting-style` animation, with no JS class
+  toggle.
 
 ## Flash
 
@@ -428,8 +459,12 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 
 ## Navigation Menu
 
+- Each trigger opens the panel inside its own `<li>`; the panel aligns to that
+  trigger, not to a shared viewport.
 - Hover or click opens a dropdown panel; Escape closes it and returns focus.
 - Left and Right move between visible top-level items.
+- Tab moves through the top-level triggers and links only; a closed panel is
+  `inert` and its links are not focusable.
 - Enter, Space, or Down on a trigger opens the panel and focuses its first link.
 - An open panel survives an unrelated LiveView update.
 
@@ -463,6 +498,18 @@ date-picker script the markup renders but nothing initializes.
 - With `end_name`, an unfinished range submits an empty end date.
 - `month_selector="dropdown"` swaps the month header for a select.
 - Tabbing out of an open calendar closes the popup.
+
+## Utilities
+
+- `scrollbar` styles the native scrollbar; `scrollbar-thin` uses the compact
+  width. Override `--scrollbar-thumb`, `--scrollbar-track`, and
+  `--scrollbar-width` and confirm the change.
+- `scroll-fade` fades the top and bottom edges of a scroller; `scroll-fade-x`
+  fades the inline edges and flips under `dir="rtl"`.
+- `shimmer` animates pending text; it stops under
+  `prefers-reduced-motion: reduce` and forced colors.
+- `transition-details` animates a native `<details>`; with reduced motion it
+  opens and closes without animation.
 
 ## Cross-cutting checks
 
