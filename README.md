@@ -213,7 +213,13 @@ Tooltip.
 
 Copy-paste examples for every component are in
 [`docs/examples.md`](docs/examples.md). A test fails if a component ships
-without an example, so the file stays complete.
+without an example, so the file stays complete. Whole-page compositions are in
+[`docs/recipes.md`](docs/recipes.md).
+
+[`docs/components.json`](docs/components.json) is a generated catalog of every
+component with its attrs, slots, defaults, example link, and required installer
+flags. Run `mix basecoat.catalog` after changing a component;
+`mix basecoat.catalog --check` fails when the file is stale.
 
 Working with an AI agent? [`llms.txt`](llms.txt) is a compact catalog of the
 API, install steps, and rules; [`AGENTS.md`](AGENTS.md) holds the rules for

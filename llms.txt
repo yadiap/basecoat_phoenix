@@ -8,6 +8,10 @@
 - Docs: <https://github.com/yadiap/basecoat_phoenix/blob/main/README.md>
 - Copy-paste examples for every component:
   <https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md>
+- Full-page recipes (form in a dialog, table, app shell, tabs, command palette):
+  <https://github.com/yadiap/basecoat_phoenix/blob/main/docs/recipes.md>
+- Machine-readable catalog (attrs, slots, defaults, example links):
+  <https://github.com/yadiap/basecoat_phoenix/blob/main/docs/components.json>
 - Upstream: <https://basecoatui.com>
 
 ## Install
@@ -43,6 +47,14 @@ end
 
 Requirements: Elixir `~> 1.15`, Phoenix `~> 1.8`, `phoenix_live_view ~> 1.2`,
 `phoenix_html ~> 4.0`, Tailwind CSS 4.3+.
+
+## Machine-readable catalog
+
+`docs/components.json` lists every component with its summary, attrs (`name`,
+`type`, `required`, `default`, `slot`, `doc`), slots, example anchor, and extra
+`install_flags`. Read it instead of parsing the Markdown when you need exact
+signatures. `mix basecoat.catalog` regenerates it; `mix basecoat.catalog --check`
+fails when the file is stale.
 
 ## Rules
 
@@ -254,6 +266,13 @@ matching section of `docs/examples.md` with a full example.
 - `bc_trace`, `bc_trace_item`, `bc_trace_line`, `bc_trace_detail` — agent turn
   steps; `details` expands one line.
   [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#trace)
+
+## Recipes
+
+`docs/recipes.md` composes the components into whole pages: a form in a dialog,
+a table with row actions and an alert dialog, an app shell with sidebar and
+toasts, a settings page with tabs, and a command palette. Read it before
+building a page from scratch.
 
 ## Utilities
 

@@ -22,8 +22,11 @@ pre-1.0 and not on Hex.
   and invalid state for form components.
 - `lib/basecoat_phoenix/installer.ex`, `lib/mix/tasks/basecoat.install.ex` —
   the `mix basecoat.install` task.
+- `lib/basecoat_phoenix/catalog.ex`, `lib/mix/tasks/basecoat.catalog.ex` —
+  generates `docs/components.json` from Phoenix's attr and slot metadata.
 - `priv/basecoat/` — vendored upstream tree. Never hand-edit.
 - `docs/examples.md` — the user-facing reference for every component.
+- `docs/recipes.md` — whole-page compositions that combine components.
 - `test/` — ExUnit; `test/support/component_case.ex` renders components and
   asserts markup.
 
@@ -34,6 +37,8 @@ mix test
 mix format
 mix format --check-formatted
 mix docs
+mix basecoat.catalog
+mix basecoat.catalog --check
 ```
 
 There is no JS build and no network access is required.
@@ -60,7 +65,10 @@ There is no JS build and no network access is required.
    `test/basecoat_phoenix/smoke_test.exs`.
 5. **`llms.txt` is the consumer catalog.** When you add, rename, or remove a
    `bc_*` function, update its entry there as well.
-6. Do not bump `mix.exs` version or tags unless asked. Releases are tagged
+6. **Regenerate `docs/components.json` after any component change** with
+   `mix basecoat.catalog`. A test fails when the file is stale. `mix
+   basecoat.catalog --check` is the fast check.
+7. Do not bump `mix.exs` version or tags unless asked. Releases are tagged
    `vX.Y.Z`; a breaking component API change bumps the minor version while
    pre-1.0.
 
