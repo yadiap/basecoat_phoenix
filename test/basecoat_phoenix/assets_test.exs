@@ -53,8 +53,8 @@ defmodule BasecoatPhoenix.AssetsTest do
     assert MapSet.equal?(listed, MapSet.difference(on_disk, MapSet.new(@unpinned)))
   end
 
-  test "version file is 1.4.3" do
-    assert File.read!(Path.join(priv_dir(), "VERSION")) |> String.trim() == "1.4.3"
+  test "version file is 1.4.4" do
+    assert File.read!(Path.join(priv_dir(), "VERSION")) |> String.trim() == "1.4.4"
   end
 
   # 1.4.1 moved component structure into components/*.css and visuals into
