@@ -6,7 +6,7 @@ defmodule BasecoatPhoenix.Components.Accordion do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:multiple, :boolean, default: false)
+  attr(:multiple, :boolean, default: false, doc: "Allow several items to stay open at once.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -23,8 +23,12 @@ defmodule BasecoatPhoenix.Components.Accordion do
     """
   end
 
-  attr(:open, :boolean, default: false)
-  attr(:disabled, :boolean, default: false)
+  attr(:open, :boolean,
+    default: false,
+    doc: "Start this item open. Basecoat owns the state after mount."
+  )
+
+  attr(:disabled, :boolean, default: false, doc: "Render the trigger inert and greyed out.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

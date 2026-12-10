@@ -9,11 +9,16 @@ defmodule BasecoatPhoenix.Components.Toggle do
   attr(:id, :string, default: nil)
   attr(:name, :string, default: nil)
   attr(:value, :any, default: nil)
-  attr(:type, :string, default: "checkbox")
-  attr(:checked, :boolean, default: false)
+
+  attr(:type, :string,
+    default: "checkbox",
+    doc: "Native input type; radio submits one value per group."
+  )
+
+  attr(:checked, :boolean, default: false, doc: "This toggle is on.")
   attr(:disabled, :boolean, default: false)
-  attr(:variant, :string, default: nil)
-  attr(:size, :string, default: nil)
+  attr(:variant, :string, default: nil, doc: "Upstream toggle style.")
+  attr(:size, :string, default: nil, doc: "Toggle size.")
   attr(:field, :any, default: nil)
   attr(:class, :string, default: nil)
   attr(:rest, :global)

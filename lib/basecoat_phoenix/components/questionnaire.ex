@@ -7,7 +7,7 @@ defmodule BasecoatPhoenix.Components.Questionnaire do
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
   attr(:action, :string, default: nil)
-  attr(:method, :string, default: "post")
+  attr(:method, :string, default: "post", doc: "Native form method.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -39,16 +39,16 @@ defmodule BasecoatPhoenix.Components.Questionnaire do
     """
   end
 
-  attr(:type, :string, default: "radio")
+  attr(:type, :string, default: "radio", doc: "Native input type for the choice.")
   attr(:name, :string, required: true)
   attr(:value, :any, required: true)
   attr(:checked, :boolean, default: false)
   attr(:disabled, :boolean, default: false)
-  attr(:required, :boolean, default: false)
+  attr(:required, :boolean, default: false, doc: "Mark the control required.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
-  slot(:shortcut)
+  slot(:shortcut, doc: "Keyboard hint rendered in a kbd.")
 
   def bc_questionnaire_choice(assigns) do
     ~H"""

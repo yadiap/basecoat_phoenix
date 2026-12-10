@@ -11,9 +11,9 @@ defmodule BasecoatPhoenix.Components.Sheet do
   attr(:id, :string, required: true)
   attr(:title, :string, required: true)
   attr(:description, :string, default: nil)
-  attr(:side, :string, default: "right")
-  attr(:close_button, :boolean, default: true)
-  attr(:open, :boolean, default: false)
+  attr(:side, :string, default: "right", doc: "Viewport edge the sheet is pinned to.")
+  attr(:close_button, :boolean, default: true, doc: "Render the close control.")
+  attr(:open, :boolean, default: false, doc: "Render the sheet open on mount.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:footer)
@@ -72,7 +72,7 @@ defmodule BasecoatPhoenix.Components.Sheet do
     """
   end
 
-  attr(:dialog, :string, required: true)
+  attr(:dialog, :string, required: true, doc: "Id of the sheet this trigger opens.")
   attr(:variant, :string, default: "outline")
   attr(:class, :string, default: nil)
   attr(:rest, :global)

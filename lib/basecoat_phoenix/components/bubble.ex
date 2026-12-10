@@ -7,14 +7,14 @@ defmodule BasecoatPhoenix.Components.Bubble do
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
   attr(:variant, :string, default: nil)
-  attr(:align, :string, default: nil)
+  attr(:align, :string, default: nil, doc: "Row alignment; use end for outgoing messages.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 
   slot :reactions do
     attr(:label, :string)
     attr(:side, :string)
-    attr(:align, :string)
+    attr(:align, :string, doc: "Row alignment; use end for outgoing messages.")
   end
 
   slot(:inner_block, required: true)

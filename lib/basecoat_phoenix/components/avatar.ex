@@ -5,7 +5,7 @@ defmodule BasecoatPhoenix.Components.Avatar do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic
 
-  attr(:size, :string, default: nil)
+  attr(:size, :string, default: nil, doc: "Avatar size; sm is smaller than the default.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

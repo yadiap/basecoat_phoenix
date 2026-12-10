@@ -5,8 +5,8 @@ defmodule BasecoatPhoenix.Components.Field do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic
 
-  attr(:legend, :string, default: nil)
-  attr(:as, :string, default: "fieldset")
+  attr(:legend, :string, default: nil, doc: "Legend text for the fieldset.")
+  attr(:as, :string, default: "fieldset", doc: "Root element; div renders a role=group wrapper.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -24,7 +24,7 @@ defmodule BasecoatPhoenix.Components.Field do
     """
   end
 
-  attr(:orientation, :string, default: nil)
+  attr(:orientation, :string, default: nil, doc: "Put the label beside the control.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -42,7 +42,7 @@ defmodule BasecoatPhoenix.Components.Field do
     """
   end
 
-  attr(:for, :string, default: nil)
+  attr(:for, :string, default: nil, doc: "Id of the control this label describes.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

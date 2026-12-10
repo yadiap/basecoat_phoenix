@@ -15,11 +15,11 @@ defmodule BasecoatPhoenix.Components.Slider do
 
   attr(:id, :string, required: true)
   attr(:name, :string, default: nil)
-  attr(:field, :any, default: nil)
-  attr(:min, :any, default: 0)
-  attr(:max, :any, default: 100)
-  attr(:step, :any, default: nil)
-  attr(:value, :any, default: nil)
+  attr(:field, :any, default: nil, doc: "Ecto field; derives id, name, value, and invalid state.")
+  attr(:min, :any, default: 0, doc: "Smallest value.")
+  attr(:max, :any, default: 100, doc: "Largest value.")
+  attr(:step, :any, default: nil, doc: "Increment between values.")
+  attr(:value, :any, default: nil, doc: "Current value.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 

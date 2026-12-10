@@ -5,11 +5,16 @@ defmodule BasecoatPhoenix.Components.Button do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:variant, :string, default: nil)
-  attr(:size, :string, default: nil)
-  attr(:type, :string, default: "button")
-  attr(:href, :string, default: nil)
-  attr(:disabled, :boolean, default: false)
+  attr(:variant, :string, default: nil, doc: "Visual style. Omit for the primary button.")
+
+  attr(:size, :string,
+    default: nil,
+    doc: "Button size; icon sizes take an icon and an aria-label."
+  )
+
+  attr(:type, :string, default: "button", doc: "Native button type. Defaults to button.")
+  attr(:href, :string, default: nil, doc: "Render an anchor instead of a button.")
+  attr(:disabled, :boolean, default: false, doc: "Applies to the button form only.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

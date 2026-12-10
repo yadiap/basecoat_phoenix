@@ -24,8 +24,8 @@ defmodule BasecoatPhoenix.Components.HoverCard do
   # Supplementary preview. Defaults to bottom center; override timing with
   # Tailwind `delay-*` utilities on the trigger or preview.
   attr(:id, :string, default: nil)
-  attr(:side, :string, default: nil)
-  attr(:align, :string, default: nil)
+  attr(:side, :string, default: nil, doc: "Placement relative to the trigger.")
+  attr(:align, :string, default: nil, doc: "Alignment relative to the trigger.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

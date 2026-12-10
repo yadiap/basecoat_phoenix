@@ -5,7 +5,7 @@ defmodule BasecoatPhoenix.Components.InputGroup do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:orientation, :string, default: nil)
+  attr(:orientation, :string, default: nil, doc: "Stack the controls vertically.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -22,7 +22,7 @@ defmodule BasecoatPhoenix.Components.InputGroup do
     """
   end
 
-  attr(:align, :string, default: nil)
+  attr(:align, :string, default: nil, doc: "Inline edge the addon sticks to.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -32,10 +32,14 @@ defmodule BasecoatPhoenix.Components.InputGroup do
     """
   end
 
-  attr(:as, :string, default: "button")
-  attr(:type, :string, default: "button")
-  attr(:label, :string, default: nil)
-  attr(:align, :string, default: nil)
+  attr(:as, :string,
+    default: "button",
+    doc: "Div renders a role=group wrapper for several controls."
+  )
+
+  attr(:type, :string, default: "button", doc: "Native button type.")
+  attr(:label, :string, default: nil, doc: "Accessible name for the button.")
+  attr(:align, :string, default: nil, doc: "Inline edge the addon sticks to.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

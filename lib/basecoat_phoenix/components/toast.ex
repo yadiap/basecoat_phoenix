@@ -16,7 +16,7 @@ defmodule BasecoatPhoenix.Components.Toast do
   The single toaster container. Fixed `id="toaster"`; `basecoat_live.js` looks
   the element up by that id.
   """
-  attr(:align, :string, default: nil)
+  attr(:align, :string, default: nil, doc: "Placement on small screens and up.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block)
@@ -37,15 +37,19 @@ defmodule BasecoatPhoenix.Components.Toast do
     """
   end
 
-  attr(:category, :string, default: nil)
-  attr(:duration, :any, default: nil)
+  attr(:category, :string,
+    default: nil,
+    doc: "Severity shown by the toast; error becomes role=alert."
+  )
+
+  attr(:duration, :any, default: nil, doc: "Milliseconds visible; -1 keeps it open.")
   attr(:title, :string, default: nil)
   attr(:description, :string, default: nil)
-  attr(:close_button, :boolean, default: true)
+  attr(:close_button, :boolean, default: true, doc: "Render the dismiss control.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
-  slot(:icon)
-  slot(:footer)
+  slot(:icon, doc: "Replaces the category icon.")
+  slot(:footer, doc: "Actions inside the toast.")
   slot(:inner_block)
 
   def bc_toast(assigns) do

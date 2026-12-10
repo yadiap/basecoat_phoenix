@@ -4,7 +4,7 @@ defmodule BasecoatPhoenix.Components.Collapsible do
   """
   use Phoenix.Component
 
-  attr(:open, :boolean, default: false)
+  attr(:open, :boolean, default: false, doc: "Start the disclosure open. Native details state.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

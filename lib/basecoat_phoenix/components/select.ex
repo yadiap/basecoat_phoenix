@@ -18,12 +18,12 @@ defmodule BasecoatPhoenix.Components.Select do
 
   attr(:id, :string, required: true)
   attr(:name, :string, default: nil)
-  attr(:field, :any, default: nil)
-  attr(:options, :list, required: true)
-  attr(:value, :any, default: nil)
-  attr(:multiple, :boolean, default: false)
-  attr(:format, :string, default: nil)
-  attr(:placeholder, :string, default: nil)
+  attr(:field, :any, default: nil, doc: "Ecto field; derives id, name, value, and invalid state.")
+  attr(:options, :list, required: true, doc: "Flat list or one level of groups.")
+  attr(:value, :any, default: nil, doc: "Selected value; must match one of the options.")
+  attr(:multiple, :boolean, default: false, doc: "Allow more than one selection.")
+  attr(:format, :string, default: nil, doc: "Submit JSON objects with format: object.")
+  attr(:placeholder, :string, default: nil, doc: "Text shown before a value is picked.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 

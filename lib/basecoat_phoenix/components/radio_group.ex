@@ -5,7 +5,7 @@ defmodule BasecoatPhoenix.Components.RadioGroup do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:label, :string, default: nil)
+  attr(:label, :string, default: nil, doc: "Legend for the group.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -27,9 +27,9 @@ defmodule BasecoatPhoenix.Components.RadioGroup do
   attr(:id, :string, required: true)
   attr(:name, :string, required: true)
   attr(:value, :string, required: true)
-  attr(:checked, :boolean, default: false)
+  attr(:checked, :boolean, default: false, doc: "This radio is the selected one.")
   attr(:disabled, :boolean, default: false)
-  attr(:field, :any, default: nil)
+  attr(:field, :any, default: nil, doc: "Ecto field; derives id, name, value, and invalid state.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

@@ -32,7 +32,7 @@ defmodule BasecoatPhoenix.Components.Menubar do
   # `class` sizes the panel, the only visible surface upstream styles.
   attr(:id, :string, required: true)
   attr(:label, :string, required: true)
-  attr(:align, :string, default: nil)
+  attr(:align, :string, default: nil, doc: "Align the panel with the end of its trigger.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -78,7 +78,7 @@ defmodule BasecoatPhoenix.Components.Menubar do
     """
   end
 
-  attr(:checked, :boolean, default: false)
+  attr(:checked, :boolean, default: false, doc: "Mark the item as selected.")
   attr(:disabled, :boolean, default: false)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -97,7 +97,7 @@ defmodule BasecoatPhoenix.Components.Menubar do
     """
   end
 
-  attr(:checked, :boolean, default: false)
+  attr(:checked, :boolean, default: false, doc: "Mark the item as selected.")
   attr(:disabled, :boolean, default: false)
   attr(:rest, :global)
   slot(:inner_block, required: true)

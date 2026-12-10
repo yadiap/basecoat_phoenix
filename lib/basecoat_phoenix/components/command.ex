@@ -10,9 +10,9 @@ defmodule BasecoatPhoenix.Components.Command do
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
   attr(:id, :string, default: nil)
-  attr(:label, :string, default: nil)
-  attr(:labelledby, :string, default: nil)
-  attr(:manual_filter, :boolean, default: false)
+  attr(:label, :string, default: nil, doc: "Accessible name for the command menu.")
+  attr(:labelledby, :string, default: nil, doc: "Element that labels the menu instead of label.")
+  attr(:manual_filter, :boolean, default: false, doc: "Filter items yourself in the server.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -33,9 +33,9 @@ defmodule BasecoatPhoenix.Components.Command do
   end
 
   attr(:id, :string, required: true)
-  attr(:open, :boolean, default: false)
-  attr(:label, :string, default: nil)
-  attr(:labelledby, :string, default: nil)
+  attr(:open, :boolean, default: false, doc: "Render the palette open on mount.")
+  attr(:label, :string, default: nil, doc: "Accessible name for the command menu.")
+  attr(:labelledby, :string, default: nil, doc: "Element that labels the menu instead of label.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -57,8 +57,13 @@ defmodule BasecoatPhoenix.Components.Command do
   end
 
   attr(:id, :string, required: true)
-  attr(:placeholder, :string, default: "Type a command or search...")
-  attr(:value, :string, default: nil)
+
+  attr(:placeholder, :string,
+    default: "Type a command or search...",
+    doc: "Input placeholder text."
+  )
+
+  attr(:value, :string, default: nil, doc: "Initial text in the input.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
 
@@ -99,7 +104,12 @@ defmodule BasecoatPhoenix.Components.Command do
   end
 
   attr(:id, :string, required: true)
-  attr(:empty, :string, default: "No results found.")
+
+  attr(:empty, :string,
+    default: "No results found.",
+    doc: "Text shown when nothing matches the query."
+  )
+
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -120,7 +130,7 @@ defmodule BasecoatPhoenix.Components.Command do
   end
 
   attr(:id, :string, required: true)
-  attr(:label, :string, required: true)
+  attr(:label, :string, required: true, doc: "Accessible name for the command menu.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -133,10 +143,10 @@ defmodule BasecoatPhoenix.Components.Command do
     """
   end
 
-  attr(:filter, :string, default: nil)
-  attr(:keywords, :string, default: nil)
-  attr(:force, :boolean, default: false)
-  attr(:keep_open, :boolean, default: false)
+  attr(:filter, :string, default: nil, doc: "Text Basecoat matches the item against.")
+  attr(:keywords, :string, default: nil, doc: "Hidden words that also match the item.")
+  attr(:force, :boolean, default: false, doc: "Keep the item visible whatever the filter says.")
+  attr(:keep_open, :boolean, default: false, doc: "Leave the palette open after the item runs.")
   attr(:disabled, :boolean, default: false)
   attr(:href, :string, default: nil)
   attr(:class, :string, default: nil)

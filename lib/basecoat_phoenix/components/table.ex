@@ -70,9 +70,9 @@ defmodule BasecoatPhoenix.Components.Table do
     """
   end
 
-  attr(:scope, :string, default: nil)
-  attr(:colspan, :any, default: nil)
-  attr(:rowspan, :any, default: nil)
+  attr(:scope, :string, default: nil, doc: "Tie the cell to its column or row.")
+  attr(:colspan, :any, default: nil, doc: "Cells this cell spans.")
+  attr(:rowspan, :any, default: nil, doc: "Rows this cell spans.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
@@ -84,8 +84,8 @@ defmodule BasecoatPhoenix.Components.Table do
     """
   end
 
-  attr(:colspan, :any, default: nil)
-  attr(:rowspan, :any, default: nil)
+  attr(:colspan, :any, default: nil, doc: "Cells this cell spans.")
+  attr(:rowspan, :any, default: nil, doc: "Rows this cell spans.")
   attr(:rest, :global)
   slot(:inner_block, required: true)
 

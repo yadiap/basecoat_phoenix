@@ -13,7 +13,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Allow several items to stay open at once.",
           "name": "multiple",
           "required": false,
           "slot": null,
@@ -69,7 +69,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Render the trigger inert and greyed out.",
           "name": "disabled",
           "required": false,
           "slot": null,
@@ -77,7 +77,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Start this item open. Basecoat owns the state after mount.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -149,7 +149,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Upstream alert style; only destructive is documented.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -250,7 +250,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Render the dialog open on mount; the client owns it afterwards.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -266,7 +266,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Tighten the dialog padding with sm.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -292,7 +292,7 @@
           "required": false
         },
         {
-          "doc": null,
+          "doc": "Actions the user must pick between.",
           "name": "footer",
           "required": false
         }
@@ -311,7 +311,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the dialog this trigger opens.",
           "name": "dialog",
           "required": true,
           "slot": null,
@@ -383,7 +383,7 @@
       "attrs": [
         {
           "default": "div",
-          "doc": null,
+          "doc": "Root element; li renders a list item.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -399,7 +399,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Stack the thumbnail above the label.",
           "name": "orientation",
           "required": false,
           "slot": null,
@@ -415,7 +415,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Upload or processing state shown in the card.",
           "name": "state",
           "required": false,
           "slot": null,
@@ -575,7 +575,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Avatar size; sm is smaller than the default.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -745,7 +745,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Badge style; omit for the primary style.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -777,7 +777,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -793,7 +793,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -801,7 +801,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -825,7 +825,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -833,7 +833,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -861,7 +861,7 @@
         },
         {
           "default": "Breadcrumb",
-          "doc": null,
+          "doc": "Accessible name for the landmark.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -935,7 +935,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Link target; required for links.",
           "name": "href",
           "required": true,
           "slot": null,
@@ -991,7 +991,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Link target; required for links.",
           "name": "href",
           "required": false,
           "slot": null,
@@ -1047,7 +1047,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Row alignment; use end for outgoing messages.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -1108,7 +1108,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -1124,7 +1124,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -1132,7 +1132,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -1156,7 +1156,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -1164,7 +1164,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -1240,7 +1240,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Applies to the button form only.",
           "name": "disabled",
           "required": false,
           "slot": null,
@@ -1248,7 +1248,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Render an anchor instead of a button.",
           "name": "href",
           "required": false,
           "slot": null,
@@ -1264,7 +1264,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Button size; icon sizes take an icon and an aria-label.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -1272,7 +1272,7 @@
         },
         {
           "default": "button",
-          "doc": null,
+          "doc": "Native button type. Defaults to button.",
           "name": "type",
           "required": false,
           "slot": null,
@@ -1280,7 +1280,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Visual style. Omit for the primary button.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -1360,7 +1360,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Flatpickr locale code, for example en or de.",
           "name": "locale",
           "required": false,
           "slot": null,
@@ -1368,7 +1368,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Swap the month header for a select with dropdown.",
           "name": "month_selector",
           "required": false,
           "slot": null,
@@ -1376,7 +1376,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Form field name; omit to render outside a form.",
           "name": "name",
           "required": false,
           "slot": null,
@@ -1392,7 +1392,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial date as a string Flatpickr can parse.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -1832,7 +1832,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -1848,7 +1848,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -1856,7 +1856,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -1880,7 +1880,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -1888,7 +1888,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -1896,7 +1896,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Chart.js chart type, for example bar or line.",
           "name": "type",
           "required": false,
           "slot": null,
@@ -1932,7 +1932,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Helper text under the label, wired with aria-describedby.",
           "name": "description",
           "required": false,
           "slot": null,
@@ -1948,7 +1948,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -2020,7 +2020,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Tighten the padding with sm.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -2148,7 +2148,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Start the disclosure open. Native details state.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -2227,7 +2227,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Show a control that clears the selection.",
           "name": "clear",
           "required": false,
           "slot": null,
@@ -2235,7 +2235,7 @@
         },
         {
           "default": "No items found.",
-          "doc": null,
+          "doc": "Text shown when nothing matches the query.",
           "name": "empty",
           "required": false,
           "slot": null,
@@ -2243,7 +2243,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -2251,7 +2251,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Submit JSON objects with format: object.",
           "name": "format",
           "required": false,
           "slot": null,
@@ -2267,7 +2267,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Allow more than one selection.",
           "name": "multiple",
           "required": false,
           "slot": null,
@@ -2283,7 +2283,7 @@
         },
         {
           "default": [],
-          "doc": null,
+          "doc": "Flat list or one level of groups.",
           "name": "options",
           "required": false,
           "slot": null,
@@ -2291,7 +2291,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Input placeholder text.",
           "name": "placeholder",
           "required": false,
           "slot": null,
@@ -2307,7 +2307,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Selected value; must match one of the options.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -2341,7 +2341,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the command menu.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -2349,7 +2349,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Element that labels the menu instead of label.",
           "name": "labelledby",
           "required": false,
           "slot": null,
@@ -2357,7 +2357,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Filter items yourself in the server.",
           "name": "manual_filter",
           "required": false,
           "slot": null,
@@ -2405,7 +2405,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the command menu.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -2413,7 +2413,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Element that labels the menu instead of label.",
           "name": "labelledby",
           "required": false,
           "slot": null,
@@ -2421,7 +2421,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Render the palette open on mount.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -2461,7 +2461,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the command menu.",
           "name": "label",
           "required": true,
           "slot": null,
@@ -2509,7 +2509,7 @@
         },
         {
           "default": "Type a command or search...",
-          "doc": null,
+          "doc": "Input placeholder text.",
           "name": "placeholder",
           "required": false,
           "slot": null,
@@ -2525,7 +2525,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial text in the input.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -2559,7 +2559,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Text Basecoat matches the item against.",
           "name": "filter",
           "required": false,
           "slot": null,
@@ -2567,7 +2567,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Keep the item visible whatever the filter says.",
           "name": "force",
           "required": false,
           "slot": null,
@@ -2583,7 +2583,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Leave the palette open after the item runs.",
           "name": "keep_open",
           "required": false,
           "slot": null,
@@ -2591,7 +2591,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Hidden words that also match the item.",
           "name": "keywords",
           "required": false,
           "slot": null,
@@ -2631,7 +2631,7 @@
         },
         {
           "default": "No results found.",
-          "doc": null,
+          "doc": "Text shown when nothing matches the query.",
           "name": "empty",
           "required": false,
           "slot": null,
@@ -3043,7 +3043,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Name of the second field for a range.",
           "name": "end_name",
           "required": false,
           "slot": null,
@@ -3051,7 +3051,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial end date for a range.",
           "name": "end_value",
           "required": false,
           "slot": null,
@@ -3059,7 +3059,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Flatpickr date format for the displayed value.",
           "name": "format",
           "required": false,
           "slot": null,
@@ -3075,7 +3075,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the trigger.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -3091,7 +3091,7 @@
         },
         {
           "default": "Pick a date",
-          "doc": null,
+          "doc": "Text shown before a date is picked.",
           "name": "placeholder",
           "required": false,
           "slot": null,
@@ -3107,7 +3107,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Keep the popup open after picking a date.",
           "name": "stay_open",
           "required": false,
           "slot": null,
@@ -3115,7 +3115,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Render a plain text input instead of a calendar trigger.",
           "name": "text",
           "required": false,
           "slot": null,
@@ -3123,7 +3123,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Value used by the text input form.",
           "name": "text_value",
           "required": false,
           "slot": null,
@@ -3131,7 +3131,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial date; see bc_calendar for the accepted format.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -3175,7 +3175,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Render the dialog open on mount; the client owns it afterwards.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -3204,7 +3204,7 @@
       "name": "bc_dialog",
       "slots": [
         {
-          "doc": null,
+          "doc": "Dialog actions, after the body content.",
           "name": "footer",
           "required": false
         },
@@ -3228,7 +3228,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the dialog this trigger opens.",
           "name": "dialog",
           "required": true,
           "slot": null,
@@ -3276,7 +3276,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -3292,7 +3292,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -3300,7 +3300,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -3324,7 +3324,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -3332,7 +3332,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -3376,7 +3376,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Render the drawer open on mount; the client owns it afterwards.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -3392,7 +3392,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Viewport edge the drawer slides in from.",
           "name": "side",
           "required": false,
           "slot": null,
@@ -3437,7 +3437,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the drawer this trigger opens.",
           "name": "dialog",
           "required": true,
           "slot": null,
@@ -3517,7 +3517,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Mark the item as selected.",
           "name": "checked",
           "required": false,
           "slot": null,
@@ -3557,7 +3557,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Alignment relative to the trigger.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -3589,7 +3589,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Placement relative to the trigger.",
           "name": "side",
           "required": false,
           "slot": null,
@@ -3725,7 +3725,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Mark the item as selected.",
           "name": "checked",
           "required": false,
           "slot": null,
@@ -4015,7 +4015,7 @@
       "attrs": [
         {
           "default": "h3",
-          "doc": null,
+          "doc": "Tag for the title; h3 by default.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -4055,7 +4055,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Put the label beside the control.",
           "name": "orientation",
           "required": false,
           "slot": null,
@@ -4151,7 +4151,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the control this label describes.",
           "name": "for",
           "required": false,
           "slot": null,
@@ -4183,7 +4183,7 @@
       "attrs": [
         {
           "default": "fieldset",
-          "doc": null,
+          "doc": "Root element; div renders a role=group wrapper.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -4199,7 +4199,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Legend text for the fieldset.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -4271,7 +4271,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Alignment relative to the trigger.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -4303,7 +4303,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Placement relative to the trigger.",
           "name": "side",
           "required": false,
           "slot": null,
@@ -4335,7 +4335,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ids of elements describing the control.",
           "name": "describedby",
           "required": false,
           "slot": null,
@@ -4343,7 +4343,7 @@
         },
         {
           "default": [],
-          "doc": null,
+          "doc": "Error strings rendered by the helper path.",
           "name": "errors",
           "required": false,
           "slot": null,
@@ -4351,7 +4351,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -4359,7 +4359,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Point the control at a description with its own id.",
           "name": "has_description",
           "required": false,
           "slot": null,
@@ -4375,7 +4375,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Set aria-invalid and the error styling.",
           "name": "invalid",
           "required": false,
           "slot": null,
@@ -4391,7 +4391,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Placeholder text.",
           "name": "placeholder",
           "required": false,
           "slot": null,
@@ -4407,7 +4407,7 @@
         },
         {
           "default": "text",
-          "doc": null,
+          "doc": "Native input type.",
           "name": "type",
           "required": false,
           "slot": null,
@@ -4415,7 +4415,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial value.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -4441,7 +4441,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Stack the controls vertically.",
           "name": "orientation",
           "required": false,
           "slot": null,
@@ -4473,7 +4473,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Inline edge the addon sticks to.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -4505,7 +4505,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Inline edge the addon sticks to.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -4513,7 +4513,7 @@
         },
         {
           "default": "button",
-          "doc": null,
+          "doc": "Div renders a role=group wrapper for several controls.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -4521,7 +4521,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the button.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -4537,7 +4537,7 @@
         },
         {
           "default": "button",
-          "doc": null,
+          "doc": "Native button type.",
           "name": "type",
           "required": false,
           "slot": null,
@@ -4577,7 +4577,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, and value.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -4585,7 +4585,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Reject characters outside pattern while typing.",
           "name": "filter",
           "required": false,
           "slot": null,
@@ -4601,7 +4601,7 @@
         },
         {
           "default": "Verification code",
-          "doc": null,
+          "doc": "Accessible name for the input.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -4609,7 +4609,7 @@
         },
         {
           "default": 6,
-          "doc": null,
+          "doc": "Number of character slots.",
           "name": "length",
           "required": false,
           "slot": null,
@@ -4625,7 +4625,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Allowed characters; required for filter.",
           "name": "pattern",
           "required": false,
           "slot": null,
@@ -4641,7 +4641,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial code.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -4659,7 +4659,7 @@
       "attrs": [
         {
           "default": "article",
-          "doc": null,
+          "doc": "Root element for the row.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -4675,7 +4675,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Render the row as a link.",
           "name": "href",
           "required": false,
           "slot": null,
@@ -4691,7 +4691,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Tighten the row with sm or xs.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -4699,7 +4699,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Upstream row style.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -4899,7 +4899,7 @@
       "attrs": [
         {
           "default": "h3",
-          "doc": null,
+          "doc": "Root element for the row.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -5011,7 +5011,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -5027,7 +5027,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -5035,7 +5035,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -5059,7 +5059,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -5067,7 +5067,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -5103,7 +5103,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Animate the text while the work is pending.",
           "name": "shimmer",
           "required": false,
           "slot": null,
@@ -5111,7 +5111,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Separator draws rules; border draws a row border.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -5124,7 +5124,7 @@
       "name": "bc_marker",
       "slots": [
         {
-          "doc": null,
+          "doc": "Decorative SVG before the text.",
           "name": "icon",
           "required": false
         },
@@ -5188,7 +5188,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Align the panel with the end of its trigger.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -5284,7 +5284,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Mark the item as selected.",
           "name": "checked",
           "required": false,
           "slot": null,
@@ -5324,7 +5324,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Mark the item as selected.",
           "name": "checked",
           "required": false,
           "slot": null,
@@ -5406,7 +5406,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Row alignment; use end for outgoing messages.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -5414,7 +5414,7 @@
         },
         {
           "default": "li",
-          "doc": null,
+          "doc": "Row element; div renders a standalone message.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -5462,7 +5462,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the group.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -5542,7 +5542,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -5558,7 +5558,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Allow more than one selection.",
           "name": "multiple",
           "required": false,
           "slot": null,
@@ -5574,7 +5574,7 @@
         },
         {
           "default": [],
-          "doc": null,
+          "doc": "Flat list of value and label pairs.",
           "name": "options",
           "required": false,
           "slot": null,
@@ -5590,7 +5590,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Currently selected value.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -5662,7 +5662,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Align the popover with its trigger.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -5678,7 +5678,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the popover this trigger controls.",
           "name": "controls",
           "required": true,
           "slot": null,
@@ -5699,7 +5699,7 @@
       "name": "bc_navigation_menu_item",
       "slots": [
         {
-          "doc": null,
+          "doc": "Panel rendered inside this item's li.",
           "name": "content",
           "required": true
         },
@@ -5957,7 +5957,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Mark the active page and give it the outline style.",
           "name": "current",
           "required": false,
           "slot": null,
@@ -6121,7 +6121,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -6137,7 +6137,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -6145,7 +6145,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -6169,7 +6169,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -6177,7 +6177,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -6205,7 +6205,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -6221,7 +6221,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -6229,7 +6229,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -6253,7 +6253,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -6261,7 +6261,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -6321,7 +6321,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Alignment relative to the wrapper.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -6353,7 +6353,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Placement relative to the wrapper.",
           "name": "side",
           "required": false,
           "slot": null,
@@ -6401,7 +6401,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Trigger size.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -6409,7 +6409,7 @@
         },
         {
           "default": "outline",
-          "doc": null,
+          "doc": "Trigger style; only the button variants are allowed.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -6515,7 +6515,7 @@
         },
         {
           "default": "post",
-          "doc": null,
+          "doc": "Native form method.",
           "name": "method",
           "required": false,
           "slot": null,
@@ -6579,7 +6579,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Mark the control required.",
           "name": "required",
           "required": false,
           "slot": null,
@@ -6595,7 +6595,7 @@
         },
         {
           "default": "radio",
-          "doc": null,
+          "doc": "Native input type for the choice.",
           "name": "type",
           "required": false,
           "slot": null,
@@ -6621,7 +6621,7 @@
           "required": true
         },
         {
-          "doc": null,
+          "doc": "Keyboard hint rendered in a kbd.",
           "name": "shortcut",
           "required": false
         }
@@ -6712,7 +6712,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -6728,7 +6728,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -6736,7 +6736,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -6760,7 +6760,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -6768,7 +6768,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -6796,7 +6796,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Legend for the group.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -6828,7 +6828,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "This radio is the selected one.",
           "name": "checked",
           "required": false,
           "slot": null,
@@ -6852,7 +6852,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -6932,7 +6932,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial size of the second panel, in percent.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -7004,7 +7004,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the panel this separator resizes.",
           "name": "controls",
           "required": true,
           "slot": null,
@@ -7012,7 +7012,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the separator.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -7020,7 +7020,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Element that labels the separator instead of label.",
           "name": "labelledby",
           "required": false,
           "slot": null,
@@ -7028,7 +7028,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Set the separator axis.",
           "name": "orientation",
           "required": false,
           "slot": null,
@@ -7062,7 +7062,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows to chart; encoded into data-chart-data.",
           "name": "data",
           "required": false,
           "slot": null,
@@ -7078,7 +7078,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Row key Basecoat reads as the axis label.",
           "name": "label_key",
           "required": false,
           "slot": null,
@@ -7086,7 +7086,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Show the chart legend.",
           "name": "legend",
           "required": false,
           "slot": null,
@@ -7110,7 +7110,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Per-series options; encoded into data-chart-series.",
           "name": "series",
           "required": false,
           "slot": null,
@@ -7118,7 +7118,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Enable chart tooltips.",
           "name": "tooltip",
           "required": false,
           "slot": null,
@@ -7162,7 +7162,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Use the compact scrollbar width.",
           "name": "thin",
           "required": false,
           "slot": null,
@@ -7194,7 +7194,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -7202,7 +7202,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Submit JSON objects with format: object.",
           "name": "format",
           "required": false,
           "slot": null,
@@ -7218,7 +7218,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Allow more than one selection.",
           "name": "multiple",
           "required": false,
           "slot": null,
@@ -7234,7 +7234,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Flat list or one level of groups.",
           "name": "options",
           "required": true,
           "slot": null,
@@ -7242,7 +7242,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Text shown before a value is picked.",
           "name": "placeholder",
           "required": false,
           "slot": null,
@@ -7258,7 +7258,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Selected value; must match one of the options.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -7276,7 +7276,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Hide the rule from assistive technology.",
           "name": "decorative",
           "required": false,
           "slot": null,
@@ -7284,7 +7284,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rule direction.",
           "name": "orientation",
           "required": false,
           "slot": null,
@@ -7318,7 +7318,7 @@
         },
         {
           "default": true,
-          "doc": null,
+          "doc": "Render the close control.",
           "name": "close_button",
           "required": false,
           "slot": null,
@@ -7342,7 +7342,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Render the sheet open on mount.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -7358,7 +7358,7 @@
         },
         {
           "default": "right",
-          "doc": null,
+          "doc": "Viewport edge the sheet is pinned to.",
           "name": "side",
           "required": false,
           "slot": null,
@@ -7403,7 +7403,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the sheet this trigger opens.",
           "name": "dialog",
           "required": true,
           "slot": null,
@@ -7443,7 +7443,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Width below which the sidebar behaves as mobile.",
           "name": "breakpoint",
           "required": false,
           "slot": null,
@@ -7467,7 +7467,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Mobile state on mount.",
           "name": "initial_mobile_open",
           "required": false,
           "slot": null,
@@ -7475,7 +7475,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Desktop state on mount.",
           "name": "initial_open",
           "required": false,
           "slot": null,
@@ -7491,7 +7491,7 @@
         },
         {
           "default": "left",
-          "doc": null,
+          "doc": "Viewport edge the sidebar sits on.",
           "name": "side",
           "required": false,
           "slot": null,
@@ -7587,7 +7587,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the navigation.",
           "name": "label",
           "required": true,
           "slot": null,
@@ -7667,7 +7667,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "Mark the link as the current page.",
           "name": "active",
           "required": false,
           "slot": null,
@@ -7771,7 +7771,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the navigation.",
           "name": "label",
           "required": true,
           "slot": null,
@@ -7779,7 +7779,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Start this menu expanded.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -7811,7 +7811,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Accessible name for the navigation.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -7859,7 +7859,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the sidebar this trigger toggles.",
           "name": "sidebar",
           "required": true,
           "slot": null,
@@ -7931,7 +7931,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -7947,7 +7947,7 @@
         },
         {
           "default": 100,
-          "doc": null,
+          "doc": "Largest value.",
           "name": "max",
           "required": false,
           "slot": null,
@@ -7955,7 +7955,7 @@
         },
         {
           "default": 0,
-          "doc": null,
+          "doc": "Smallest value.",
           "name": "min",
           "required": false,
           "slot": null,
@@ -7979,7 +7979,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Increment between values.",
           "name": "step",
           "required": false,
           "slot": null,
@@ -7987,7 +7987,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Current value.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -8039,7 +8039,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "This switch is on.",
           "name": "checked",
           "required": false,
           "slot": null,
@@ -8063,7 +8063,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -8143,7 +8143,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the panel this tab controls.",
           "name": "panel",
           "required": true,
           "slot": null,
@@ -8159,7 +8159,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "This tab is the active one.",
           "name": "selected",
           "required": false,
           "slot": null,
@@ -8191,7 +8191,7 @@
         },
         {
           "default": "horizontal",
-          "doc": null,
+          "doc": "Tab list direction.",
           "name": "orientation",
           "required": false,
           "slot": null,
@@ -8207,7 +8207,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Upstream tab list style; line is the documented one.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -8239,7 +8239,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Remove the panel from the tab order.",
           "name": "hidden",
           "required": false,
           "slot": null,
@@ -8255,7 +8255,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Id of the tab this panel belongs to.",
           "name": "labelledby",
           "required": true,
           "slot": null,
@@ -8367,7 +8367,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Cells this cell spans.",
           "name": "colspan",
           "required": false,
           "slot": null,
@@ -8383,7 +8383,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows this cell spans.",
           "name": "rowspan",
           "required": false,
           "slot": null,
@@ -8463,7 +8463,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Cells this cell spans.",
           "name": "colspan",
           "required": false,
           "slot": null,
@@ -8479,7 +8479,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Rows this cell spans.",
           "name": "rowspan",
           "required": false,
           "slot": null,
@@ -8487,7 +8487,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Tie the cell to its column or row.",
           "name": "scope",
           "required": false,
           "slot": null,
@@ -8607,7 +8607,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ids of elements describing the control.",
           "name": "describedby",
           "required": false,
           "slot": null,
@@ -8615,7 +8615,7 @@
         },
         {
           "default": [],
-          "doc": null,
+          "doc": "Error strings rendered by the helper path.",
           "name": "errors",
           "required": false,
           "slot": null,
@@ -8623,7 +8623,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Ecto field; derives id, name, value, and invalid state.",
           "name": "field",
           "required": false,
           "slot": null,
@@ -8631,7 +8631,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Point the control at a description with its own id.",
           "name": "has_description",
           "required": false,
           "slot": null,
@@ -8647,7 +8647,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Set aria-invalid and the error styling.",
           "name": "invalid",
           "required": false,
           "slot": null,
@@ -8663,7 +8663,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Placeholder text.",
           "name": "placeholder",
           "required": false,
           "slot": null,
@@ -8679,7 +8679,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Initial value.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -8705,7 +8705,7 @@
         },
         {
           "default": "Toggle dark mode",
-          "doc": null,
+          "doc": "Accessible name and tooltip text.",
           "name": "label",
           "required": false,
           "slot": null,
@@ -8721,7 +8721,7 @@
         },
         {
           "default": "bottom",
-          "doc": null,
+          "doc": "Tooltip placement.",
           "name": "side",
           "required": false,
           "slot": null,
@@ -8739,7 +8739,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Severity shown by the toast; error becomes role=alert.",
           "name": "category",
           "required": false,
           "slot": null,
@@ -8755,7 +8755,7 @@
         },
         {
           "default": true,
-          "doc": null,
+          "doc": "Render the dismiss control.",
           "name": "close_button",
           "required": false,
           "slot": null,
@@ -8771,7 +8771,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Milliseconds visible; -1 keeps it open.",
           "name": "duration",
           "required": false,
           "slot": null,
@@ -8800,12 +8800,12 @@
       "name": "bc_toast",
       "slots": [
         {
-          "doc": null,
+          "doc": "Actions inside the toast.",
           "name": "footer",
           "required": false
         },
         {
-          "doc": null,
+          "doc": "Replaces the category icon.",
           "name": "icon",
           "required": false
         },
@@ -8821,7 +8821,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Placement on small screens and up.",
           "name": "align",
           "required": false,
           "slot": null,
@@ -8861,7 +8861,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "This toggle is on.",
           "name": "checked",
           "required": false,
           "slot": null,
@@ -8917,7 +8917,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Toggle size.",
           "name": "size",
           "required": false,
           "slot": null,
@@ -8925,7 +8925,7 @@
         },
         {
           "default": "checkbox",
-          "doc": null,
+          "doc": "Native input type; radio submits one value per group.",
           "name": "type",
           "required": false,
           "slot": null,
@@ -8941,7 +8941,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Upstream toggle style.",
           "name": "variant",
           "required": false,
           "slot": null,
@@ -8965,7 +8965,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Legend for the group.",
           "name": "legend",
           "required": true,
           "slot": null,
@@ -8981,7 +8981,7 @@
         },
         {
           "default": [],
-          "doc": null,
+          "doc": "Flat list or one level of groups.",
           "name": "options",
           "required": false,
           "slot": null,
@@ -8997,7 +8997,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Render radios so only one value is submitted.",
           "name": "single",
           "required": false,
           "slot": null,
@@ -9013,7 +9013,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Submitted value for the group.",
           "name": "value",
           "required": false,
           "slot": null,
@@ -9101,7 +9101,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Submitted value for the group.",
           "name": "value",
           "required": true,
           "slot": null,
@@ -9197,7 +9197,7 @@
       "attrs": [
         {
           "default": false,
-          "doc": null,
+          "doc": "The line is a summary that expands.",
           "name": "details",
           "required": false,
           "slot": null,
@@ -9205,7 +9205,7 @@
         },
         {
           "default": false,
-          "doc": null,
+          "doc": "Start the item expanded.",
           "name": "open",
           "required": false,
           "slot": null,
@@ -9237,7 +9237,7 @@
       "attrs": [
         {
           "default": null,
-          "doc": null,
+          "doc": "Tag for the line.",
           "name": "as",
           "required": false,
           "slot": null,
@@ -9261,7 +9261,7 @@
         },
         {
           "default": null,
-          "doc": null,
+          "doc": "Text shown after the line.",
           "name": "meta",
           "required": false,
           "slot": null,
@@ -9282,7 +9282,7 @@
       "name": "bc_trace_line",
       "slots": [
         {
-          "doc": null,
+          "doc": "Decorative SVG before the line.",
           "name": "icon",
           "required": false
         },

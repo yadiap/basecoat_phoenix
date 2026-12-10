@@ -7,7 +7,7 @@ defmodule BasecoatPhoenix.Components.ScrollArea do
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
   attr(:label, :string, required: true)
-  attr(:thin, :boolean, default: false)
+  attr(:thin, :boolean, default: false, doc: "Use the compact scrollbar width.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

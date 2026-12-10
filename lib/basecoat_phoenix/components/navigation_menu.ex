@@ -40,12 +40,12 @@ defmodule BasecoatPhoenix.Components.NavigationMenu do
   end
 
   # One dropdown trigger: a list item whose button controls its own panel.
-  attr(:controls, :string, required: true)
-  attr(:align, :string, default: nil)
+  attr(:controls, :string, required: true, doc: "Id of the popover this trigger controls.")
+  attr(:align, :string, default: nil, doc: "Align the popover with its trigger.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
-  slot(:content, required: true)
+  slot(:content, required: true, doc: "Panel rendered inside this item's li.")
 
   def bc_navigation_menu_item(assigns) do
     ~H"""

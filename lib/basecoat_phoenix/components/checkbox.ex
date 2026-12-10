@@ -11,8 +11,13 @@ defmodule BasecoatPhoenix.Components.Checkbox do
   attr(:value, :any, default: nil)
   attr(:checked, :boolean, default: false)
   attr(:disabled, :boolean, default: false)
-  attr(:description, :string, default: nil)
-  attr(:field, :any, default: nil)
+
+  attr(:description, :string,
+    default: nil,
+    doc: "Helper text under the label, wired with aria-describedby."
+  )
+
+  attr(:field, :any, default: nil, doc: "Ecto field; derives id, name, value, and invalid state.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

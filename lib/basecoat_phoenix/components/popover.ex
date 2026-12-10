@@ -20,8 +20,13 @@ defmodule BasecoatPhoenix.Components.Popover do
   end
 
   attr(:id, :string, required: true)
-  attr(:variant, :string, default: "outline")
-  attr(:size, :string, default: nil)
+
+  attr(:variant, :string,
+    default: "outline",
+    doc: "Trigger style; only the button variants are allowed."
+  )
+
+  attr(:size, :string, default: nil, doc: "Trigger size.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
@@ -42,8 +47,8 @@ defmodule BasecoatPhoenix.Components.Popover do
   end
 
   attr(:id, :string, required: true)
-  attr(:side, :string, default: nil)
-  attr(:align, :string, default: nil)
+  attr(:side, :string, default: nil, doc: "Placement relative to the wrapper.")
+  attr(:align, :string, default: nil, doc: "Alignment relative to the wrapper.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

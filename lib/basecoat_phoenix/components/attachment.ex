@@ -9,9 +9,9 @@ defmodule BasecoatPhoenix.Components.Attachment do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:as, :string, default: "div")
-  attr(:orientation, :string, default: nil)
-  attr(:state, :string, default: nil)
+  attr(:as, :string, default: "div", doc: "Root element; li renders a list item.")
+  attr(:orientation, :string, default: nil, doc: "Stack the thumbnail above the label.")
+  attr(:state, :string, default: nil, doc: "Upload or processing state shown in the card.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)

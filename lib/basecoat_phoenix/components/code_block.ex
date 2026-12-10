@@ -7,7 +7,7 @@ defmodule BasecoatPhoenix.Components.CodeBlock do
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
 
-  attr(:size, :string, default: nil)
+  attr(:size, :string, default: nil, doc: "Tighten the padding with sm.")
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
