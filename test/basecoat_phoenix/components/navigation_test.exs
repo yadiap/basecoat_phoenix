@@ -179,14 +179,16 @@ defmodule BasecoatPhoenix.Components.NavigationFixture do
     ~H"""
     <.bc_navigation_menu id="nav-main" label="Main navigation">
       <.bc_navigation_menu_list>
-        <.bc_navigation_menu_item controls="nav-docs">Documentation</.bc_navigation_menu_item>
+        <.bc_navigation_menu_item controls="nav-docs" align="center">
+          Documentation
+          <:content>
+            <.bc_navigation_menu_panel class="w-64">
+              <.bc_navigation_menu_panel_link href="/introduction">Introduction</.bc_navigation_menu_panel_link>
+            </.bc_navigation_menu_panel>
+          </:content>
+        </.bc_navigation_menu_item>
         <.bc_navigation_menu_link href="/about">About</.bc_navigation_menu_link>
       </.bc_navigation_menu_list>
-      <.bc_navigation_menu_content align="center">
-        <.bc_navigation_menu_panel id="nav-docs" class="w-64">
-          <.bc_navigation_menu_panel_link href="/introduction">Introduction</.bc_navigation_menu_panel_link>
-        </.bc_navigation_menu_panel>
-      </.bc_navigation_menu_content>
     </.bc_navigation_menu>
     """
   end
@@ -427,15 +429,18 @@ defmodule BasecoatPhoenix.Components.NavigationTest do
     assert text(trigger) =~ "Documentation"
     assert one(trigger, "svg[aria-hidden=true]")
 
-    assert attr(one(list, "li > a"), "href") == "/about"
-    assert text(one(list, "li > a")) |> String.trim() == "About"
+    about = one(list, "a[href='/about']")
+    assert attr(about, "href") == "/about"
+    assert text(about) |> String.trim() == "About"
 
-    content = one(nav, "div[data-popover]")
+    # The panel is a sibling of its own trigger inside the same <li>, so each
+    # trigger aligns to its own popover.
+    content = one(list, "li > div#nav-docs[data-popover]")
     assert attr(content, "data-align") == "center"
     assert attr(content, "aria-hidden") == "true"
+    assert attr(content, "inert")
 
-    panel = one(content, "ul#nav-docs")
-    assert attr(panel, "aria-hidden") == "true"
+    panel = one(content, "ul")
     assert classes(panel) == ["w-64"]
 
     link = one(panel, "li > a")

@@ -56,6 +56,7 @@ defmodule BasecoatPhoenix.Components.Popover do
       data-side={@side}
       data-align={@align}
       aria-hidden="true"
+      inert
       class={classes([@class])}
       {@rest}
     >
