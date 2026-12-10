@@ -1,9 +1,9 @@
 defmodule BasecoatPhoenix.Components.NavigationMenu do
   @moduledoc """
   Basecoat navigation menu: a navigation landmark with dropdown triggers and
-  plain links. Dropdown panels are one shared popover container holding one
-  list per trigger. Ids follow the upstream `ID-trigger`-less pattern: the
-  trigger's `aria-controls` is the panel list id you give it.
+  plain links. Each trigger owns its popover panel inside the same `<li>`, so
+  every panel aligns to its own trigger. The trigger's `aria-controls` names
+  the popover `<div>`, matching upstream.
   """
   use Phoenix.Component
   import BasecoatPhoenix.Components.Semantic, only: [classes: 1]
@@ -39,11 +39,13 @@ defmodule BasecoatPhoenix.Components.NavigationMenu do
     """
   end
 
-  # One dropdown trigger: a list item whose button controls a panel list.
+  # One dropdown trigger: a list item whose button controls its own panel.
   attr(:controls, :string, required: true)
+  attr(:align, :string, default: nil)
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
+  slot(:content, required: true)
 
   def bc_navigation_menu_item(assigns) do
     ~H"""
@@ -62,6 +64,15 @@ defmodule BasecoatPhoenix.Components.NavigationMenu do
         stroke="currentColor"
         stroke-width="2"
       ><path d="m6 9 6 6 6-6" /></svg></button>
+      <div
+        id={@controls}
+        data-popover
+        data-align={@align}
+        aria-hidden="true"
+        inert
+      >
+        {render_slot(@content)}
+      </div>
     </li>
     """
   end
@@ -80,35 +91,14 @@ defmodule BasecoatPhoenix.Components.NavigationMenu do
     """
   end
 
-  # Shared panel container. The runtime updates its visibility.
-  attr(:align, :string, default: nil)
-  attr(:class, :string, default: nil)
-  attr(:rest, :global)
-  slot(:inner_block, required: true)
-
-  def bc_navigation_menu_content(assigns) do
-    ~H"""
-    <div
-      data-popover
-      data-align={@align}
-      aria-hidden="true"
-      class={classes([@class])}
-      {@rest}
-    >
-      {render_slot(@inner_block)}
-    </div>
-    """
-  end
-
-  # Content for one trigger. The id must match that trigger's `aria-controls`.
-  attr(:id, :string, required: true)
+  # The link list inside one trigger's popover.
   attr(:class, :string, default: nil)
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
   def bc_navigation_menu_panel(assigns) do
     ~H"""
-    <ul id={@id} aria-hidden="true" class={classes([@class])} {@rest}>
+    <ul class={classes([@class])} {@rest}>
       {render_slot(@inner_block)}
     </ul>
     """

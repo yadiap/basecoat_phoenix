@@ -236,6 +236,7 @@ defmodule BasecoatPhoenix.Components.OverlaysTest do
 
     content = one(root, "div#dimensions-popover[data-popover]")
     assert attr(content, "aria-hidden") == "true"
+    assert attr(content, "inert")
     assert attr(content, "data-align") == "center"
     assert classes(content) == ["w-72"]
     assert text(one(content, "header > h4")) == "Dimensions"

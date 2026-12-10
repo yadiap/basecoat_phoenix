@@ -912,23 +912,25 @@ Attrs: `bc_menubar` — `id` (required), `label` (required), `class`; `bc_menuba
 ```heex
 <.bc_navigation_menu id="main-nav" label="Main navigation">
   <.bc_navigation_menu_list>
-    <.bc_navigation_menu_item controls="nav-docs">Documentation</.bc_navigation_menu_item>
+    <.bc_navigation_menu_item controls="nav-docs" align="center">
+      Documentation
+      <:content>
+        <.bc_navigation_menu_panel class="w-64">
+          <.bc_navigation_menu_panel_link href="/introduction">
+            Introduction
+            <p>Re-usable components built with Tailwind CSS.</p>
+          </.bc_navigation_menu_panel_link>
+        </.bc_navigation_menu_panel>
+      </:content>
+    </.bc_navigation_menu_item>
     <.bc_navigation_menu_link href="/about">About</.bc_navigation_menu_link>
   </.bc_navigation_menu_list>
-  <.bc_navigation_menu_content align="center">
-    <.bc_navigation_menu_panel id="nav-docs" class="w-64">
-      <.bc_navigation_menu_panel_link href="/introduction">
-        Introduction
-        <p>Re-usable components built with Tailwind CSS.</p>
-      </.bc_navigation_menu_panel_link>
-    </.bc_navigation_menu_panel>
-  </.bc_navigation_menu_content>
 </.bc_navigation_menu>
 ```
 
-Dropdowns open on hover or click; Left and Right move between visible top-level items, and Enter, Space, or Down opens a panel and focuses its first link. Each trigger's `controls` is the id of one list inside the shared `bc_navigation_menu_content` panel. `align` on the content (`start`, `center`, `end`) aligns it with the navigation. Panel links may carry a `<p>` description after the link text. One level of dropdown links is supported.
+Dropdowns open on hover or click; Left and Right move between visible top-level items, and Enter, Space, or Down opens a panel and focuses its first link. Each trigger owns the popover inside its own `<li>`: `controls` names that popover, and `align` (`start`, `center`, `end`) aligns it with its trigger. Panel links may carry a `<p>` description after the link text. One level of dropdown links is supported.
 
-Attrs: `bc_navigation_menu` — `id` (required), `label` (required), `class`; `bc_navigation_menu_list`, `bc_navigation_menu_content`, `bc_navigation_menu_panel`, `bc_navigation_menu_panel_link` — `class`; `bc_navigation_menu_item` — `controls` (required), `class`; `bc_navigation_menu_link` — `href` (required), `class`; `bc_navigation_menu_content` — `align` (start, center, end); `bc_navigation_menu_panel` — `id` (required). All take `class`.
+Attrs: `bc_navigation_menu` — `id` (required), `label` (required), `class`; `bc_navigation_menu_list`, `bc_navigation_menu_panel`, `bc_navigation_menu_panel_link` — `class`; `bc_navigation_menu_item` — `controls` (required), `align` (start, center, end), `class`, required `content` slot; `bc_navigation_menu_link` — `href` (required), `class`. All take `class`.
 
 ## Command
 
@@ -1335,6 +1337,8 @@ Attrs: `bc_input` — `id`, `name`, `type` (default `"text"`), `value`, `placeho
 `as="div"` renders a `div role="group"` instead of a `<fieldset>`. `bc_field` is the row; `orientation="horizontal"` puts the label beside the control.
 
 Attrs: `bc_fieldset` — `legend`, `as` (default `"fieldset"`), `class`; `bc_field` — `orientation` (horizontal), `class`; `bc_field_description`, `bc_field_error` — `id` (required), `class`.
+
+Basecoat 1.4.3 styles a choice card only when a `<label>` directly wraps a `.field`: `<label><div class="field">…</div></label>`. A label that wraps only a checkbox, radio, or switch no longer receives card styling. The `bc_*` form wrappers render the `.field` layout themselves, so they are unaffected.
 
 ### Native select
 
