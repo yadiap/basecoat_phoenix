@@ -43,9 +43,54 @@ The examples below are template fragments: drop them into `render/1`.
   `bc_trace_line` also take an `:icon` slot; everywhere else, put the SVG in the
   default slot.
 
+## Contents
+
+Foundations:
+[Button](#button), [Button group](#button-group), [Badge](#badge),
+[Kbd](#kbd), [Separator](#separator), [Skeleton](#skeleton),
+[Spinner](#spinner), [Progress](#progress), [Avatar](#avatar), [Card](#card),
+[Alert](#alert), [Item](#item), [Empty](#empty)
+
+Layout and navigation:
+[Sidebar](#sidebar), [Breadcrumb](#breadcrumb), [Pagination](#pagination),
+[Tabs](#tabs), [Dropdown menu](#dropdown-menu), [Context menu](#context-menu),
+[Menubar](#menubar), [Navigation menu](#navigation-menu), [Command](#command),
+[Theme switcher](#theme-switcher), [Themes](#themes)
+
+Overlays:
+[Dialog](#dialog), [Alert dialog](#alert-dialog), [Drawer](#drawer),
+[Sheet](#sheet), [Popover](#popover), [Hover card](#hover-card),
+[Resizable](#resizable), [Toast](#toast), [Flash](#flash)
+
+Data display:
+[Scroll area](#scroll-area), [Table](#table), [Code block](#code-block),
+[Chart](#chart), [Carousel](#carousel), [Collapsible](#collapsible),
+[Accordion](#accordion)
+
+Forms:
+[Label, input, textarea](#label-input-textarea),
+[Fieldset](#fieldset), [Native select](#native-select), [Select](#select),
+[Combobox](#combobox), [Calendar](#calendar), [Date picker](#date-picker),
+[Checkbox](#checkbox), [Radio group](#radio-group), [Switch](#switch),
+[Toggle](#toggle), [Toggle group](#toggle-group), [Slider](#slider),
+[Input group](#input-group), [Input OTP](#input-otp),
+[Ecto changeset fields](#ecto-changeset-fields), [Questionnaire](#questionnaire)
+
+Messaging:
+[Bubble](#bubble-1), [Message](#message), [Message scroller](#message-scroller),
+[Marker](#marker), [Attachment](#attachment), [Trace](#trace)
+
+Utilities:
+[Utilities](#utilities), [Patterns without components](#patterns-without-components)
+
+Every component has a generated attrs and slots table at the end of its section,
+and the same data ships as [`components.json`](components.json).
+
 ---
 
 ## Button
+
+A clickable action. `href` turns it into a link; every other case is a `<button>`.
 
 ```heex
 <.bc_button>Save</.bc_button>
@@ -111,6 +156,8 @@ Attrs: `variant` (primary, secondary, outline, ghost, link, destructive; default
 
 ## Button group
 
+Groups adjacent buttons so their borders join. `label` is the group's accessible name.
+
 ```heex
 <.bc_button_group label="Zoom">
   <.bc_button variant="outline" size="sm" phx-click="zoom_out">−</.bc_button>
@@ -138,6 +185,8 @@ Attrs: `label` (accessible name), `class`.
 <!-- basecoat:attrs:bc_button_group end -->
 
 ## Badge
+
+A small status label. Omit `variant` for the primary style.
 
 ```heex
 <.bc_badge>New</.bc_badge>
@@ -176,6 +225,8 @@ Attrs: `variant` (primary, secondary, destructive, outline, ghost, link; default
 
 ## Kbd
 
+A keyboard key. Renders a `<kbd>` for use inside instructions.
+
 ```heex
 Press <.bc_kbd>⌘K</.bc_kbd> to search.
 ```
@@ -197,6 +248,8 @@ Attrs: none beyond `class`.
 <!-- basecoat:attrs:bc_kbd end -->
 
 ## Separator
+
+A visual rule between content. `decorative` hides it from assistive technology.
 
 ```heex
 <.bc_separator />
@@ -220,6 +273,8 @@ Attrs: `orientation` (horizontal, vertical), `decorative`.
 <!-- basecoat:attrs:bc_separator end -->
 
 ## Skeleton
+
+A placeholder block while content loads. Sizing comes from utility classes.
 
 ```heex
 <.bc_skeleton class="h-4 w-48" />
@@ -246,6 +301,8 @@ Attrs: `class`. Accepts an `inner_block` for a skeleton that wraps content.
 
 ## Spinner
 
+A loading indicator. `label` adds visible text and the wrapper gets `role="status"`.
+
 ```heex
 <.bc_spinner />
 <.bc_spinner label="Saving" class="size-4" />
@@ -267,6 +324,8 @@ Attrs: `label`, `class`.
 <!-- basecoat:attrs:bc_spinner end -->
 
 ## Progress
+
+A progress bar. `label` renders the labeled layout with the current percentage.
 
 ```heex
 <.bc_progress value={30} label="Upload" />
@@ -295,6 +354,8 @@ Attrs: `value` (required), `max` (default 100), `min` (default 0), `label`, `lab
 <!-- basecoat:attrs:bc_progress end -->
 
 ## Avatar
+
+A user image with an initials fallback. Put the image first so the fallback shows through while it loads.
 
 ```heex
 <.bc_avatar>
@@ -385,6 +446,8 @@ Attrs: `bc_avatar` — `size` (sm, lg); `bc_avatar_image` — `src` (required), 
 <!-- basecoat:attrs:bc_avatar_image end -->
 
 ## Card
+
+A bounded surface with header, content, and footer. Skip the parts you do not need.
 
 ```heex
 <.bc_card>
@@ -500,6 +563,8 @@ Attrs: every card helper takes `class` only; `bc_card` takes `class` and a requi
 
 ## Alert
 
+A banner for an important message. The icon is a direct child SVG.
+
 ```heex
 <.bc_alert>
   <.bc_alert_title>Heads up</.bc_alert_title>
@@ -576,6 +641,8 @@ Attrs: `bc_alert` — `variant` (destructive), `icon` slot, `class`; `bc_alert_t
 <!-- basecoat:attrs:bc_alert_title end -->
 
 ## Item
+
+A display row with media, content, and actions. `href` renders it as a link.
 
 ```heex
 <.bc_item_group>
@@ -738,6 +805,8 @@ Attrs: `bc_item` — `href`, `as` (default `"article"`), `variant` (outline, mut
 
 ## Empty
 
+An empty state with a title, description, and actions.
+
 ```heex
 <.bc_empty>
   <.bc_empty_header>
@@ -847,6 +916,8 @@ Attrs: `bc_empty` — `class`; `bc_empty_title` — `as` (default `"h3"`); the o
 
 ## Scroll area
 
+A focusable scroller with Basecoat scrollbars. Give it a height and an overflow utility.
+
 ```heex
 <.bc_scroll_area
   label="Release notes"
@@ -863,6 +934,8 @@ Attrs: `bc_empty` — `class`; `bc_empty_title` — `as` (default `"h3"`); the o
 A focusable native scroller: `role="region"` and `tabindex="0"` so keyboard users can scroll it. Give it a height or width plus `overflow-y-auto` or `overflow-x-auto`. `thin` adds the compact `scrollbar-thin` style; pair it with `scroll-fade` or `scroll-fade-x` to fade the edges.
 
 Attrs: `bc_scroll_area` — `label` (required), `thin`, `class`.
+
+For a transcript, see [Message scroller](#message-scroller).
 
 <!-- basecoat:attrs:bc_scroll_area begin -->
 
@@ -881,6 +954,8 @@ Attrs: `bc_scroll_area` — `label` (required), `thin`, `class`.
 <!-- basecoat:attrs:bc_scroll_area end -->
 
 ## Table
+
+A data table. Wrap it in `bc_table_container` so a wide table scrolls.
 
 ```heex
 <.bc_table_container>
@@ -1037,6 +1112,8 @@ Attrs: `bc_table_head` — `scope` (col, row), `colspan`, `rowspan`; `bc_table_c
 
 ## Code block
 
+A code block shell. The body is your own `<pre class="scrollbar">`.
+
 ```heex
 <.bc_code_block size="sm">
   <.bc_code_block_header>
@@ -1176,6 +1253,8 @@ Attrs: `id` (required), `type` (bar, line, pie, doughnut, polarArea, radar, scat
 
 ### Bar
 
+A bar chart. See [Chart](#chart) for the data shape every chart shares.
+
 ```heex
 <.bc_bar_chart
   id="visitors"
@@ -1238,6 +1317,8 @@ Turn the bars sideways with `indexAxis`:
 <!-- basecoat:attrs:bc_bar_chart end -->
 
 ### Line
+
+A line chart. A series with `surface` becomes an area chart.
 
 ```heex
 <.bc_line_chart
@@ -1306,6 +1387,8 @@ Area: give the series a surface and fill it.
 
 ### Pie
 
+A pie chart. One series key, colored per row.
+
 Pie, doughnut, and polar area take one series key. Color each slice on the row.
 
 ```heex
@@ -1339,6 +1422,8 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
 
 ### Doughnut
 
+A doughnut chart. Same shape as pie, with a hole in the middle.
+
 ```heex
 <.bc_doughnut_chart
   id="traffic-doughnut"
@@ -1370,6 +1455,8 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
 
 ### Polar area
 
+A polar area chart. One series key, colored per row.
+
 ```heex
 <.bc_polar_area_chart
   id="channels"
@@ -1400,6 +1487,8 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
 <!-- basecoat:attrs:bc_polar_area_chart end -->
 
 ### Radar
+
+A radar chart. One series key, colored per row.
 
 ```heex
 <.bc_radar_chart
@@ -1439,6 +1528,8 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
 <!-- basecoat:attrs:bc_radar_chart end -->
 
 ### Scatter
+
+A scatter chart. Needs `chart_data` for its points.
 
 Scatter and bubble take complete Chart.js data, because each point carries its
 own `x` and `y`.
@@ -1481,6 +1572,8 @@ own `x` and `y`.
 
 ### Bubble
 
+A chat bubble. `align="end"` is for outgoing messages.
+
 Each bubble adds `r`, its radius.
 
 ```heex
@@ -1502,6 +1595,8 @@ Each bubble adds `r`, its radius.
 
 ### Mixed
 
+A chart that mixes series types. Give each series its own `type`.
+
 A series with its own `type` mixes chart types on one canvas.
 
 ```heex
@@ -1518,6 +1613,8 @@ A series with its own `type` mixes chart types on one canvas.
 ```
 
 ## Collapsible
+
+A native `<details>` disclosure. `open` is initial state only.
 
 ```heex
 <.bc_collapsible>
@@ -1575,6 +1672,8 @@ Attrs: `bc_collapsible` — `open`; the trigger and content take `class`.
 <!-- basecoat:attrs:bc_collapsible_trigger end -->
 
 ## Accordion
+
+A list of disclosures where Basecoat closes the others. Add `multiple` to allow several.
 
 ```heex
 <.bc_accordion>
@@ -1651,6 +1750,8 @@ Attrs: `bc_accordion` — `multiple`; `bc_accordion_item` — `open`, `disabled`
 <!-- basecoat:attrs:bc_accordion_trigger end -->
 
 ## Sidebar
+
+The app sidebar. Render it as a sibling before the content wrapper.
 
 The sidebar must be a sibling of the content wrapper: the wrapper that
 immediately follows it receives the desktop margin. Basecoat styles
@@ -1860,6 +1961,8 @@ Attrs: `bc_sidebar` — `id` (required), `side` (left, right; default left), `in
 
 ## Breadcrumb
 
+A trail of links back to parent pages.
+
 ```heex
 <.bc_breadcrumb>
   <.bc_breadcrumb_list>
@@ -1970,6 +2073,8 @@ Attrs: `bc_breadcrumb` — `label` (default `"Breadcrumb"`); `bc_breadcrumb_link
 <!-- basecoat:attrs:bc_breadcrumb_separator end -->
 
 ## Pagination
+
+Page navigation. `current` marks the active page.
 
 ```heex
 <.bc_pagination>
@@ -2085,6 +2190,8 @@ Attrs: `bc_pagination` — `label` (default `"pagination"`); `bc_pagination_link
 
 ## Tabs
 
+Tabbed panels. The caller pairs each tab with its panel and marks one `selected`.
+
 ```heex
 <.bc_tabs id="settings">
   <.bc_tab_list variant="line">
@@ -2122,6 +2229,8 @@ Vertical tabs:
 Upstream markup is a flat tablist plus sibling panels, so the caller owns the pairing: `bc_tab` names its panel with `panel`, and `bc_tab_panel` names its tab with `labelledby`. Mark exactly one tab `selected` and give every other panel `hidden`. Basecoat keeps the selection from there.
 
 Attrs: `bc_tabs` — `id` (required); `bc_tab_list` — `orientation` (horizontal, vertical; default horizontal), `variant` (line); `bc_tab` — `id` (required), `panel` (required), `selected`, `disabled`, `class`; `bc_tab_panel` — `id` (required), `labelledby` (required), `hidden`, `class`.
+
+For site navigation, see [Navigation menu](#navigation-menu).
 
 <!-- basecoat:attrs:bc_tab begin -->
 
@@ -2188,6 +2297,8 @@ Attrs: `bc_tabs` — `id` (required); `bc_tab_list` — `orientation` (horizonta
 
 ## Dropdown menu
 
+A menu button with an inline popover. Basecoat owns the open state.
+
 ```heex
 <.bc_dropdown_menu id="account-menu">
   <.bc_dropdown_menu_trigger id="account-menu">Open</.bc_dropdown_menu_trigger>
@@ -2228,6 +2339,8 @@ Placement and a custom trigger:
 The menu opens under the trigger by default. When open it takes focus, typing jumps to a matching item, and Tab closes it and moves focus to the next control in the tab order. `variant="destructive"` on an item styles a dangerous action; `disabled` skips it in keyboard navigation.
 
 Attrs: `bc_dropdown_menu` — `id` (required); `bc_dropdown_menu_trigger` — `id` (required), `variant` (default outline), `size` (default, sm, lg, icon, icon-xs, icon-sm, icon-lg); `bc_dropdown_menu_content` — `id` (required), `side` (top, bottom, left, right), `align` (start, center, end); `bc_dropdown_menu_group` — `id`, `label`; `bc_dropdown_menu_label` — `id`; `bc_dropdown_menu_item` — `disabled`, `variant` (destructive); `bc_dropdown_menu_checkbox_item`, `bc_dropdown_menu_radio_item` — `checked`, `disabled`; `bc_dropdown_menu_shortcut` — `class`. All take `class`.
+
+For right-click, see [Context menu](#context-menu); for application menus, [Menubar](#menubar).
 
 <!-- basecoat:attrs:bc_dropdown_menu begin -->
 
@@ -2367,6 +2480,8 @@ Attrs: `bc_dropdown_menu` — `id` (required); `bc_dropdown_menu_trigger` — `i
 
 ## Context menu
 
+A menu that opens on right-click, Shift+F10, or the Menu key.
+
 ```heex
 <.bc_context_menu id="canvas">
   <.bc_context_menu_target id="canvas" class="flex h-40 items-center justify-center rounded-xl border border-dashed">
@@ -2393,6 +2508,8 @@ Attrs: `bc_dropdown_menu` — `id` (required); `bc_dropdown_menu_trigger` — `i
 The menu opens at the pointer on right-click, or beside the target on Shift+F10 and the Menu key. It is a native `popover="manual"` panel: it takes focus, arrow keys move between items, and Escape closes it and returns focus to the target. Radio items in separate groups are independent. `data-inset` on an item (via `{@rest}`) aligns its label with checkbox and radio labels.
 
 Attrs: `bc_context_menu` — `id` (required), `class`; `bc_context_menu_target` — `id` (required), `class`; `bc_context_menu_content` — `id` (required), `class`; `bc_context_menu_group` — `id`, `label`; `bc_context_menu_item` — `disabled`, `variant` (destructive); `bc_context_menu_checkbox_item`, `bc_context_menu_radio_item` — `checked`, `disabled`; `bc_context_menu_separator`, `bc_context_menu_shortcut` — `class`. All take `class`.
+
+For a click-triggered menu, see [Dropdown menu](#dropdown-menu).
 
 <!-- basecoat:attrs:bc_context_menu begin -->
 
@@ -2515,6 +2632,8 @@ Attrs: `bc_context_menu` — `id` (required), `class`; `bc_context_menu_target` 
 
 ## Menubar
 
+A row of application menus with a single Tab stop.
+
 ```heex
 <.bc_menubar id="app-menu" label="Application menu">
   <.bc_menubar_item id="file" label="File">
@@ -2632,6 +2751,8 @@ Attrs: `bc_menubar` — `id` (required), `label` (required), `class`; `bc_menuba
 
 ## Navigation menu
 
+A navigation landmark with dropdown triggers and plain links.
+
 ```heex
 <.bc_navigation_menu id="main-nav" label="Main navigation">
   <.bc_navigation_menu_list>
@@ -2654,6 +2775,8 @@ Attrs: `bc_menubar` — `id` (required), `label` (required), `class`; `bc_menuba
 Dropdowns open on hover or click; Left and Right move between visible top-level items, and Enter, Space, or Down opens a panel and focuses its first link. Each trigger owns the popover inside its own `<li>`: `controls` names that popover, and `align` (`start`, `center`, `end`) aligns it with its trigger. Panel links may carry a `<p>` description after the link text. One level of dropdown links is supported.
 
 Attrs: `bc_navigation_menu` — `id` (required), `label` (required), `class`; `bc_navigation_menu_list`, `bc_navigation_menu_panel`, `bc_navigation_menu_panel_link` — `class`; `bc_navigation_menu_item` — `controls` (required), `align` (start, center, end), `class`, required `content` slot; `bc_navigation_menu_link` — `href` (required), `class`. All take `class`.
+
+For page sections, see [Tabs](#tabs).
 
 <!-- basecoat:attrs:bc_navigation_menu begin -->
 
@@ -2742,6 +2865,8 @@ Attrs: `bc_navigation_menu` — `id` (required), `label` (required), `class`; `b
 <!-- basecoat:attrs:bc_navigation_menu_panel_link end -->
 
 ## Command
+
+A filterable command list, standalone or inside a dialog.
 
 ```heex
 <.bc_command label="Command menu">
@@ -2902,6 +3027,8 @@ Attrs: `bc_command` — `id`, `label`, `labelledby`, `manual_filter`, `class`; `
 
 ## Theme switcher
 
+Toggles `html.dark` and stores the choice.
+
 ```heex
 <.bc_theme_switcher />
 <.bc_theme_switcher label="Switch theme" side="top" />
@@ -2956,6 +3083,8 @@ by a palette are not bundled; load them yourself.
 Attrs: no component attributes beyond `data-basecoat-skin` on the item.
 
 ## Dialog
+
+A modal built on the native `<dialog>` element.
 
 ```heex
 <.bc_dialog_trigger dialog="edit-profile">Edit profile</.bc_dialog_trigger>
@@ -3018,6 +3147,8 @@ Attrs: `bc_dialog` — `id` (required), `title` (required), `description`, `open
 <!-- basecoat:attrs:bc_dialog_trigger end -->
 
 ## Alert dialog
+
+A confirmation that interrupts. No close button and no backdrop close.
 
 ```heex
 <.bc_alert_dialog_trigger dialog="delete-account" variant="destructive">
@@ -3091,6 +3222,8 @@ Attrs: `bc_alert_dialog` — `id` (required), `title` (required), `description`,
 
 ## Drawer
 
+A panel that slides in from a viewport edge.
+
 ```heex
 <.bc_drawer_trigger dialog="move-goal">Open drawer</.bc_drawer_trigger>
 
@@ -3143,6 +3276,8 @@ Attrs: `bc_drawer` — `id` (required), `title` (required), `description`, `side
 <!-- basecoat:attrs:bc_drawer_trigger end -->
 
 ## Sheet
+
+A panel pinned to a viewport edge, for forms and settings.
 
 ```heex
 <.bc_sheet_trigger dialog="edit-sheet">Edit profile</.bc_sheet_trigger>
@@ -3198,6 +3333,8 @@ Attrs: `bc_sheet` — `id` (required), `title` (required), `description`, `side`
 
 ## Popover
 
+An inline positioned panel next to its trigger.
+
 ```heex
 <.bc_popover id="dimensions">
   <.bc_popover_trigger id="dimensions">Open popover</.bc_popover_trigger>
@@ -3214,6 +3351,8 @@ Attrs: `bc_sheet` — `id` (required), `title` (required), `description`, `side`
 Inline-positioned relative to the wrapper. `side` and `align` control placement; the trigger takes the button `variant` and `size` values.
 
 Attrs: `bc_popover` — `id` (required), `class`; `bc_popover_trigger` — `id` (required), `variant` (default outline), `size` (default, sm, lg, icon, icon-xs, icon-sm, icon-lg); `bc_popover_content` — `id` (required), `side` (top, bottom, left, right), `align` (start, center, end), `class`.
+
+For a menu, see [Dropdown menu](#dropdown-menu); for a passive preview, [Hover card](#hover-card).
 
 <!-- basecoat:attrs:bc_popover begin -->
 
@@ -3264,6 +3403,8 @@ Attrs: `bc_popover` — `id` (required), `class`; `bc_popover_trigger` — `id` 
 
 ## Hover card
 
+A CSS-only preview that opens on hover or keyboard focus.
+
 ```heex
 <.bc_hover_card class="w-fit">
   <.bc_button variant="link">Hover Here</.bc_button>
@@ -3277,6 +3418,8 @@ Attrs: `bc_popover` — `id` (required), `class`; `bc_popover_trigger` — `id` 
 CSS-only: no JavaScript, no hook. The preview opens after 200ms on hover and immediately on keyboard focus, and closes after 150ms; override the timing with Tailwind `delay-*` utilities. `side` is `top`, `right`, `bottom`, `left`, `inline-start`, or `inline-end` (default bottom); `align` is `start`, `center`, or `end`. Use `bc_hover_card` inside running text as a raw `<span class="hover-card">` wrapper when you need inline flow.
 
 Attrs: `bc_hover_card` — `id`, `class`; `bc_hover_card_content` — `id`, `side`, `align`, `class`.
+
+For an interactive panel, see [Popover](#popover); for a menu, [Dropdown menu](#dropdown-menu).
 
 <!-- basecoat:attrs:bc_hover_card begin -->
 
@@ -3310,6 +3453,8 @@ Attrs: `bc_hover_card` — `id`, `class`; `bc_hover_card_content` — `id`, `sid
 <!-- basecoat:attrs:bc_hover_card_content end -->
 
 ## Resizable
+
+Two panels separated by a handle you can drag or set with the keyboard.
 
 ```heex
 <.bc_resizable id="workspace" size={25} class="rounded-lg border" style="height: 200px">
@@ -3419,6 +3564,8 @@ Categories: `success`, `info`, `warning`, `error`, `loading`. An error toast get
 
 Attrs: `bc_toaster` — `align` (start, center, end), `class`, `inner_block` slot; `bc_toast` — `category` (success, info, warning, error, loading), `duration`, `title`, `description`, `close_button` (default true), `class`, `icon` slot, `footer` slot, `inner_block` slot.
 
+For server flash messages, see [Flash](#flash).
+
 <!-- basecoat:attrs:bc_toast begin -->
 
 #### bc_toast
@@ -3479,6 +3626,8 @@ Attrs: `kind` (info, error), `flash`, `title`, `id`, `duration`, `position`
 (top right, top left, bottom right, bottom left).
 
 ## Carousel
+
+A scrollable list of snap-aligned slides.
 
 ```heex
 <.bc_carousel id="featured" label="Featured items" class="max-w-xs">
@@ -3575,6 +3724,8 @@ id, name, and value from it. Validation is exposed through `aria-invalid`, not a
 CSS class.
 
 ### Label, input, textarea
+
+The basic form controls.
 
 ```heex
 <.bc_label for="name">Name</.bc_label>
@@ -3703,6 +3854,8 @@ Attrs: `bc_input` — `id`, `name`, `type` (default `"text"`), `value`, `placeho
 
 ### Fieldset
 
+Groups related fields under a legend.
+
 ```heex
 <.bc_fieldset legend="Notification preferences">
   <.bc_field>
@@ -3758,6 +3911,8 @@ Basecoat 1.4.3 styles a choice card only when a `<label>` directly wraps a `.fie
 
 ### Native select
 
+A styled native `<select>`.
+
 ```heex
 <.bc_native_select
   id="fruit"
@@ -3802,6 +3957,8 @@ Attrs: `id`, `name`, `value`, `field`, `options`, `multiple`, `class`, `inner_bl
 <!-- basecoat:attrs:bc_native_select end -->
 
 ### Select
+
+A custom select with a filterable listbox.
 
 ```heex
 <.bc_select
@@ -3876,6 +4033,8 @@ Attrs: `id` (required), `name`, `field`, `options` (required), `value`, `multipl
 
 ### Combobox
 
+A text input with a filterable listbox.
+
 ```heex
 <.bc_combobox
   id="assignee"
@@ -3932,6 +4091,8 @@ Attrs: `id` (required), `name`, `field`, `options`, `value`, `multiple`, `format
 
 ### Calendar
 
+A keyboard-accessible date grid built on Flatpickr.
+
 ```heex
 <.bc_calendar id="trip" name="trip" class="rounded-lg border" />
 
@@ -3960,6 +4121,8 @@ Attrs: `id` (required), `name`, `value`, `locale`, `month_selector` (static, dro
 <!-- basecoat:attrs:bc_calendar end -->
 
 ### Date picker
+
+A date or range chosen from a calendar in a popover.
 
 ```heex
 <.bc_date_picker id="pick" name="pick" />
@@ -4000,6 +4163,8 @@ Attrs: `bc_date_picker` — `id` (required), `name` (required), `value`, `end_na
 
 ### Checkbox
 
+A checkbox with its field wrapper.
+
 ```heex
 <.bc_checkbox id="terms" name="terms">Accept the terms</.bc_checkbox>
 
@@ -4038,6 +4203,8 @@ Attrs: `id`, `name`, `value`, `checked`, `disabled`, `description`, `field`, `cl
 <!-- basecoat:attrs:bc_checkbox end -->
 
 ### Radio group
+
+A group of mutually exclusive options.
 
 ```heex
 <.bc_radio_group label="Plan">
@@ -4093,6 +4260,8 @@ Attrs: `bc_radio_group` — `label`, `class`; `bc_radio_group_item` — `id` (re
 
 ### Switch
 
+A native checkbox with `role="switch"`.
+
 ```heex
 <.bc_switch id="airplane" name="airplane">Airplane mode</.bc_switch>
 <.bc_switch id="wifi" name="wifi" checked>Wi-Fi</.bc_switch>
@@ -4124,6 +4293,8 @@ Attrs: `id`, `name`, `value`, `checked`, `disabled`, `field`, `class`.
 <!-- basecoat:attrs:bc_switch end -->
 
 ### Toggle
+
+A native checkbox or radio styled as a button.
 
 ```heex
 <.bc_toggle name="bold" value="bold">Bold</.bc_toggle>
@@ -4160,6 +4331,8 @@ Attrs: `id`, `name`, `value`, `type` (checkbox, radio; default checkbox), `check
 <!-- basecoat:attrs:bc_toggle end -->
 
 ### Toggle group
+
+A group of toggles. `single` renders radios so one value is submitted.
 
 ```heex
 <.bc_toggle_group
@@ -4234,6 +4407,8 @@ Attrs: `bc_toggle_group` — `legend` (required), `name`, `options`, `value`, `s
 
 ### Slider
 
+A native range input.
+
 ```heex
 <.bc_slider id="volume" name="volume" value={30} min={0} max={100} step={5} />
 ```
@@ -4260,6 +4435,8 @@ Attrs: `id` (required), `name`, `field`, `min` (default 0), `max` (default 100),
 <!-- basecoat:attrs:bc_slider end -->
 
 ### Input group
+
+An input with addons and actions attached to it.
 
 ```heex
 <.bc_input_group>
@@ -4328,6 +4505,8 @@ Attrs: `bc_input_group` — `orientation` (vertical), `class`; `bc_input_group_a
 
 ### Input OTP
 
+A one-time-code input with one slot per character.
+
 ```heex
 <.bc_input_otp id="code" name="code" length={6} />
 <.bc_input_otp id="pin" name="pin" length={4} label="PIN" pattern="[0-9]*" />
@@ -4358,6 +4537,8 @@ Attrs: `id` (required), `name`, `field`, `length` (default 6), `value`, `filter`
 
 ### Ecto changeset fields
 
+Bind a control to a changeset with `field`.
+
 Every form control accepts `field` (a `Phoenix.HTML.FormField`) and derives id,
 name, value, and error state:
 
@@ -4382,6 +4563,8 @@ name, value, and error state:
 `bc_native_select`, `bc_select`, and `bc_combobox` accept `field` too.
 
 ## Questionnaire
+
+A native form with one fieldset per question.
 
 ```heex
 <.bc_questionnaire action="/survey" method="post">
@@ -4473,6 +4656,8 @@ Attrs: `bc_questionnaire` — `action`, `method` (default `"post"`), `class`; `b
 
 ### Bubble
 
+A chat bubble. `align="end"` is for outgoing messages.
+
 ```heex
 <.bc_bubble_group>
   <.bc_bubble>Hey, is the build green?</.bc_bubble>
@@ -4550,6 +4735,8 @@ Attrs: `bc_bubble` — `variant` (secondary, muted, tinted, outline, ghost, dest
 
 ### Message
 
+One conversation turn. Compose the avatar, sender, and bubble yourself.
+
 ```heex
 <.bc_message_group label="Conversation">
   <.bc_message>
@@ -4598,6 +4785,8 @@ Attrs: `bc_message` — `as` (default `"li"`), `align` (start, end), `class`; `b
 
 ### Message scroller
 
+A focusable, height-constrained conversation log.
+
 ```heex
 <.bc_message_scroller label="Messages" class="h-96">
   <.bc_message_group label="Conversation">
@@ -4612,6 +4801,8 @@ Attrs: `bc_message` — `as` (default `"li"`), `align` (start, end), `class`; `b
 A height-constrained `role="log"` region with `tabindex="0"`. The app decides when to follow streamed replies or load older messages; scroll only when the reader is already at the bottom.
 
 Attrs: `label` (required), `class`.
+
+For generic content, see [Scroll area](#scroll-area).
 
 <!-- basecoat:attrs:bc_message_scroller begin -->
 
@@ -4629,6 +4820,8 @@ Attrs: `label` (required), `class`.
 <!-- basecoat:attrs:bc_message_scroller end -->
 
 ### Marker
+
+An inline note, status, or labeled separator.
 
 ```heex
 <.bc_marker>Today</.bc_marker>
@@ -4660,6 +4853,8 @@ Attrs: `variant` (separator, border), `shimmer`, `icon` slot, `class`.
 <!-- basecoat:attrs:bc_marker end -->
 
 ### Attachment
+
+A file or image card.
 
 ```heex
 <.bc_attachment>
@@ -4779,6 +4974,8 @@ Attrs: `as` (default `"div"`), `orientation` (vertical), `state` (idle, uploadin
 <!-- basecoat:attrs:bc_attachment_title end -->
 
 ### Trace
+
+The steps in an agent turn.
 
 ```heex
 <.bc_trace label="Agent steps">
