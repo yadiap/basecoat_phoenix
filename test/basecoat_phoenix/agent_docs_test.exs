@@ -72,11 +72,12 @@ defmodule BasecoatPhoenix.AgentDocsTest do
     assert Enum.uniq(links) -- Enum.to_list(anchors) == []
   end
 
-  test "llms.txt links the catalog and the recipes" do
+  test "llms.txt links the catalog, the recipes, and the styling guide" do
     doc = File.read!(@llms)
 
     assert doc =~ "docs/components.json"
     assert doc =~ "docs/recipes.md"
+    assert doc =~ "docs/styling.md"
   end
 
   # GitHub appends -1, -2 to repeated headings; mirror that.

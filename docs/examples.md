@@ -3627,6 +3627,8 @@ so the same message shows again when it is flashed a second time.
 Attrs: `kind` (info, error), `flash`, `title`, `id`, `duration`, `position`
 (top right, top left, bottom right, bottom left).
 
+For client-driven messages, see [Toast](#toast).
+
 ## Carousel
 
 A scrollable list of snap-aligned slides.
