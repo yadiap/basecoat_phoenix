@@ -58,8 +58,8 @@ defmodule BasecoatPhoenix.AssetsTest do
   end
 
   # 1.4.1 moved component structure into components/*.css and visuals into
-  # styles/<pack>.css. These markers prove the vendored tree is a real 1.4.1
-  # drop: a stale or partial copy would miss them.
+  # styles/<pack>.css. These markers prove the vendored tree is a complete
+  # Basecoat drop: a stale or partial copy would miss them.
   test "the tooltip keyboard-focus rule lives in the component file" do
     css = File.read!(Path.join(priv_dir(), "components/tooltip.css"))
     assert css =~ "&:focus-visible:before"
@@ -74,7 +74,7 @@ defmodule BasecoatPhoenix.AssetsTest do
     end
   end
 
-  test "every style pack carries the 1.4.1 visual rules" do
+  test "every style pack carries the Basecoat visual rules" do
     for style <- ~w(luma lyra maia mira nova rhea sera vega) do
       css = File.read!(Path.join(priv_dir(), "styles/#{style}.css"))
 
