@@ -1,0 +1,294 @@
+# Basecoat Phoenix
+
+> Phoenix LiveView `bc_*` function components with Basecoat 1.4.5 markup, ARIA,
+> and `data-*` attributes. Basecoat CSS and JS are vendored, so install needs no
+> npm and no network. Pre-1.0, git dependency, not on Hex.
+
+- Repo: <https://github.com/yadiap/basecoat_phoenix>
+- Docs: <https://github.com/yadiap/basecoat_phoenix/blob/main/README.md>
+- Copy-paste examples for every component:
+  <https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md>
+- Upstream: <https://basecoatui.com>
+
+## Install
+
+```elixir
+# mix.exs
+{:basecoat_phoenix, git: "https://github.com/yadiap/basecoat_phoenix.git", tag: "v0.8.0"}
+```
+
+```bash
+mix deps.get
+mix basecoat.install              # add --replace-ui for a fresh Phoenix 1.8 app
+```
+
+`mix basecoat.install` copies the vendored assets to
+`assets/vendor/basecoat/`, imports the CSS in `assets/css/app.css`, adds the
+Tailwind `@source`, and merges `BasecoatHooks` into `assets/js/app.js`.
+
+Installer flags: `--style <vega|nova|maia|lyra|mira|luma|sera|rhea>`,
+`--replace-ui`, `--typeset`, `--chart`, `--datepicker`, `--dry-run`,
+`--core-components <path>`, `--assets-path`, `--css`, `--js`.
+
+Import the components in `lib/my_app_web.ex`:
+
+```elixir
+defp html_helpers do
+  quote do
+    use BasecoatPhoenix.Components
+    # ...
+  end
+end
+```
+
+Requirements: Elixir `~> 1.15`, Phoenix `~> 1.8`, `phoenix_live_view ~> 1.2`,
+`phoenix_html ~> 4.0`, Tailwind CSS 4.3+.
+
+## Rules
+
+- Every component is `bc_*`, so nothing collides with `core_components.ex`.
+  Pass `class` to any component; it is merged after the upstream classes.
+- Default markup omits `data-variant` / `data-size`; set the attr to change it.
+- Form controls accept `field={@form[:name]}` (Ecto changeset) and then derive
+  `id`, `name`, `value`, and `aria-invalid`; `id` and `name` still work alone.
+  Bind with `to_form/1` first.
+- `calendar` and `date_picker` need `mix basecoat.install --datepicker`
+  (Flatpickr + Basecoat's date-picker script). `chart` needs `--chart`
+  (Chart.js + chart script).
+- `bc_input_otp` renders `phx-update="ignore"` itself. Do not patch it from the
+  server while the user types.
+- `bc_slider` is a native range input and has no client refresh: a server-side
+  value change needs a re-render of that node.
+- One `bc_toaster` per layout. Push from any LiveView with
+  `BasecoatPhoenix.Toast.push/2`.
+- `bc_sidebar` must be a sibling immediately before the content wrapper: the
+  wrapper gets the desktop margin from that position. Keep
+  `bc_sidebar_header`, `bc_sidebar_content`, `bc_sidebar_footer` inside
+  `bc_sidebar_nav`.
+- IDs follow `ID-trigger`, `ID-popover`, `ID-value`, `ID-popup`. Pass one base
+  `id`; children derive theirs.
+- Tooltip and data table are not components: use `data-tooltip` and compose
+  `bc_table_*` with your own sorting/paging.
+- LiveView client state (open dialog, selected tab, open dropdown, toast) is
+  preserved across patches by `BasecoatHooks` in
+  `priv/basecoat/basecoat_live.js`.
+
+## Components
+
+Each entry lists its public functions and a one-line purpose. The link is the
+matching section of `docs/examples.md` with a full example.
+
+- `bc_accordion`, `bc_accordion_item`, `bc_accordion_trigger`,
+  `bc_accordion_content` — native `<details>` accordion; `multiple` allows
+  several open. [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#accordion)
+- `bc_alert`, `bc_alert_title`, `bc_alert_description`, `bc_alert_actions` —
+  alert banner with a direct child SVG icon.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#alert)
+- `bc_alert_dialog`, `bc_alert_dialog_trigger` — native `<dialog>` that
+  interrupts with explicit actions.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#alert-dialog)
+- `bc_attachment`, `bc_attachment_media`, `bc_attachment_content`,
+  `bc_attachment_title`, `bc_attachment_description`, `bc_attachment_actions` —
+  file or image card.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#attachment)
+- `bc_avatar`, `bc_avatar_image`, `bc_avatar_fallback`, `bc_avatar_badge`,
+  `bc_avatar_group` — avatar with fallback and badge.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#avatar)
+- `bc_badge` — small status label; variant defaults to primary.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#badge)
+- `bc_breadcrumb`, `bc_breadcrumb_list`, `bc_breadcrumb_item`,
+  `bc_breadcrumb_link`, `bc_breadcrumb_page`, `bc_breadcrumb_separator`,
+  `bc_breadcrumb_ellipsis` — breadcrumb navigation landmark.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#breadcrumb)
+- `bc_bubble`, `bc_bubble_group` — chat bubble; optional `:reactions` slot.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#bubble-1)
+- `bc_button` — button, or an `<a>` when `href` is set.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#button)
+- `bc_button_group` — groups adjacent buttons.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#button-group)
+- `bc_calendar` — keyboard-accessible date grid on Flatpickr.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#calendar)
+- `bc_card`, `bc_card_header`, `bc_card_title`, `bc_card_description`,
+  `bc_card_action`, `bc_card_content`, `bc_card_footer` — card container.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#card)
+- `bc_carousel`, `bc_carousel_content`, `bc_carousel_item`,
+  `bc_carousel_previous`, `bc_carousel_next` — scroll-snap carousel.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#carousel)
+- `bc_chart` — `<canvas>` with the `BasecoatChart` hook; `type`, `data`,
+  `series`, `options`, `chart_data` are passed as `data-chart-*`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#chart)
+- `bc_checkbox` — checkbox with its `.field` wrapper.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#checkbox)
+- `bc_code_block`, `bc_code_block_header`, `bc_code_block_title`,
+  `bc_code_block_actions`, `bc_code_block_copy` — code block shell; body is your
+  own `<pre class="scrollbar">`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#code-block)
+- `bc_collapsible`, `bc_collapsible_trigger`, `bc_collapsible_content` — native
+  `<details>` disclosure.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#collapsible)
+- `bc_combobox` — filterable text input with a listbox; flat or grouped options.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#combobox)
+- `bc_command`, `bc_command_dialog`, `bc_command_input`, `bc_command_list`,
+  `bc_command_group`, `bc_command_item`, `bc_command_separator`,
+  `bc_command_shortcut` — command palette, standalone or in a dialog.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#command)
+- `bc_context_menu`, `bc_context_menu_target`, `bc_context_menu_content`,
+  `bc_context_menu_group`, `bc_context_menu_item`,
+  `bc_context_menu_checkbox_item`, `bc_context_menu_radio_item`,
+  `bc_context_menu_separator`, `bc_context_menu_shortcut` — right-click menu with
+  keyboard support.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#context-menu)
+- `bc_date_picker` — single date or range in a popover.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#date-picker)
+- `bc_dialog`, `bc_dialog_trigger` — native `<dialog>`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#dialog)
+- `bc_drawer`, `bc_drawer_trigger` — native `<dialog>` drawer; `side` picks the
+  edge (default bottom).
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#drawer)
+- `bc_dropdown_menu`, `bc_dropdown_menu_trigger`, `bc_dropdown_menu_content`,
+  `bc_dropdown_menu_group`, `bc_dropdown_menu_label`, `bc_dropdown_menu_item`,
+  `bc_dropdown_menu_checkbox_item`, `bc_dropdown_menu_radio_item`,
+  `bc_dropdown_menu_separator`, `bc_dropdown_menu_shortcut` — menu button with an
+  inline popover.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#dropdown-menu)
+- `bc_empty`, `bc_empty_header`, `bc_empty_media`, `bc_empty_title`,
+  `bc_empty_description`, `bc_empty_content`, `bc_empty_footer` — empty state.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#empty)
+- `bc_fieldset`, `bc_field`, `bc_field_label`, `bc_field_description`,
+  `bc_field_error` — field layout, label, helper text, error.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#fieldset)
+- `bc_hover_card`, `bc_hover_card_content` — CSS-only preview on hover or focus.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#hover-card)
+- `bc_input` — text input.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#label-input-textarea)
+- `bc_input_group`, `bc_input_group_addon`, `bc_input_group_button` — input with
+  addons and actions.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#input-group)
+- `bc_input_otp` — one-time-code slots; enforce `pattern` with `filter`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#input-otp)
+- `bc_item`, `bc_item_group`, `bc_item_media`, `bc_item_content`,
+  `bc_item_title`, `bc_item_description`, `bc_item_actions`, `bc_item_header`,
+  `bc_item_footer` — display row, link, or list item.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#item)
+- `bc_kbd` — keyboard key.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#kbd)
+- `bc_label` — form label.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#label-input-textarea)
+- `bc_marker` — inline note, status, or separator; `shimmer` for pending.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#marker)
+- `bc_menubar`, `bc_menubar_item`, `bc_menubar_item_action`,
+  `bc_menubar_item_checkbox`, `bc_menubar_item_radio`, `bc_menubar_separator`,
+  `bc_menubar_shortcut` — application menu bar with one Tab stop.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#menubar)
+- `bc_message`, `bc_message_group` — one conversation turn inside an
+  `<ol role="list">`; compose avatar, sender, and bubble yourself.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#message)
+- `bc_message_scroller` — focusable `role="log"` transcript viewport.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#message-scroller)
+- `bc_native_select` — styled native `<select>` with `options` or `<option>`
+  children.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#native-select)
+- `bc_navigation_menu`, `bc_navigation_menu_list`, `bc_navigation_menu_item`,
+  `bc_navigation_menu_link`, `bc_navigation_menu_panel`,
+  `bc_navigation_menu_panel_link` — navigation landmark; each item owns its
+  popover through its required `:content` slot and `align`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#navigation-menu)
+- `bc_pagination`, `bc_pagination_list`, `bc_pagination_item`,
+  `bc_pagination_link`, `bc_pagination_previous`, `bc_pagination_next`,
+  `bc_pagination_ellipsis` — pagination nav.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#pagination)
+- `bc_popover`, `bc_popover_trigger`, `bc_popover_content` — inline positioned
+  panel.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#popover)
+- `bc_progress` — progress bar; `label` adds the value header.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#progress)
+- `bc_questionnaire`, `bc_questionnaire_question`, `bc_questionnaire_choice`,
+  `bc_questionnaire_footer` — native form with one fieldset per question.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#questionnaire)
+- `bc_radio_group`, `bc_radio_group_item` — radio group.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#radio-group)
+- `bc_resizable`, `bc_resizable_panel`, `bc_resizable_separator` — two panels
+  with a draggable, focusable separator.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#resizable)
+- `bc_scroll_area` — focusable native scroller with Basecoat scrollbars.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#scroll-area)
+- `bc_select` — custom select with a listbox; flat or grouped options.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#select)
+- `bc_separator` — rule; `decorative` renders `role="none"`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#separator)
+- `bc_sheet`, `bc_sheet_trigger` — native `<dialog>` panel pinned to an edge
+  (default right).
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#sheet)
+- `bc_sidebar`, `bc_sidebar_nav`, `bc_sidebar_header`, `bc_sidebar_content`,
+  `bc_sidebar_group`, `bc_sidebar_menu`, `bc_sidebar_menu_item`,
+  `bc_sidebar_menu_button`, `bc_sidebar_menu_sub`, `bc_sidebar_footer`,
+  `bc_sidebar_trigger` — app sidebar with a native `<aside>`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#sidebar)
+- `bc_skeleton` — placeholder block; size with utilities.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#skeleton)
+- `bc_slider` — native range input.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#slider)
+- `bc_spinner` — convenience `loader-circle` SVG; `label` renders visible text.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#spinner)
+- `bc_switch` — native checkbox with `role="switch"`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#switch)
+- `bc_table_container`, `bc_table`, `bc_table_caption`, `bc_table_header`,
+  `bc_table_body`, `bc_table_footer`, `bc_table_row`, `bc_table_head`,
+  `bc_table_cell` — table; container makes wide tables scroll.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#table)
+- `bc_tabs`, `bc_tab_list`, `bc_tab`, `bc_tab_panel` — flat tablist plus sibling
+  panels.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#tabs)
+- `bc_textarea` — textarea.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#label-input-textarea)
+- `bc_theme_switcher` — button that toggles light/dark through
+  `data-basecoat-theme-toggle`.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#theme-switcher)
+- `bc_toaster`, `bc_toast` — fixed toast container and toast.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#toast)
+- `bc_toggle` — native checkbox or radio styled as a button.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#toggle)
+- `bc_toggle_group`, `bc_toggle_group_item` — one or many toggles; `single`
+  renders radios.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#toggle-group)
+- `bc_trace`, `bc_trace_item`, `bc_trace_line`, `bc_trace_detail` — agent turn
+  steps; `details` expands one line.
+  [Example](https://github.com/yadiap/basecoat_phoenix/blob/main/docs/examples.md#trace)
+
+## Utilities
+
+CSS classes with no `bc_*` wrapper; add them directly.
+
+- `scrollbar`, `scrollbar-thin` — style the native scrollbar through
+  `--scrollbar-width`, `--scrollbar-sm-width`, `--scrollbar-thumb`,
+  `--scrollbar-track`, `--scrollbar-radius`.
+- `scroll-fade`, `scroll-fade-x` — fade the scrolling edges; the x variant
+  follows RTL.
+- `shimmer` — animate pending text; stops under reduced motion and forced
+  colors.
+- `transition-details` — animate a native `<details>`.
+
+## Patterns, not components
+
+- Direction: `dir="rtl"` on a wrapper; `data-rtl-flip` icons mirror.
+- Aspect ratio: `aspect-video`, `aspect-square`, or `aspect-[9/16]`.
+- Data table: compose `bc_table_*` with your own sorting and paging.
+- Tooltip: `data-tooltip="Copy" data-side="bottom"` on the element;
+  `data-side` defaults to `top`, also `inline-start` / `inline-end`, with
+  `data-align="start|center|end"`.
+
+## Theming
+
+Basecoat ships shadcn/ui tokens in `:root` and `.dark`; `html.dark` is dark
+mode. `mix basecoat.install` creates `assets/css/theme.css`, imported after the
+Basecoat CSS and never overwritten. Paste a tweakcn/shadcn theme there.
+
+Style packs: `vega` (default), `nova`, `maia`, `lyra`, `mira`, `luma`, `sera`,
+`rhea`. Palettes: `data-skin="supabase"` etc., or
+`data-basecoat-skin` for a runtime switch. Scripts get
+`window.basecoat.skin.set(name)` / `.current()`.
+
+## Optional files
+
+- `docs/manual-verification.md` — browser checks for client behavior.
+- `AGENTS.md` — contributor rules for agents editing this repository.

@@ -215,6 +215,10 @@ Copy-paste examples for every component are in
 [`docs/examples.md`](docs/examples.md). A test fails if a component ships
 without an example, so the file stays complete.
 
+Working with an AI agent? [`llms.txt`](llms.txt) is a compact catalog of the
+API, install steps, and rules; [`AGENTS.md`](AGENTS.md) holds the rules for
+editing this repository.
+
 ## Migrating an existing Phoenix app
 
 Phoenix 1.8 generates `lib/my_app_web/components/core_components.ex` with
