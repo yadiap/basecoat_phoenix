@@ -59,6 +59,19 @@ defmodule BasecoatPhoenix.AgentDocsTest do
     assert MapSet.difference(used, known) |> Enum.sort() == []
   end
 
+  # The contents list and the see-also notes are hand-written, so check them.
+  test "internal links in docs/examples.md resolve" do
+    doc = File.read!(@examples)
+    anchors = anchors(doc)
+
+    links =
+      doc
+      |> then(&Regex.scan(~r/\]\(#([\w-]+)\)/, &1, capture: :all_but_first))
+      |> List.flatten()
+
+    assert Enum.uniq(links) -- Enum.to_list(anchors) == []
+  end
+
   test "llms.txt links the catalog and the recipes" do
     doc = File.read!(@llms)
 
