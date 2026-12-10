@@ -1,49 +1,68 @@
 defmodule Mix.Tasks.Basecoat.Catalog do
   use Mix.Task
 
-  @shortdoc "Writes docs/components.json from component metadata"
+  @shortdoc "Writes docs/components.json and the attr tables in docs/examples.md"
 
   @moduledoc """
-  Generates `docs/components.json`: every `bc_*` component with its summary,
-  attrs, slots, example link, and extra installer flags.
+  Generates the machine-readable catalog of the public `bc_*` components.
 
-      mix basecoat.catalog
-      mix basecoat.catalog --check
+      mix basecoat.catalog          # write docs/components.json
+      mix basecoat.catalog --docs   # also sync the attr tables in docs/examples.md
+      mix basecoat.catalog --check  # fail when either file is stale
 
-  The catalog is derived from the `attr/3` and `slot/3` metadata Phoenix records
-  at compile time, so it cannot drift from the component code. `--check` writes
-  nothing and exits non-zero when the checked-in file is stale.
+  Both outputs come from the `attr/3` and `slot/3` metadata Phoenix records at
+  compile time, so neither can drift from the component code. `--docs` rewrites
+  the generated blocks inside `docs/examples.md`; everything else in that file is
+  left alone.
   """
 
-  @path "docs/components.json"
+  @json "docs/components.json"
+  @examples "docs/examples.md"
 
   @impl Mix.Task
   def run(args) do
-    {opts, _argv} = OptionParser.parse!(args, strict: [check: :boolean])
+    {opts, _argv} = OptionParser.parse!(args, strict: [check: :boolean, docs: :boolean])
 
     Mix.Task.run("compile")
     Application.load(:basecoat_phoenix)
 
     if opts[:check] do
-      check()
+      check(opts[:docs])
     else
-      BasecoatPhoenix.Catalog.write(Path.expand(@path))
-      Mix.shell().info("Wrote #{@path}")
+      BasecoatPhoenix.Catalog.write(Path.expand(@json))
+      Mix.shell().info("Wrote #{@json}")
+
+      if opts[:docs] do
+        BasecoatPhoenix.Catalog.sync_docs(Path.expand(@examples))
+        Mix.shell().info("Synced the attr tables in #{@examples}")
+      end
     end
   end
 
-  defp check do
-    current = BasecoatPhoenix.Catalog.render()
+  defp check(docs?) do
+    stale = []
 
-    case File.read(Path.expand(@path)) do
-      {:ok, ^current} ->
-        Mix.shell().info("#{@path} is current")
+    stale =
+      if stale?(@json, BasecoatPhoenix.Catalog.render()), do: [@json | stale], else: stale
 
-      {:ok, _stale} ->
-        Mix.raise("#{@path} is stale. Run mix basecoat.catalog")
+    stale =
+      if docs? and stale?(@examples, BasecoatPhoenix.Catalog.render_docs(Path.expand(@examples))),
+        do: [@examples | stale],
+        else: stale
 
-      {:error, _reason} ->
-        Mix.raise("#{@path} is missing. Run mix basecoat.catalog")
+    case stale do
+      [] ->
+        Mix.shell().info("catalog and attr tables are current")
+
+      files ->
+        Mix.raise("stale: #{Enum.join(files, ", ")}. Run mix basecoat.catalog --docs")
+    end
+  end
+
+  defp stale?(path, current) do
+    case File.read(path) do
+      {:ok, ^current} -> false
+      _ -> true
     end
   end
 end

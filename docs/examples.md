@@ -90,6 +90,25 @@ A link, a submit button, a disabled button, and an icon with text:
 
 Attrs: `variant` (primary, secondary, outline, ghost, link, destructive; default primary), `size` (xs, sm, default, lg, icon, icon-xs, icon-sm, icon-lg; default default), `type` (default `"button"`), `href`, `disabled`, `class`.
 
+<!-- basecoat:attrs:bc_button begin -->
+
+#### bc_button
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | Applies to the button form only. |
+| `href` | string | no | — | Render an anchor instead of a button. |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | Button size; icon sizes take an icon and an aria-label. |
+| `type` | string | no | `button` | Native button type. Defaults to button. |
+| `variant` | string | no | — | Visual style. Omit for the primary button. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_button end -->
+
 ## Button group
 
 ```heex
@@ -102,6 +121,21 @@ Attrs: `variant` (primary, secondary, outline, ghost, link, destructive; default
 `label` becomes the group's accessible name. Children are plain buttons; the group only joins their borders.
 
 Attrs: `label` (accessible name), `class`.
+
+<!-- basecoat:attrs:bc_button_group begin -->
+
+#### bc_button_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_button_group end -->
 
 ## Badge
 
@@ -125,6 +159,21 @@ Omit `variant` for the primary style. `link` uses the primary color with an unde
 
 Attrs: `variant` (primary, secondary, destructive, outline, ghost, link; default primary), `class`.
 
+<!-- basecoat:attrs:bc_badge begin -->
+
+#### bc_badge
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `variant` | string | no | — | Badge style; omit for the primary style. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_badge end -->
+
 ## Kbd
 
 ```heex
@@ -132,6 +181,20 @@ Press <.bc_kbd>⌘K</.bc_kbd> to search.
 ```
 
 Attrs: none beyond `class`.
+
+<!-- basecoat:attrs:bc_kbd begin -->
+
+#### bc_kbd
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_kbd end -->
 
 ## Separator
 
@@ -145,6 +208,17 @@ Horizontal by default. `orientation="vertical"` needs a height from a class. `de
 
 Attrs: `orientation` (horizontal, vertical), `decorative`.
 
+<!-- basecoat:attrs:bc_separator begin -->
+
+#### bc_separator
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `decorative` | boolean | no | false | Hide the rule from assistive technology. |
+| `orientation` | string | no | — | Rule direction. |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_separator end -->
+
 ## Skeleton
 
 ```heex
@@ -156,6 +230,20 @@ Sizing comes from utility classes; the element carries no intrinsic size.
 
 Attrs: `class`. Accepts an `inner_block` for a skeleton that wraps content.
 
+<!-- basecoat:attrs:bc_skeleton begin -->
+
+#### bc_skeleton
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_skeleton end -->
+
 ## Spinner
 
 ```heex
@@ -166,6 +254,17 @@ Attrs: `class`. Accepts an `inner_block` for a skeleton that wraps content.
 `label` renders visible text next to the spinner; the SVG is then `aria-hidden` and the wrapper carries `role="status"`. Without it the SVG keeps `aria-label="Loading"`.
 
 Attrs: `label`, `class`.
+
+<!-- basecoat:attrs:bc_spinner begin -->
+
+#### bc_spinner
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | — | visible text next to the spinner |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_spinner end -->
 
 ## Progress
 
@@ -179,6 +278,21 @@ Attrs: `label`, `class`.
 `label` renders the upstream labeled layout: label and percentage above the bar. Omit it for a bare bar. `labelledby` names the bar from an element elsewhere on the page.
 
 Attrs: `value` (required), `max` (default 100), `min` (default 0), `label`, `labelledby`, `class`.
+
+<!-- basecoat:attrs:bc_progress begin -->
+
+#### bc_progress
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | — | visible label and accessible name |
+| `labelledby` | string | no | — | — |
+| `max` | any | no | 100 | — |
+| `min` | any | no | 0 | — |
+| `rest` | global | no | — | — |
+| `value` | any | yes | — | — |
+<!-- basecoat:attrs:bc_progress end -->
 
 ## Avatar
 
@@ -206,6 +320,70 @@ Put the image first and the fallback after it: the fallback shows through while 
 
 Attrs: `bc_avatar` — `size` (sm, lg); `bc_avatar_image` — `src` (required), `alt`; `bc_avatar_badge` — `class`; `bc_avatar_group` — `class`.
 
+<!-- basecoat:attrs:bc_avatar begin -->
+
+#### bc_avatar
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | Avatar size; sm is smaller than the default. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_avatar end -->
+<!-- basecoat:attrs:bc_avatar_badge begin -->
+
+#### bc_avatar_badge
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_avatar_badge end -->
+<!-- basecoat:attrs:bc_avatar_fallback begin -->
+
+#### bc_avatar_fallback
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_avatar_fallback end -->
+<!-- basecoat:attrs:bc_avatar_group begin -->
+
+#### bc_avatar_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_avatar_group end -->
+<!-- basecoat:attrs:bc_avatar_image begin -->
+
+#### bc_avatar_image
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `alt` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `src` | string | yes | — | — |
+<!-- basecoat:attrs:bc_avatar_image end -->
+
 ## Card
 
 ```heex
@@ -227,6 +405,98 @@ Attrs: `bc_avatar` — `size` (sm, lg); `bc_avatar_image` — `src` (required), 
 Each helper renders the upstream tag: `header`, `h2`, `p`, `div.card-action`, `section`, `footer`. Skip any part you do not need; the card works with content alone. `data-size="sm"` tightens the padding, as upstream.
 
 Attrs: every card helper takes `class` only; `bc_card` takes `class` and a required `inner_block`.
+
+<!-- basecoat:attrs:bc_card begin -->
+
+#### bc_card
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_card end -->
+<!-- basecoat:attrs:bc_card_action begin -->
+
+#### bc_card_action
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_card_action end -->
+<!-- basecoat:attrs:bc_card_content begin -->
+
+#### bc_card_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_card_content end -->
+<!-- basecoat:attrs:bc_card_description begin -->
+
+#### bc_card_description
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_card_description end -->
+<!-- basecoat:attrs:bc_card_footer begin -->
+
+#### bc_card_footer
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_card_footer end -->
+<!-- basecoat:attrs:bc_card_header begin -->
+
+#### bc_card_header
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_card_header end -->
+<!-- basecoat:attrs:bc_card_title begin -->
+
+#### bc_card_title
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_card_title end -->
 
 ## Alert
 
@@ -251,6 +521,59 @@ Attrs: every card helper takes `class` only; `bc_card` takes `class` and a requi
 Default styling and `destructive` are the only variants. The `:icon` slot must hold a direct child SVG, which is how Basecoat positions it. `bc_alert_title` renders `h2` by default; `as` changes the tag.
 
 Attrs: `bc_alert` — `variant` (destructive), `icon` slot, `class`; `bc_alert_title` — `as` (default `"h2"`); `bc_alert_description`, `bc_alert_actions` — `class`.
+
+<!-- basecoat:attrs:bc_alert begin -->
+
+#### bc_alert
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `variant` | string | no | — | Upstream alert style; only destructive is documented. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `icon` | no | — |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_alert end -->
+<!-- basecoat:attrs:bc_alert_actions begin -->
+
+#### bc_alert_actions
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_alert_actions end -->
+<!-- basecoat:attrs:bc_alert_description begin -->
+
+#### bc_alert_description
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_alert_description end -->
+<!-- basecoat:attrs:bc_alert_title begin -->
+
+#### bc_alert_title
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `h2` | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_alert_title end -->
 
 ## Item
 
@@ -297,6 +620,122 @@ default, and `bc_item_actions` renders a `<div>`.
 
 Attrs: `bc_item` — `href`, `as` (default `"article"`), `variant` (outline, muted), `size` (sm, xs), `class`; `bc_item_title` — `as` (default `"h3"`); the other helpers take `class`.
 
+<!-- basecoat:attrs:bc_item begin -->
+
+#### bc_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `article` | Root element for the row. |
+| `class` | string | no | — | — |
+| `href` | string | no | — | Render the row as a link. |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | Tighten the row with sm or xs. |
+| `variant` | string | no | — | Upstream row style. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item end -->
+<!-- basecoat:attrs:bc_item_actions begin -->
+
+#### bc_item_actions
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_actions end -->
+<!-- basecoat:attrs:bc_item_content begin -->
+
+#### bc_item_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_content end -->
+<!-- basecoat:attrs:bc_item_description begin -->
+
+#### bc_item_description
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_description end -->
+<!-- basecoat:attrs:bc_item_footer begin -->
+
+#### bc_item_footer
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_footer end -->
+<!-- basecoat:attrs:bc_item_group begin -->
+
+#### bc_item_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_group end -->
+<!-- basecoat:attrs:bc_item_header begin -->
+
+#### bc_item_header
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_header end -->
+<!-- basecoat:attrs:bc_item_media begin -->
+
+#### bc_item_media
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_media end -->
+<!-- basecoat:attrs:bc_item_title begin -->
+
+#### bc_item_title
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `h3` | Root element for the row. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_item_title end -->
+
 ## Empty
 
 ```heex
@@ -319,6 +758,93 @@ Renders `<section class="empty">`. `bc_empty_title` renders `h3` by default; `as
 
 Attrs: `bc_empty` — `class`; `bc_empty_title` — `as` (default `"h3"`); the other helpers take `class`.
 
+<!-- basecoat:attrs:bc_empty begin -->
+
+#### bc_empty
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_empty end -->
+<!-- basecoat:attrs:bc_empty_content begin -->
+
+#### bc_empty_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_empty_content end -->
+<!-- basecoat:attrs:bc_empty_description begin -->
+
+#### bc_empty_description
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_empty_description end -->
+<!-- basecoat:attrs:bc_empty_footer begin -->
+
+#### bc_empty_footer
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_empty_footer end -->
+<!-- basecoat:attrs:bc_empty_header begin -->
+
+#### bc_empty_header
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_empty_header end -->
+<!-- basecoat:attrs:bc_empty_media begin -->
+
+#### bc_empty_media
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_empty_media end -->
+<!-- basecoat:attrs:bc_empty_title begin -->
+
+#### bc_empty_title
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `h3` | Tag for the title; h3 by default. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_empty_title end -->
+
 ## Scroll area
 
 ```heex
@@ -337,6 +863,22 @@ Attrs: `bc_empty` — `class`; `bc_empty_title` — `as` (default `"h3"`); the o
 A focusable native scroller: `role="region"` and `tabindex="0"` so keyboard users can scroll it. Give it a height or width plus `overflow-y-auto` or `overflow-x-auto`. `thin` adds the compact `scrollbar-thin` style; pair it with `scroll-fade` or `scroll-fade-x` to fade the edges.
 
 Attrs: `bc_scroll_area` — `label` (required), `thin`, `class`.
+
+<!-- basecoat:attrs:bc_scroll_area begin -->
+
+#### bc_scroll_area
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `thin` | boolean | no | false | Use the compact scrollbar width. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_scroll_area end -->
 
 ## Table
 
@@ -377,6 +919,122 @@ Wrap the table in `bc_table_container` so a wide table scrolls instead of stretc
 
 Attrs: `bc_table_head` — `scope` (col, row), `colspan`, `rowspan`; `bc_table_cell` — `colspan`, `rowspan`; the rest take `class`.
 
+<!-- basecoat:attrs:bc_table begin -->
+
+#### bc_table
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table end -->
+<!-- basecoat:attrs:bc_table_body begin -->
+
+#### bc_table_body
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_body end -->
+<!-- basecoat:attrs:bc_table_caption begin -->
+
+#### bc_table_caption
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_caption end -->
+<!-- basecoat:attrs:bc_table_cell begin -->
+
+#### bc_table_cell
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `colspan` | any | no | — | Cells this cell spans. |
+| `rest` | global | no | — | — |
+| `rowspan` | any | no | — | Rows this cell spans. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_cell end -->
+<!-- basecoat:attrs:bc_table_container begin -->
+
+#### bc_table_container
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_container end -->
+<!-- basecoat:attrs:bc_table_footer begin -->
+
+#### bc_table_footer
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_footer end -->
+<!-- basecoat:attrs:bc_table_head begin -->
+
+#### bc_table_head
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `colspan` | any | no | — | Cells this cell spans. |
+| `rest` | global | no | — | — |
+| `rowspan` | any | no | — | Rows this cell spans. |
+| `scope` | string | no | — | Tie the cell to its column or row. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_head end -->
+<!-- basecoat:attrs:bc_table_header begin -->
+
+#### bc_table_header
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_header end -->
+<!-- basecoat:attrs:bc_table_row begin -->
+
+#### bc_table_row
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_table_row end -->
+
 ## Code block
 
 ```heex
@@ -394,6 +1052,70 @@ Attrs: `bc_table_head` — `scope` (col, row), `colspan`, `rowspan`; `bc_table_c
 The code body is yours: put `data-line-numbers` on the `<pre>` to number lines, and add your own highlighter spans. `bc_code_block_copy` renders Basecoat's copy button, which copies the sibling `<pre>` text. `size="sm"` tightens the padding.
 
 Attrs: `bc_code_block` — `size` (sm), `class`; `data-variant="destructive"` passes through `{@rest}` for the error styling. The header, title, actions, and copy helpers take `class`.
+
+<!-- basecoat:attrs:bc_code_block begin -->
+
+#### bc_code_block
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | Tighten the padding with sm. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_code_block end -->
+<!-- basecoat:attrs:bc_code_block_actions begin -->
+
+#### bc_code_block_actions
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_code_block_actions end -->
+<!-- basecoat:attrs:bc_code_block_copy begin -->
+
+#### bc_code_block_copy
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_code_block_copy end -->
+<!-- basecoat:attrs:bc_code_block_header begin -->
+
+#### bc_code_block_header
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_code_block_header end -->
+<!-- basecoat:attrs:bc_code_block_title begin -->
+
+#### bc_code_block_title
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_code_block_title end -->
 
 ## Chart
 
@@ -431,6 +1153,26 @@ to its label, color, dataset overrides, and optional `surface`. A row may carry
 `color` to color a pie or doughnut slice.
 
 Attrs: `id` (required), `type` (bar, line, pie, doughnut, polarArea, radar, scatter, bubble), `label_key`, `legend`, `tooltip`, `data`, `series`, `options` (raw Chart.js options), `chart_data` (complete Chart.js data object), `class`. The wrappers take the same attrs without `type`.
+
+<!-- basecoat:attrs:bc_chart begin -->
+
+#### bc_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+| `type` | string | no | — | Chart.js chart type, for example bar or line. |
+<!-- basecoat:attrs:bc_chart end -->
 
 ### Bar
 
@@ -475,6 +1217,25 @@ Turn the bars sideways with `indexAxis`:
   options={%{indexAxis: "y"}}
 />
 ```
+
+<!-- basecoat:attrs:bc_bar_chart begin -->
+
+#### bc_bar_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_bar_chart end -->
 
 ### Line
 
@@ -524,6 +1285,25 @@ Area: give the series a surface and fill it.
 />
 ```
 
+<!-- basecoat:attrs:bc_line_chart begin -->
+
+#### bc_line_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_line_chart end -->
+
 ### Pie
 
 Pie, doughnut, and polar area take one series key. Color each slice on the row.
@@ -538,6 +1318,25 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
 />
 ```
 
+<!-- basecoat:attrs:bc_pie_chart begin -->
+
+#### bc_pie_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_pie_chart end -->
+
 ### Doughnut
 
 ```heex
@@ -550,6 +1349,25 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
 />
 ```
 
+<!-- basecoat:attrs:bc_doughnut_chart begin -->
+
+#### bc_doughnut_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_doughnut_chart end -->
+
 ### Polar area
 
 ```heex
@@ -561,6 +1379,25 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
   series={%{visitors: %{label: "Visitors"}}}
 />
 ```
+
+<!-- basecoat:attrs:bc_polar_area_chart begin -->
+
+#### bc_polar_area_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_polar_area_chart end -->
 
 ### Radar
 
@@ -581,6 +1418,25 @@ Pie, doughnut, and polar area take one series key. Color each slice on the row.
   }}
 />
 ```
+
+<!-- basecoat:attrs:bc_radar_chart begin -->
+
+#### bc_radar_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_radar_chart end -->
 
 ### Scatter
 
@@ -603,6 +1459,25 @@ own `x` and `y`.
   options={%{scales: %{x: %{type: "linear"}}}}
 />
 ```
+
+<!-- basecoat:attrs:bc_scatter_chart begin -->
+
+#### bc_scatter_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_scatter_chart end -->
 
 ### Bubble
 
@@ -662,6 +1537,43 @@ A native `<details>`, so it works without JavaScript. `open` is initial state on
 
 Attrs: `bc_collapsible` — `open`; the trigger and content take `class`.
 
+<!-- basecoat:attrs:bc_collapsible begin -->
+
+#### bc_collapsible
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `open` | boolean | no | false | Start the disclosure open. Native details state. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_collapsible end -->
+<!-- basecoat:attrs:bc_collapsible_content begin -->
+
+#### bc_collapsible_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_collapsible_content end -->
+<!-- basecoat:attrs:bc_collapsible_trigger begin -->
+
+#### bc_collapsible_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_collapsible_trigger end -->
+
 ## Accordion
 
 ```heex
@@ -684,6 +1596,59 @@ Attrs: `bc_collapsible` — `open`; the trigger and content take `class`.
 Basecoat closes the other items when one opens. Add `multiple` to allow several open items at once. Items are native `<details>`, so `open` is initial state.
 
 Attrs: `bc_accordion` — `multiple`; `bc_accordion_item` — `open`, `disabled`; the trigger and content take `class`.
+
+<!-- basecoat:attrs:bc_accordion begin -->
+
+#### bc_accordion
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `multiple` | boolean | no | false | Allow several items to stay open at once. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_accordion end -->
+<!-- basecoat:attrs:bc_accordion_content begin -->
+
+#### bc_accordion_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_accordion_content end -->
+<!-- basecoat:attrs:bc_accordion_item begin -->
+
+#### bc_accordion_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `disabled` | boolean | no | false | Render the trigger inert and greyed out. |
+| `open` | boolean | no | false | Start this item open. Basecoat owns the state after mount. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_accordion_item end -->
+<!-- basecoat:attrs:bc_accordion_trigger begin -->
+
+#### bc_accordion_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_accordion_trigger end -->
 
 ## Sidebar
 
@@ -737,6 +1702,162 @@ immediately follows it receives the desktop margin. Basecoat styles
 
 Attrs: `bc_sidebar` — `id` (required), `side` (left, right; default left), `initial_open`, `initial_mobile_open`, `breakpoint`, `class`; `bc_sidebar_nav` — `label`; `bc_sidebar_group` — `id` (required), `label` (required), `as` (default `"h3"`); `bc_sidebar_menu_button` — `href`, `variant` (default, outline), `size` (default, sm, lg), `active`, `disabled`, `class`; `bc_sidebar_menu_sub` — `id` (required), `label` (required), `open`; `bc_sidebar_trigger` — `sidebar` (required), `variant` (default outline), `class`. The header, content, footer, menu, and menu item helpers take `class`.
 
+<!-- basecoat:attrs:bc_sidebar begin -->
+
+#### bc_sidebar
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `breakpoint` | any | no | — | Width below which the sidebar behaves as mobile. |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `initial_mobile_open` | string | no | — | Mobile state on mount. |
+| `initial_open` | string | no | — | Desktop state on mount. |
+| `rest` | global | no | — | — |
+| `side` | string | no | `left` | Viewport edge the sidebar sits on. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar end -->
+<!-- basecoat:attrs:bc_sidebar_content begin -->
+
+#### bc_sidebar_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_content end -->
+<!-- basecoat:attrs:bc_sidebar_footer begin -->
+
+#### bc_sidebar_footer
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_footer end -->
+<!-- basecoat:attrs:bc_sidebar_group begin -->
+
+#### bc_sidebar_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `h3` | — |
+| `id` | string | yes | — | — |
+| `label` | string | yes | — | Accessible name for the navigation. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_group end -->
+<!-- basecoat:attrs:bc_sidebar_header begin -->
+
+#### bc_sidebar_header
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_header end -->
+<!-- basecoat:attrs:bc_sidebar_menu begin -->
+
+#### bc_sidebar_menu
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_menu end -->
+<!-- basecoat:attrs:bc_sidebar_menu_button begin -->
+
+#### bc_sidebar_menu_button
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `active` | boolean | no | false | Mark the link as the current page. |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `href` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | — |
+| `variant` | string | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_menu_button end -->
+<!-- basecoat:attrs:bc_sidebar_menu_item begin -->
+
+#### bc_sidebar_menu_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_menu_item end -->
+<!-- basecoat:attrs:bc_sidebar_menu_sub begin -->
+
+#### bc_sidebar_menu_sub
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | string | yes | — | — |
+| `label` | string | yes | — | Accessible name for the navigation. |
+| `open` | boolean | no | false | Start this menu expanded. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_menu_sub end -->
+<!-- basecoat:attrs:bc_sidebar_nav begin -->
+
+#### bc_sidebar_nav
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `label` | string | no | — | Accessible name for the navigation. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_nav end -->
+<!-- basecoat:attrs:bc_sidebar_trigger begin -->
+
+#### bc_sidebar_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `sidebar` | string | yes | — | Id of the sidebar this trigger toggles. |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sidebar_trigger end -->
+
 ## Breadcrumb
 
 ```heex
@@ -762,6 +1883,91 @@ Attrs: `bc_sidebar` — `id` (required), `side` (left, right; default left), `in
 `bc_breadcrumb` renders `<nav>` with `aria-label`. `bc_breadcrumb_page` renders a `<span aria-current="page">`, or an `<a aria-current="page">` when it gets `href`. `bc_breadcrumb_separator` takes custom content; without it Basecoat draws its chevron. `bc_breadcrumb_ellipsis` collapses a long trail into one `…` item.
 
 Attrs: `bc_breadcrumb` — `label` (default `"Breadcrumb"`); `bc_breadcrumb_link` — `href` (required); `bc_breadcrumb_page` — `href`; the list, item, separator, and ellipsis helpers take `class`.
+
+<!-- basecoat:attrs:bc_breadcrumb begin -->
+
+#### bc_breadcrumb
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | `Breadcrumb` | Accessible name for the landmark. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_breadcrumb end -->
+<!-- basecoat:attrs:bc_breadcrumb_ellipsis begin -->
+
+#### bc_breadcrumb_ellipsis
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_breadcrumb_ellipsis end -->
+<!-- basecoat:attrs:bc_breadcrumb_item begin -->
+
+#### bc_breadcrumb_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_breadcrumb_item end -->
+<!-- basecoat:attrs:bc_breadcrumb_link begin -->
+
+#### bc_breadcrumb_link
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `href` | string | yes | — | Link target; required for links. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_breadcrumb_link end -->
+<!-- basecoat:attrs:bc_breadcrumb_list begin -->
+
+#### bc_breadcrumb_list
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_breadcrumb_list end -->
+<!-- basecoat:attrs:bc_breadcrumb_page begin -->
+
+#### bc_breadcrumb_page
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `href` | string | no | — | Link target; required for links. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_breadcrumb_page end -->
+<!-- basecoat:attrs:bc_breadcrumb_separator begin -->
+
+#### bc_breadcrumb_separator
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_breadcrumb_separator end -->
 
 ## Pagination
 
@@ -790,6 +1996,92 @@ Attrs: `bc_breadcrumb` — `label` (default `"Breadcrumb"`); `bc_breadcrumb_link
 `current` marks the active page and gives it the outline style. `bc_pagination_previous` and `bc_pagination_next` render the chevron plus their `label`, so translate the labels for other locales.
 
 Attrs: `bc_pagination` — `label` (default `"pagination"`); `bc_pagination_link` — `href` (required), `current`; `bc_pagination_previous` — `href` (required), `label` (default `"Previous"`); `bc_pagination_next` — `href` (required), `label` (default `"Next"`); the list, item, and ellipsis helpers take `class`.
+
+<!-- basecoat:attrs:bc_pagination begin -->
+
+#### bc_pagination
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | `pagination` | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_pagination end -->
+<!-- basecoat:attrs:bc_pagination_ellipsis begin -->
+
+#### bc_pagination_ellipsis
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_pagination_ellipsis end -->
+<!-- basecoat:attrs:bc_pagination_item begin -->
+
+#### bc_pagination_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_pagination_item end -->
+<!-- basecoat:attrs:bc_pagination_link begin -->
+
+#### bc_pagination_link
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `current` | boolean | no | false | Mark the active page and give it the outline style. |
+| `href` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_pagination_link end -->
+<!-- basecoat:attrs:bc_pagination_list begin -->
+
+#### bc_pagination_list
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_pagination_list end -->
+<!-- basecoat:attrs:bc_pagination_next begin -->
+
+#### bc_pagination_next
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `href` | string | yes | — | — |
+| `label` | string | no | `Next` | — |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_pagination_next end -->
+<!-- basecoat:attrs:bc_pagination_previous begin -->
+
+#### bc_pagination_previous
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `href` | string | yes | — | — |
+| `label` | string | no | `Previous` | — |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_pagination_previous end -->
 
 ## Tabs
 
@@ -830,6 +2122,69 @@ Vertical tabs:
 Upstream markup is a flat tablist plus sibling panels, so the caller owns the pairing: `bc_tab` names its panel with `panel`, and `bc_tab_panel` names its tab with `labelledby`. Mark exactly one tab `selected` and give every other panel `hidden`. Basecoat keeps the selection from there.
 
 Attrs: `bc_tabs` — `id` (required); `bc_tab_list` — `orientation` (horizontal, vertical; default horizontal), `variant` (line); `bc_tab` — `id` (required), `panel` (required), `selected`, `disabled`, `class`; `bc_tab_panel` — `id` (required), `labelledby` (required), `hidden`, `class`.
+
+<!-- basecoat:attrs:bc_tab begin -->
+
+#### bc_tab
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `id` | string | yes | — | — |
+| `panel` | string | yes | — | Id of the panel this tab controls. |
+| `rest` | global | no | — | — |
+| `selected` | boolean | no | false | This tab is the active one. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_tab end -->
+<!-- basecoat:attrs:bc_tab_list begin -->
+
+#### bc_tab_list
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `orientation` | string | no | `horizontal` | Tab list direction. |
+| `rest` | global | no | — | — |
+| `variant` | string | no | — | Upstream tab list style; line is the documented one. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_tab_list end -->
+<!-- basecoat:attrs:bc_tab_panel begin -->
+
+#### bc_tab_panel
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `hidden` | boolean | no | false | Remove the panel from the tab order. |
+| `id` | string | yes | — | — |
+| `labelledby` | string | yes | — | Id of the tab this panel belongs to. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_tab_panel end -->
+<!-- basecoat:attrs:bc_tabs begin -->
+
+#### bc_tabs
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_tabs end -->
 
 ## Dropdown menu
 
@@ -874,6 +2229,142 @@ The menu opens under the trigger by default. When open it takes focus, typing ju
 
 Attrs: `bc_dropdown_menu` — `id` (required); `bc_dropdown_menu_trigger` — `id` (required), `variant` (default outline), `size` (default, sm, lg, icon, icon-xs, icon-sm, icon-lg); `bc_dropdown_menu_content` — `id` (required), `side` (top, bottom, left, right), `align` (start, center, end); `bc_dropdown_menu_group` — `id`, `label`; `bc_dropdown_menu_label` — `id`; `bc_dropdown_menu_item` — `disabled`, `variant` (destructive); `bc_dropdown_menu_checkbox_item`, `bc_dropdown_menu_radio_item` — `checked`, `disabled`; `bc_dropdown_menu_shortcut` — `class`. All take `class`.
 
+<!-- basecoat:attrs:bc_dropdown_menu begin -->
+
+#### bc_dropdown_menu
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu end -->
+<!-- basecoat:attrs:bc_dropdown_menu_checkbox_item begin -->
+
+#### bc_dropdown_menu_checkbox_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | Mark the item as selected. |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_checkbox_item end -->
+<!-- basecoat:attrs:bc_dropdown_menu_content begin -->
+
+#### bc_dropdown_menu_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Alignment relative to the trigger. |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `side` | string | no | — | Placement relative to the trigger. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_content end -->
+<!-- basecoat:attrs:bc_dropdown_menu_group begin -->
+
+#### bc_dropdown_menu_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | string | no | — | — |
+| `label` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_group end -->
+<!-- basecoat:attrs:bc_dropdown_menu_item begin -->
+
+#### bc_dropdown_menu_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+| `variant` | string | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_item end -->
+<!-- basecoat:attrs:bc_dropdown_menu_label begin -->
+
+#### bc_dropdown_menu_label
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_label end -->
+<!-- basecoat:attrs:bc_dropdown_menu_radio_item begin -->
+
+#### bc_dropdown_menu_radio_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | Mark the item as selected. |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_radio_item end -->
+<!-- basecoat:attrs:bc_dropdown_menu_separator begin -->
+
+#### bc_dropdown_menu_separator
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_dropdown_menu_separator end -->
+<!-- basecoat:attrs:bc_dropdown_menu_shortcut begin -->
+
+#### bc_dropdown_menu_shortcut
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_shortcut end -->
+<!-- basecoat:attrs:bc_dropdown_menu_trigger begin -->
+
+#### bc_dropdown_menu_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | — |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dropdown_menu_trigger end -->
+
 ## Context menu
 
 ```heex
@@ -903,6 +2394,125 @@ The menu opens at the pointer on right-click, or beside the target on Shift+F10 
 
 Attrs: `bc_context_menu` — `id` (required), `class`; `bc_context_menu_target` — `id` (required), `class`; `bc_context_menu_content` — `id` (required), `class`; `bc_context_menu_group` — `id`, `label`; `bc_context_menu_item` — `disabled`, `variant` (destructive); `bc_context_menu_checkbox_item`, `bc_context_menu_radio_item` — `checked`, `disabled`; `bc_context_menu_separator`, `bc_context_menu_shortcut` — `class`. All take `class`.
 
+<!-- basecoat:attrs:bc_context_menu begin -->
+
+#### bc_context_menu
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu end -->
+<!-- basecoat:attrs:bc_context_menu_checkbox_item begin -->
+
+#### bc_context_menu_checkbox_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | — |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu_checkbox_item end -->
+<!-- basecoat:attrs:bc_context_menu_content begin -->
+
+#### bc_context_menu_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu_content end -->
+<!-- basecoat:attrs:bc_context_menu_group begin -->
+
+#### bc_context_menu_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | string | no | — | — |
+| `label` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu_group end -->
+<!-- basecoat:attrs:bc_context_menu_item begin -->
+
+#### bc_context_menu_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+| `variant` | string | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu_item end -->
+<!-- basecoat:attrs:bc_context_menu_radio_item begin -->
+
+#### bc_context_menu_radio_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | — |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu_radio_item end -->
+<!-- basecoat:attrs:bc_context_menu_separator begin -->
+
+#### bc_context_menu_separator
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_context_menu_separator end -->
+<!-- basecoat:attrs:bc_context_menu_shortcut begin -->
+
+#### bc_context_menu_shortcut
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu_shortcut end -->
+<!-- basecoat:attrs:bc_context_menu_target begin -->
+
+#### bc_context_menu_target
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_context_menu_target end -->
+
 ## Menubar
 
 ```heex
@@ -925,6 +2535,100 @@ Attrs: `bc_context_menu` — `id` (required), `class`; `bc_context_menu_target` 
 A row of application menus with a single Tab stop. The runtime manages trigger tab stops, expanded state, and panel `inert`; Left and Right move between triggers and switch an open panel, and hover switches menus once one is open. Nested submenus are not supported. Panels align to the start of their trigger by default; `align="end"` flips a panel near the opposite edge. `class` on `bc_menubar_item` sizes the panel.
 
 Attrs: `bc_menubar` — `id` (required), `label` (required), `class`; `bc_menubar_item` — `id` (required), `label` (required), `align` (end), `class`; `bc_menubar_item_action` — `disabled`, `variant` (destructive); `bc_menubar_item_checkbox`, `bc_menubar_item_radio` — `checked`, `disabled`; `bc_menubar_separator`, `bc_menubar_shortcut` — `class`. All take `class`.
+
+<!-- basecoat:attrs:bc_menubar begin -->
+
+#### bc_menubar
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `label` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_menubar end -->
+<!-- basecoat:attrs:bc_menubar_item begin -->
+
+#### bc_menubar_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Align the panel with the end of its trigger. |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `label` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_menubar_item end -->
+<!-- basecoat:attrs:bc_menubar_item_action begin -->
+
+#### bc_menubar_item_action
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+| `variant` | string | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_menubar_item_action end -->
+<!-- basecoat:attrs:bc_menubar_item_checkbox begin -->
+
+#### bc_menubar_item_checkbox
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | Mark the item as selected. |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_menubar_item_checkbox end -->
+<!-- basecoat:attrs:bc_menubar_item_radio begin -->
+
+#### bc_menubar_item_radio
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | Mark the item as selected. |
+| `disabled` | boolean | no | false | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_menubar_item_radio end -->
+<!-- basecoat:attrs:bc_menubar_separator begin -->
+
+#### bc_menubar_separator
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_menubar_separator end -->
+<!-- basecoat:attrs:bc_menubar_shortcut begin -->
+
+#### bc_menubar_shortcut
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_menubar_shortcut end -->
 
 ## Navigation menu
 
@@ -950,6 +2654,92 @@ Attrs: `bc_menubar` — `id` (required), `label` (required), `class`; `bc_menuba
 Dropdowns open on hover or click; Left and Right move between visible top-level items, and Enter, Space, or Down opens a panel and focuses its first link. Each trigger owns the popover inside its own `<li>`: `controls` names that popover, and `align` (`start`, `center`, `end`) aligns it with its trigger. Panel links may carry a `<p>` description after the link text. One level of dropdown links is supported.
 
 Attrs: `bc_navigation_menu` — `id` (required), `label` (required), `class`; `bc_navigation_menu_list`, `bc_navigation_menu_panel`, `bc_navigation_menu_panel_link` — `class`; `bc_navigation_menu_item` — `controls` (required), `align` (start, center, end), `class`, required `content` slot; `bc_navigation_menu_link` — `href` (required), `class`. All take `class`.
+
+<!-- basecoat:attrs:bc_navigation_menu begin -->
+
+#### bc_navigation_menu
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `label` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_navigation_menu end -->
+<!-- basecoat:attrs:bc_navigation_menu_item begin -->
+
+#### bc_navigation_menu_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Align the popover with its trigger. |
+| `class` | string | no | — | — |
+| `controls` | string | yes | — | Id of the popover this trigger controls. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `content` | yes | Panel rendered inside this item's li. |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_navigation_menu_item end -->
+<!-- basecoat:attrs:bc_navigation_menu_link begin -->
+
+#### bc_navigation_menu_link
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `href` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_navigation_menu_link end -->
+<!-- basecoat:attrs:bc_navigation_menu_list begin -->
+
+#### bc_navigation_menu_list
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_navigation_menu_list end -->
+<!-- basecoat:attrs:bc_navigation_menu_panel begin -->
+
+#### bc_navigation_menu_panel
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_navigation_menu_panel end -->
+<!-- basecoat:attrs:bc_navigation_menu_panel_link begin -->
+
+#### bc_navigation_menu_panel_link
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `href` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_navigation_menu_panel_link end -->
 
 ## Command
 
@@ -995,6 +2785,121 @@ Ids follow the upstream pattern: `bc_command_input` and `bc_command_list` take t
 
 Attrs: `bc_command` — `id`, `label`, `labelledby`, `manual_filter`, `class`; `bc_command_dialog` — `id` (required), `open`, `label`, `labelledby`, `class`; `bc_command_input` — `id` (required), `placeholder` (default `"Type a command or search..."`), `value`, `class`; `bc_command_list` — `id` (required), `empty` (default `"No results found."`), `class`; `bc_command_group` — `id` (required), `label` (required); `bc_command_item` — `filter`, `keywords`, `force`, `keep_open`, `disabled`, `href`, `class`; `bc_command_shortcut` — `class`; `bc_command_separator` — `class`.
 
+<!-- basecoat:attrs:bc_command begin -->
+
+#### bc_command
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | no | — | — |
+| `label` | string | no | — | Accessible name for the command menu. |
+| `labelledby` | string | no | — | Element that labels the menu instead of label. |
+| `manual_filter` | boolean | no | false | Filter items yourself in the server. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_command end -->
+<!-- basecoat:attrs:bc_command_dialog begin -->
+
+#### bc_command_dialog
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `label` | string | no | — | Accessible name for the command menu. |
+| `labelledby` | string | no | — | Element that labels the menu instead of label. |
+| `open` | boolean | no | false | Render the palette open on mount. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_command_dialog end -->
+<!-- basecoat:attrs:bc_command_group begin -->
+
+#### bc_command_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | string | yes | — | — |
+| `label` | string | yes | — | Accessible name for the command menu. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_command_group end -->
+<!-- basecoat:attrs:bc_command_input begin -->
+
+#### bc_command_input
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `placeholder` | string | no | `Type a command or search...` | Input placeholder text. |
+| `rest` | global | no | — | — |
+| `value` | string | no | — | Initial text in the input. |
+<!-- basecoat:attrs:bc_command_input end -->
+<!-- basecoat:attrs:bc_command_item begin -->
+
+#### bc_command_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `filter` | string | no | — | Text Basecoat matches the item against. |
+| `force` | boolean | no | false | Keep the item visible whatever the filter says. |
+| `href` | string | no | — | — |
+| `keep_open` | boolean | no | false | Leave the palette open after the item runs. |
+| `keywords` | string | no | — | Hidden words that also match the item. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_command_item end -->
+<!-- basecoat:attrs:bc_command_list begin -->
+
+#### bc_command_list
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `empty` | string | no | `No results found.` | Text shown when nothing matches the query. |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_command_list end -->
+<!-- basecoat:attrs:bc_command_separator begin -->
+
+#### bc_command_separator
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_command_separator end -->
+<!-- basecoat:attrs:bc_command_shortcut begin -->
+
+#### bc_command_shortcut
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_command_shortcut end -->
+
 ## Theme switcher
 
 ```heex
@@ -1005,6 +2910,18 @@ Attrs: `bc_command` — `id`, `label`, `labelledby`, `manual_filter`, `class`; `
 Toggles `html.dark` and stores the choice in `localStorage.themeMode`. The sun shows in dark mode, the moon in light mode. `label` is both the accessible name and the tooltip text; `side` places the tooltip.
 
 Attrs: `label` (default `"Toggle dark mode"`), `side` (top, right, bottom, left; default bottom), `class`.
+
+<!-- basecoat:attrs:bc_theme_switcher begin -->
+
+#### bc_theme_switcher
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | `Toggle dark mode` | Accessible name and tooltip text. |
+| `rest` | global | no | — | — |
+| `side` | string | no | `bottom` | Tooltip placement. |
+<!-- basecoat:attrs:bc_theme_switcher end -->
 
 ## Themes
 
@@ -1066,6 +2983,40 @@ close it from the server, dispatch the event:
 
 Attrs: `bc_dialog` — `id` (required), `title` (required), `description`, `open`, `class`, `inner_block` slot, `footer` slot; `bc_dialog_trigger` — `dialog` (required), `variant` (default outline), `class`.
 
+<!-- basecoat:attrs:bc_dialog begin -->
+
+#### bc_dialog
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `description` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `open` | boolean | no | false | Render the dialog open on mount; the client owns it afterwards. |
+| `rest` | global | no | — | — |
+| `title` | string | yes | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `footer` | no | Dialog actions, after the body content. |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_dialog end -->
+<!-- basecoat:attrs:bc_dialog_trigger begin -->
+
+#### bc_dialog_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `dialog` | string | yes | — | Id of the dialog this trigger opens. |
+| `rest` | global | no | — | — |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_dialog_trigger end -->
+
 ## Alert dialog
 
 ```heex
@@ -1103,6 +3054,41 @@ No close button and no backdrop close: the user must pick an action, as upstream
 
 Attrs: `bc_alert_dialog` — `id` (required), `title` (required), `description`, `size` (sm), `open`, `class`, `figure` slot, `footer` slot; `bc_alert_dialog_trigger` — `dialog` (required), `variant` (default outline), `class`.
 
+<!-- basecoat:attrs:bc_alert_dialog begin -->
+
+#### bc_alert_dialog
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `description` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `open` | boolean | no | false | Render the dialog open on mount; the client owns it afterwards. |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | Tighten the dialog padding with sm. |
+| `title` | string | yes | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `figure` | no | — |
+| `footer` | no | Actions the user must pick between. |
+<!-- basecoat:attrs:bc_alert_dialog end -->
+<!-- basecoat:attrs:bc_alert_dialog_trigger begin -->
+
+#### bc_alert_dialog_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `dialog` | string | yes | — | Id of the dialog this trigger opens. |
+| `rest` | global | no | — | — |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_alert_dialog_trigger end -->
+
 ## Drawer
 
 ```heex
@@ -1121,6 +3107,41 @@ Sides: `top`, `right`, `bottom`, `left`. Omit `side` for the bottom drawer. Base
 
 Attrs: `bc_drawer` — `id` (required), `title` (required), `description`, `side` (top, right, bottom, left; default bottom), `open`, `class`, `footer` slot, `inner_block` slot; `bc_drawer_trigger` — `dialog` (required), `variant` (default outline), `class`.
 
+<!-- basecoat:attrs:bc_drawer begin -->
+
+#### bc_drawer
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `description` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `open` | boolean | no | false | Render the drawer open on mount; the client owns it afterwards. |
+| `rest` | global | no | — | — |
+| `side` | string | no | — | Viewport edge the drawer slides in from. |
+| `title` | string | yes | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `footer` | no | — |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_drawer end -->
+<!-- basecoat:attrs:bc_drawer_trigger begin -->
+
+#### bc_drawer_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `dialog` | string | yes | — | Id of the drawer this trigger opens. |
+| `rest` | global | no | — | — |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_drawer_trigger end -->
+
 ## Sheet
 
 ```heex
@@ -1138,6 +3159,42 @@ Attrs: `bc_drawer` — `id` (required), `title` (required), `description`, `side
 Defaults to the right edge; `side="left"` flips it. `close_button={false}` removes the X.
 
 Attrs: `bc_sheet` — `id` (required), `title` (required), `description`, `side` (right, left; default right), `close_button` (default true), `open`, `class`, `footer` slot, `inner_block` slot; `bc_sheet_trigger` — `dialog` (required), `variant` (default outline), `class`.
+
+<!-- basecoat:attrs:bc_sheet begin -->
+
+#### bc_sheet
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `close_button` | boolean | no | true | Render the close control. |
+| `description` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `open` | boolean | no | false | Render the sheet open on mount. |
+| `rest` | global | no | — | — |
+| `side` | string | no | `right` | Viewport edge the sheet is pinned to. |
+| `title` | string | yes | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `footer` | no | — |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_sheet end -->
+<!-- basecoat:attrs:bc_sheet_trigger begin -->
+
+#### bc_sheet_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `dialog` | string | yes | — | Id of the sheet this trigger opens. |
+| `rest` | global | no | — | — |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_sheet_trigger end -->
 
 ## Popover
 
@@ -1158,6 +3215,53 @@ Inline-positioned relative to the wrapper. `side` and `align` control placement;
 
 Attrs: `bc_popover` — `id` (required), `class`; `bc_popover_trigger` — `id` (required), `variant` (default outline), `size` (default, sm, lg, icon, icon-xs, icon-sm, icon-lg); `bc_popover_content` — `id` (required), `side` (top, bottom, left, right), `align` (start, center, end), `class`.
 
+<!-- basecoat:attrs:bc_popover begin -->
+
+#### bc_popover
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_popover end -->
+<!-- basecoat:attrs:bc_popover_content begin -->
+
+#### bc_popover_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Alignment relative to the wrapper. |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `side` | string | no | — | Placement relative to the wrapper. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_popover_content end -->
+<!-- basecoat:attrs:bc_popover_trigger begin -->
+
+#### bc_popover_trigger
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | Trigger size. |
+| `variant` | string | no | `outline` | Trigger style; only the button variants are allowed. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_popover_trigger end -->
+
 ## Hover card
 
 ```heex
@@ -1173,6 +3277,37 @@ Attrs: `bc_popover` — `id` (required), `class`; `bc_popover_trigger` — `id` 
 CSS-only: no JavaScript, no hook. The preview opens after 200ms on hover and immediately on keyboard focus, and closes after 150ms; override the timing with Tailwind `delay-*` utilities. `side` is `top`, `right`, `bottom`, `left`, `inline-start`, or `inline-end` (default bottom); `align` is `start`, `center`, or `end`. Use `bc_hover_card` inside running text as a raw `<span class="hover-card">` wrapper when you need inline flow.
 
 Attrs: `bc_hover_card` — `id`, `class`; `bc_hover_card_content` — `id`, `side`, `align`, `class`.
+
+<!-- basecoat:attrs:bc_hover_card begin -->
+
+#### bc_hover_card
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_hover_card end -->
+<!-- basecoat:attrs:bc_hover_card_content begin -->
+
+#### bc_hover_card_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Alignment relative to the trigger. |
+| `class` | string | no | — | — |
+| `id` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `side` | string | no | — | Placement relative to the trigger. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_hover_card_content end -->
 
 ## Resizable
 
@@ -1191,6 +3326,49 @@ Attrs: `bc_hover_card` — `id`, `class`; `bc_hover_card_content` — `id`, `sid
 Two panels separated by a handle you can drag or adjust with the keyboard. The runtime makes the separator focusable and updates `aria-valuenow`; arrow keys move it five percentage points, and Home and End reach the configured limits. `size` sets the primary panel's starting percentage and applies before JavaScript loads; the default is 50. Limit resizing with `aria-valuemin` and `aria-valuemax` on the separator (via `{@rest}`). `orientation="horizontal"` on the separator stacks the panels; a vertical separator (the default) divides side-by-side panels. Either panel may contain another resizable group.
 
 Attrs: `bc_resizable` — `id` (required), `size` (0-100), `class`; `bc_resizable_panel` — `id`, `class`; `bc_resizable_separator` — `controls` (required), `label`, `labelledby`, `orientation` (horizontal), `class`.
+
+<!-- basecoat:attrs:bc_resizable begin -->
+
+#### bc_resizable
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `size` | integer | no | — | Initial size of the second panel, in percent. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_resizable end -->
+<!-- basecoat:attrs:bc_resizable_panel begin -->
+
+#### bc_resizable_panel
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_resizable_panel end -->
+<!-- basecoat:attrs:bc_resizable_separator begin -->
+
+#### bc_resizable_separator
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `controls` | string | yes | — | Id of the panel this separator resizes. |
+| `label` | string | no | — | Accessible name for the separator. |
+| `labelledby` | string | no | — | Element that labels the separator instead of label. |
+| `orientation` | string | no | — | Set the separator axis. |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_resizable_separator end -->
 
 ## Toast
 
@@ -1240,6 +3418,41 @@ Server-rendered toast:
 Categories: `success`, `info`, `warning`, `error`, `loading`. An error toast gets `role="alert"`; the rest get `role="status"`. `duration` is milliseconds, or `-1` to keep it open. A loading toast stays until it is replaced or dismissed. `close_button={false}` removes the X, and the `:icon` slot replaces the category icon.
 
 Attrs: `bc_toaster` — `align` (start, center, end), `class`, `inner_block` slot; `bc_toast` — `category` (success, info, warning, error, loading), `duration`, `title`, `description`, `close_button` (default true), `class`, `icon` slot, `footer` slot, `inner_block` slot.
+
+<!-- basecoat:attrs:bc_toast begin -->
+
+#### bc_toast
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `category` | string | no | — | Severity shown by the toast; error becomes role=alert. |
+| `class` | string | no | — | — |
+| `close_button` | boolean | no | true | Render the dismiss control. |
+| `description` | string | no | — | — |
+| `duration` | any | no | — | Milliseconds visible; -1 keeps it open. |
+| `rest` | global | no | — | — |
+| `title` | string | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `footer` | no | Actions inside the toast. |
+| `icon` | no | Replaces the category icon. |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_toast end -->
+<!-- basecoat:attrs:bc_toaster begin -->
+
+#### bc_toaster
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Placement on small screens and up. |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_toaster end -->
 
 ## Flash
 
@@ -1292,6 +3505,69 @@ Attrs: `bc_carousel` — `id` (required), `label` (required), `class`; `bc_carou
 
 ---
 
+<!-- basecoat:attrs:bc_carousel begin -->
+
+#### bc_carousel
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `label` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_carousel end -->
+<!-- basecoat:attrs:bc_carousel_content begin -->
+
+#### bc_carousel_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | `Slides` | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_carousel_content end -->
+<!-- basecoat:attrs:bc_carousel_item begin -->
+
+#### bc_carousel_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_carousel_item end -->
+<!-- basecoat:attrs:bc_carousel_next begin -->
+
+#### bc_carousel_next
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | `Next slide` | — |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_carousel_next end -->
+<!-- basecoat:attrs:bc_carousel_previous begin -->
+
+#### bc_carousel_previous
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | `Previous slide` | — |
+| `rest` | global | no | — | — |
+<!-- basecoat:attrs:bc_carousel_previous end -->
+
 ## Forms
 
 Every form control accepts `field` (a `Phoenix.HTML.FormField`) and derives its
@@ -1334,6 +3610,97 @@ Input types and a description that is wired to the control:
 
 Attrs: `bc_input` — `id`, `name`, `type` (default `"text"`), `value`, `placeholder`, `field`, `errors`, `invalid`, `describedby`, `has_description`, `class`; `bc_textarea` — the same without `type`; `bc_label` — `for`; `bc_field_label` — `for`.
 
+<!-- basecoat:attrs:bc_field_description begin -->
+
+#### bc_field_description
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_field_description end -->
+<!-- basecoat:attrs:bc_field_error begin -->
+
+#### bc_field_error
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `id` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_field_error end -->
+<!-- basecoat:attrs:bc_field_label begin -->
+
+#### bc_field_label
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `for` | string | no | — | Id of the control this label describes. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_field_label end -->
+<!-- basecoat:attrs:bc_input begin -->
+
+#### bc_input
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `describedby` | string | no | — | Ids of elements describing the control. |
+| `errors` | list | no | `[]…` | Error strings rendered by the helper path. |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `has_description` | boolean | no | false | Point the control at a description with its own id. |
+| `id` | string | no | — | — |
+| `invalid` | boolean | no | false | Set aria-invalid and the error styling. |
+| `name` | string | no | — | — |
+| `placeholder` | string | no | — | Placeholder text. |
+| `rest` | global | no | — | — |
+| `type` | string | no | `text` | Native input type. |
+| `value` | any | no | — | Initial value. |
+<!-- basecoat:attrs:bc_input end -->
+<!-- basecoat:attrs:bc_label begin -->
+
+#### bc_label
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `for` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_label end -->
+<!-- basecoat:attrs:bc_textarea begin -->
+
+#### bc_textarea
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `describedby` | string | no | — | Ids of elements describing the control. |
+| `errors` | list | no | `[]…` | Error strings rendered by the helper path. |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `has_description` | boolean | no | false | Point the control at a description with its own id. |
+| `id` | string | no | — | — |
+| `invalid` | boolean | no | false | Set aria-invalid and the error styling. |
+| `name` | string | no | — | — |
+| `placeholder` | string | no | — | Placeholder text. |
+| `rest` | global | no | — | — |
+| `value` | any | no | — | Initial value. |
+<!-- basecoat:attrs:bc_textarea end -->
+
 ### Fieldset
 
 ```heex
@@ -1359,6 +3726,36 @@ Attrs: `bc_fieldset` — `legend`, `as` (default `"fieldset"`), `class`; `bc_fie
 
 Basecoat 1.4.3 styles a choice card only when a `<label>` directly wraps a `.field`: `<label><div class="field">…</div></label>`. A label that wraps only a checkbox, radio, or switch no longer receives card styling. The `bc_*` form wrappers render the `.field` layout themselves, so they are unaffected.
 
+<!-- basecoat:attrs:bc_field begin -->
+
+#### bc_field
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `orientation` | string | no | — | Put the label beside the control. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_field end -->
+<!-- basecoat:attrs:bc_fieldset begin -->
+
+#### bc_fieldset
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `fieldset` | Root element; div renders a role=group wrapper. |
+| `class` | string | no | — | — |
+| `legend` | string | no | — | Legend text for the fieldset. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_fieldset end -->
+
 ### Native select
 
 ```heex
@@ -1383,6 +3780,26 @@ Basecoat 1.4.3 styles a choice card only when a `<label>` directly wraps a `.fie
 A real `<select>`: the browser owns the dropdown, so it needs no JavaScript and submits normally. Add `multiple` for multi-select. Use the `inner_block` slot when you need `<optgroup>` or custom options.
 
 Attrs: `id`, `name`, `value`, `field`, `options`, `multiple`, `class`, `inner_block` slot.
+
+<!-- basecoat:attrs:bc_native_select begin -->
+
+#### bc_native_select
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `id` | string | no | — | — |
+| `multiple` | boolean | no | false | Allow more than one selection. |
+| `name` | string | no | — | — |
+| `options` | list | no | `[]…` | Flat list of value and label pairs. |
+| `rest` | global | no | — | — |
+| `value` | any | no | — | Currently selected value. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_native_select end -->
 
 ### Select
 
@@ -1439,6 +3856,24 @@ The listbox is Basecoat's, not a native `<select>`: the trigger gets `role="comb
 
 Attrs: `id` (required), `name`, `field`, `options` (required), `value`, `multiple`, `format` (object), `placeholder`, `class`.
 
+<!-- basecoat:attrs:bc_select begin -->
+
+#### bc_select
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `format` | string | no | — | Submit JSON objects with format: object. |
+| `id` | string | yes | — | — |
+| `multiple` | boolean | no | false | Allow more than one selection. |
+| `name` | string | no | — | — |
+| `options` | list | yes | — | Flat list or one level of groups. |
+| `placeholder` | string | no | — | Text shown before a value is picked. |
+| `rest` | global | no | — | — |
+| `value` | any | no | — | Selected value; must match one of the options. |
+<!-- basecoat:attrs:bc_select end -->
+
 ### Combobox
 
 ```heex
@@ -1475,6 +3910,26 @@ Same option shape and hidden-input encoding as `bc_select`, with a text input th
 
 Attrs: `id` (required), `name`, `field`, `options`, `value`, `multiple`, `format` (object), `placeholder`, `clear`, `empty` (default `"No items found."`), `class`.
 
+<!-- basecoat:attrs:bc_combobox begin -->
+
+#### bc_combobox
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `clear` | boolean | no | false | Show a control that clears the selection. |
+| `empty` | string | no | `No items found.` | Text shown when nothing matches the query. |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `format` | string | no | — | Submit JSON objects with format: object. |
+| `id` | string | yes | — | — |
+| `multiple` | boolean | no | false | Allow more than one selection. |
+| `name` | string | no | — | — |
+| `options` | list | no | `[]…` | Flat list or one level of groups. |
+| `placeholder` | string | no | — | Input placeholder text. |
+| `rest` | global | no | — | — |
+| `value` | any | no | — | Selected value; must match one of the options. |
+<!-- basecoat:attrs:bc_combobox end -->
+
 ### Calendar
 
 ```heex
@@ -1486,6 +3941,23 @@ Attrs: `id` (required), `name`, `field`, `options`, `value`, `multiple`, `format
 A keyboard-accessible day grid built on Flatpickr. Requires Flatpickr and Basecoat's date-picker script; the installer vendors both with `mix basecoat.install --datepicker`. Without them the markup renders but no calendar initializes. `name` makes the hidden value input submit; selecting a day fires `input` and `change` on it, so the calendar behaves like any other field. `month_selector` is `static` (default) or `dropdown`; `locale` picks a Flatpickr locale. Options that need JavaScript — range mode, default dates, disabled dates — are set by calling `basecoat.calendar(root, options)` yourself.
 
 Attrs: `id` (required), `name`, `value`, `locale`, `month_selector` (static, dropdown), `class`.
+
+<!-- basecoat:attrs:bc_calendar begin -->
+
+#### bc_calendar
+
+> Requires `mix basecoat.install --datepicker`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `id` | string | yes | — | — |
+| `locale` | string | no | — | Flatpickr locale code, for example en or de. |
+| `month_selector` | string | no | — | Swap the month header for a select with dropdown. |
+| `name` | string | no | — | Form field name; omit to render outside a form. |
+| `rest` | global | no | — | — |
+| `value` | string | no | — | Initial date as a string Flatpickr can parse. |
+<!-- basecoat:attrs:bc_calendar end -->
 
 ### Date picker
 
@@ -1502,6 +3974,29 @@ Attrs: `id` (required), `name`, `value`, `locale`, `month_selector` (static, dro
 A date or date range chosen from a calendar in a popover. Same Flatpickr requirement as `bc_calendar`. The hidden date input submits and validates like any other field; its initial `value` is the reset default. `label` renders the field layout with a labelled trigger and keeps the essential control full-width; `stay_open` keeps the popup open after a selection. `end_name` adds a second input in start/end order for a range and centers the popup; an unfinished range submits an empty end date. `format` is a Flatpickr format token shown on the trigger; `text` swaps the trigger for a text editor in an input group and requires `format`. Ids derive as `ID-value`, `ID-trigger`, and `ID-popup`.
 
 Attrs: `bc_date_picker` — `id` (required), `name` (required), `value`, `end_name`, `end_value`, `label`, `placeholder` (default `"Pick a date"`), `format`, `text`, `text_value`, `stay_open`, `class`.
+
+<!-- basecoat:attrs:bc_date_picker begin -->
+
+#### bc_date_picker
+
+> Requires `mix basecoat.install --datepicker`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `end_name` | string | no | — | Name of the second field for a range. |
+| `end_value` | string | no | — | Initial end date for a range. |
+| `format` | string | no | — | Flatpickr date format for the displayed value. |
+| `id` | string | yes | — | — |
+| `label` | string | no | — | Accessible name for the trigger. |
+| `name` | string | yes | — | — |
+| `placeholder` | string | no | `Pick a date` | Text shown before a date is picked. |
+| `rest` | global | no | — | — |
+| `stay_open` | boolean | no | false | Keep the popup open after picking a date. |
+| `text` | boolean | no | false | Render a plain text input instead of a calendar trigger. |
+| `text_value` | string | no | — | Value used by the text input form. |
+| `value` | string | no | — | Initial date; see bc_calendar for the accepted format. |
+<!-- basecoat:attrs:bc_date_picker end -->
 
 ### Checkbox
 
@@ -1520,6 +4015,27 @@ Attrs: `bc_date_picker` — `id` (required), `name` (required), `value`, `end_na
 `description` renders helper text under the label. The slot is the label text; the wrapper is Basecoat's field layout.
 
 Attrs: `id`, `name`, `value`, `checked`, `disabled`, `description`, `field`, `class`.
+
+<!-- basecoat:attrs:bc_checkbox begin -->
+
+#### bc_checkbox
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | — |
+| `class` | string | no | — | — |
+| `description` | string | no | — | Helper text under the label, wired with aria-describedby. |
+| `disabled` | boolean | no | false | — |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `id` | string | no | — | — |
+| `name` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `value` | any | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_checkbox end -->
 
 ### Radio group
 
@@ -1541,6 +4057,40 @@ Attrs: `id`, `name`, `value`, `checked`, `disabled`, `description`, `field`, `cl
 
 Attrs: `bc_radio_group` — `label`, `class`; `bc_radio_group_item` — `id` (required), `name` (required), `value` (required), `checked`, `disabled`, `field`, `class`.
 
+<!-- basecoat:attrs:bc_radio_group begin -->
+
+#### bc_radio_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | — | Legend for the group. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_radio_group end -->
+<!-- basecoat:attrs:bc_radio_group_item begin -->
+
+#### bc_radio_group_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | This radio is the selected one. |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `id` | string | yes | — | — |
+| `name` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `value` | string | yes | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_radio_group_item end -->
+
 ### Switch
 
 ```heex
@@ -1552,6 +4102,26 @@ Attrs: `bc_radio_group` — `label`, `class`; `bc_radio_group_item` — `id` (re
 A native checkbox with `role="switch"`: it submits like a checkbox and keeps native keyboard behavior.
 
 Attrs: `id`, `name`, `value`, `checked`, `disabled`, `field`, `class`.
+
+<!-- basecoat:attrs:bc_switch begin -->
+
+#### bc_switch
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | This switch is on. |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `id` | string | no | — | — |
+| `name` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `value` | any | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_switch end -->
 
 ### Toggle
 
@@ -1565,6 +4135,29 @@ Attrs: `id`, `name`, `value`, `checked`, `disabled`, `field`, `class`.
 A checkbox or radio inside a `.btn` label. `variant` is `ghost` or `outline`; omit it for the primary style. `size` takes the button sizes. `type="radio"` gives single-choice behavior inside a form.
 
 Attrs: `id`, `name`, `value`, `type` (checkbox, radio; default checkbox), `checked`, `disabled`, `variant` (ghost, outline), `size` (xs, sm, default, lg, icon, icon-xs, icon-sm, icon-lg), `field`, `class`.
+
+<!-- basecoat:attrs:bc_toggle begin -->
+
+#### bc_toggle
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | This toggle is on. |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `field` | any | no | — | — |
+| `id` | string | no | — | — |
+| `name` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | Toggle size. |
+| `type` | string | no | `checkbox` | Native input type; radio submits one value per group. |
+| `value` | any | no | — | — |
+| `variant` | string | no | — | Upstream toggle style. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_toggle end -->
 
 ### Toggle group
 
@@ -1599,6 +4192,46 @@ Attrs: `id`, `name`, `value`, `type` (checkbox, radio; default checkbox), `check
 
 Attrs: `bc_toggle_group` — `legend` (required), `name`, `options`, `value`, `single`, `variant` (default outline), `size` (xs, sm, default, lg), `inner_block` slot; `bc_toggle_group_item` — `name` (required), `value` (required), `type` (checkbox, radio; default checkbox), `checked`, `disabled`, `variant` (default outline), `size`, `class`.
 
+<!-- basecoat:attrs:bc_toggle_group begin -->
+
+#### bc_toggle_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `legend` | string | yes | — | Legend for the group. |
+| `name` | string | no | — | — |
+| `options` | list | no | `[]…` | Flat list or one level of groups. |
+| `rest` | global | no | — | — |
+| `single` | boolean | no | false | Render radios so only one value is submitted. |
+| `size` | string | no | — | — |
+| `value` | any | no | — | Submitted value for the group. |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | no | — |
+<!-- basecoat:attrs:bc_toggle_group end -->
+<!-- basecoat:attrs:bc_toggle_group_item begin -->
+
+#### bc_toggle_group_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | — |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `name` | string | yes | — | — |
+| `rest` | global | no | — | — |
+| `size` | string | no | — | — |
+| `type` | string | no | `checkbox` | — |
+| `value` | string | yes | — | Submitted value for the group. |
+| `variant` | string | no | `outline` | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_toggle_group_item end -->
+
 ### Slider
 
 ```heex
@@ -1608,6 +4241,23 @@ Attrs: `bc_toggle_group` — `legend` (required), `name`, `options`, `value`, `s
 A native range input. The filled track is rendered from `value`, and Basecoat's controller keeps it in sync while the user drags. `step` defaults to the browser's.
 
 Attrs: `id` (required), `name`, `field`, `min` (default 0), `max` (default 100), `step`, `value`, `class`.
+
+<!-- basecoat:attrs:bc_slider begin -->
+
+#### bc_slider
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `field` | any | no | — | Ecto field; derives id, name, value, and invalid state. |
+| `id` | string | yes | — | — |
+| `max` | any | no | 100 | Largest value. |
+| `min` | any | no | 0 | Smallest value. |
+| `name` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `step` | any | no | — | Increment between values. |
+| `value` | any | no | — | Current value. |
+<!-- basecoat:attrs:bc_slider end -->
 
 ### Input group
 
@@ -1632,6 +4282,50 @@ Vertical layout, and an addon aligned to the block edges:
 
 Attrs: `bc_input_group` — `orientation` (vertical), `class`; `bc_input_group_addon` — `align` (start, end, block-start, block-end, inline-start, inline-end), `class`; `bc_input_group_button` — `as` (default `"button"`), `type` (default `"button"`), `label`, `align`, `class`.
 
+<!-- basecoat:attrs:bc_input_group begin -->
+
+#### bc_input_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `orientation` | string | no | — | Stack the controls vertically. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_input_group end -->
+<!-- basecoat:attrs:bc_input_group_addon begin -->
+
+#### bc_input_group_addon
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Inline edge the addon sticks to. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_input_group_addon end -->
+<!-- basecoat:attrs:bc_input_group_button begin -->
+
+#### bc_input_group_button
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Inline edge the addon sticks to. |
+| `as` | string | no | `button` | Div renders a role=group wrapper for several controls. |
+| `label` | string | no | — | Accessible name for the button. |
+| `rest` | global | no | — | — |
+| `type` | string | no | `button` | Native button type. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_input_group_button end -->
+
 ### Input OTP
 
 ```heex
@@ -1642,6 +4336,25 @@ Attrs: `bc_input_group` — `orientation` (vertical), `class`; `bc_input_group_a
 A one-time-code input with one slot per character. `filter` adds Basecoat's filter, which enforces `pattern` while typing and pasting, so use a partial-friendly pattern such as `[0-9]+`. `pattern` also sets the native input pattern. It carries `phx-update="ignore"` because Basecoat writes into the slot spans, so render it once and let the client own the digits. The real input still submits.
 
 Attrs: `id` (required), `name`, `field`, `length` (default 6), `value`, `filter`, `pattern`, `label` (default `"Verification code"`), `disabled`, `class`.
+
+<!-- basecoat:attrs:bc_input_otp begin -->
+
+#### bc_input_otp
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `field` | any | no | — | Ecto field; derives id, name, and value. |
+| `filter` | boolean | no | false | Reject characters outside pattern while typing. |
+| `id` | string | yes | — | — |
+| `label` | string | no | `Verification code` | Accessible name for the input. |
+| `length` | integer | no | 6 | Number of character slots. |
+| `name` | string | no | — | — |
+| `pattern` | string | no | — | Allowed characters; required for filter. |
+| `rest` | global | no | — | — |
+| `value` | any | no | — | Initial code. |
+<!-- basecoat:attrs:bc_input_otp end -->
 
 ### Ecto changeset fields
 
@@ -1693,6 +4406,69 @@ Attrs: `bc_questionnaire` — `action`, `method` (default `"post"`), `class`; `b
 
 ---
 
+<!-- basecoat:attrs:bc_questionnaire begin -->
+
+#### bc_questionnaire
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `action` | string | no | — | — |
+| `class` | string | no | — | — |
+| `method` | string | no | `post` | Native form method. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_questionnaire end -->
+<!-- basecoat:attrs:bc_questionnaire_choice begin -->
+
+#### bc_questionnaire_choice
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `checked` | boolean | no | false | — |
+| `class` | string | no | — | — |
+| `disabled` | boolean | no | false | — |
+| `name` | string | yes | — | — |
+| `required` | boolean | no | false | Mark the control required. |
+| `rest` | global | no | — | — |
+| `type` | string | no | `radio` | Native input type for the choice. |
+| `value` | any | yes | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+| `shortcut` | no | Keyboard hint rendered in a kbd. |
+<!-- basecoat:attrs:bc_questionnaire_choice end -->
+<!-- basecoat:attrs:bc_questionnaire_footer begin -->
+
+#### bc_questionnaire_footer
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_questionnaire_footer end -->
+<!-- basecoat:attrs:bc_questionnaire_question begin -->
+
+#### bc_questionnaire_question
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `legend` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_questionnaire_question end -->
+
 ## Messaging
 
 ### Bubble
@@ -1722,6 +4498,56 @@ With reactions:
 
 Attrs: `bc_bubble` — `variant` (secondary, muted, tinted, outline, ghost, destructive; default primary), `align` (start, end), `class`, `reactions` slot (`label`, `side`, `align`); `bc_bubble_group` — `as` (default `"div"`), `label`, `class`.
 
+<!-- basecoat:attrs:bc_bubble begin -->
+
+#### bc_bubble
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Row alignment; use end for outgoing messages. |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `variant` | string | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+| `reactions` | no | — |
+<!-- basecoat:attrs:bc_bubble end -->
+<!-- basecoat:attrs:bc_bubble_chart begin -->
+
+#### bc_bubble_chart
+
+> Requires `mix basecoat.install --chart`.
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `chart_data` | map | no | — | complete Chart.js data object |
+| `data` | any | no | — | Rows to chart; encoded into data-chart-data. |
+| `id` | string | yes | — | — |
+| `label_key` | string | no | — | Row key Basecoat reads as the axis label. |
+| `legend` | boolean | no | — | Show the chart legend. |
+| `options` | map | no | — | raw Chart.js options |
+| `rest` | global | no | — | — |
+| `series` | any | no | — | Per-series options; encoded into data-chart-series. |
+| `tooltip` | boolean | no | — | Enable chart tooltips. |
+<!-- basecoat:attrs:bc_bubble_chart end -->
+<!-- basecoat:attrs:bc_bubble_group begin -->
+
+#### bc_bubble_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `div` | — |
+| `class` | string | no | — | — |
+| `label` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_bubble_group end -->
+
 ### Message
 
 ```heex
@@ -1740,6 +4566,36 @@ One conversation turn per message. The caller composes the avatar, sender, and b
 
 Attrs: `bc_message` — `as` (default `"li"`), `align` (start, end), `class`; `bc_message_group` — `label`, `class`.
 
+<!-- basecoat:attrs:bc_message begin -->
+
+#### bc_message
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `align` | string | no | — | Row alignment; use end for outgoing messages. |
+| `as` | string | no | `li` | Row element; div renders a standalone message. |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_message end -->
+<!-- basecoat:attrs:bc_message_group begin -->
+
+#### bc_message_group
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | — | Accessible name for the group. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_message_group end -->
+
 ### Message scroller
 
 ```heex
@@ -1757,6 +4613,21 @@ A height-constrained `role="log"` region with `tabindex="0"`. The app decides wh
 
 Attrs: `label` (required), `class`.
 
+<!-- basecoat:attrs:bc_message_scroller begin -->
+
+#### bc_message_scroller
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | yes | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_message_scroller end -->
+
 ### Marker
 
 ```heex
@@ -1770,6 +4641,23 @@ Attrs: `label` (required), `class`.
 `separator` draws rules on both sides; `border` frames the marker. `shimmer` animates the text while a status is pending, and falls back to static text with reduced motion or without relative-color support. Add `role="status"` when the text updates on its own, and use a real `<a>` or `<button>` for actions.
 
 Attrs: `variant` (separator, border), `shimmer`, `icon` slot, `class`.
+
+<!-- basecoat:attrs:bc_marker begin -->
+
+#### bc_marker
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `rest` | global | no | — | — |
+| `shimmer` | boolean | no | false | Animate the text while the work is pending. |
+| `variant` | string | no | — | Separator draws rules; border draws a row border. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `icon` | no | Decorative SVG before the text. |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_marker end -->
 
 ### Attachment
 
@@ -1813,6 +4701,83 @@ Children go in upstream order: media, content, an optional full-card `<a>` or `<
 
 Attrs: `as` (default `"div"`), `orientation` (vertical), `state` (idle, uploading, processing, error), `class`. The media, content, title, description, and actions helpers take `class`.
 
+<!-- basecoat:attrs:bc_attachment begin -->
+
+#### bc_attachment
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | `div` | Root element; li renders a list item. |
+| `class` | string | no | — | — |
+| `orientation` | string | no | — | Stack the thumbnail above the label. |
+| `rest` | global | no | — | — |
+| `state` | string | no | — | Upload or processing state shown in the card. |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_attachment end -->
+<!-- basecoat:attrs:bc_attachment_actions begin -->
+
+#### bc_attachment_actions
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_attachment_actions end -->
+<!-- basecoat:attrs:bc_attachment_content begin -->
+
+#### bc_attachment_content
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_attachment_content end -->
+<!-- basecoat:attrs:bc_attachment_description begin -->
+
+#### bc_attachment_description
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_attachment_description end -->
+<!-- basecoat:attrs:bc_attachment_media begin -->
+
+#### bc_attachment_media
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_attachment_media end -->
+<!-- basecoat:attrs:bc_attachment_title begin -->
+
+#### bc_attachment_title
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_attachment_title end -->
+
 ### Trace
 
 ```heex
@@ -1836,6 +4801,64 @@ below it; otherwise the line is static, a paragraph (`as="p"`), or a link
 icon before the text.
 
 Attrs: `bc_trace` — `label`, `class`; `bc_trace_item` — `details`, `open`, `class`; `bc_trace_line` — `as`, `href`, `meta`, `class`, `icon` slot; `bc_trace_detail` — `class`.
+
+<!-- basecoat:attrs:bc_trace begin -->
+
+#### bc_trace
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `class` | string | no | — | — |
+| `label` | string | no | — | — |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_trace end -->
+<!-- basecoat:attrs:bc_trace_detail begin -->
+
+#### bc_trace_detail
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_trace_detail end -->
+<!-- basecoat:attrs:bc_trace_item begin -->
+
+#### bc_trace_item
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `details` | boolean | no | false | The line is a summary that expands. |
+| `open` | boolean | no | false | Start the item expanded. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_trace_item end -->
+<!-- basecoat:attrs:bc_trace_line begin -->
+
+#### bc_trace_line
+
+| Attr | Type | Required | Default | Notes |
+| --- | --- | --- | --- | --- |
+| `as` | string | no | — | Tag for the line. |
+| `class` | string | no | — | — |
+| `href` | string | no | — | — |
+| `meta` | string | no | — | Text shown after the line. |
+| `rest` | global | no | — | — |
+
+| Slot | Required | Notes |
+| --- | --- | --- |
+| `icon` | no | Decorative SVG before the line. |
+| `inner_block` | yes | — |
+<!-- basecoat:attrs:bc_trace_line end -->
 
 ## Utilities
 
