@@ -1837,15 +1837,49 @@ icon before the text.
 
 Attrs: `bc_trace` — `label`, `class`; `bc_trace_item` — `details`, `open`, `class`; `bc_trace_line` — `as`, `href`, `meta`, `class`, `icon` slot; `bc_trace_detail` — `class`.
 
+## Utilities
+
+Basecoat ships CSS utilities alongside its components. Add the class directly;
+there is no `bc_*` wrapper.
+
+- **`scrollbar`** and **`scrollbar-thin`** style the native scrollbar. Tune
+  them with `--scrollbar-width`, `--scrollbar-sm-width`, `--scrollbar-thumb`,
+  `--scrollbar-track`, and `--scrollbar-radius`.
+- **`scroll-fade`** fades the top and bottom edges of a scrolling viewport;
+  **`scroll-fade-x`** fades the inline edges and follows RTL.
+- **`shimmer`** animates pending text. Tune it with `--shimmer-duration`,
+  `--shimmer-angle`, `--shimmer-spread`, and `--shimmer-color`. It stops under
+  reduced motion and forced colors.
+- **`transition-details`** animates a native `<details>` open and close.
+
+```heex
+<div class="scrollbar scroll-fade max-h-64 overflow-y-auto" role="region" tabindex="0">
+  …
+</div>
+
+<div class="scrollbar scrollbar-thin scroll-fade-x overflow-x-auto">
+  …
+</div>
+
+<span class="shimmer" role="status">Thinking…</span>
+
+<details class="transition-details rounded-lg border p-4">
+  <summary>Build output</summary>
+  <p class="pt-3 text-sm text-muted-foreground">Compiled 24 modules. All tests passed.</p>
+</details>
+```
+
 ## Patterns without components
 
 These upstream pages are attributes and utilities, not components. Use them
 directly in your markup:
 
 - **Direction** — set `dir="rtl"` on a wrapper; icons marked `data-rtl-flip`
-  mirror.
-- **Aspect ratio** — `<div class="aspect-video">…</div>`.
+  mirror and logical utilities follow the writing direction.
+- **Aspect ratio** — `<div class="aspect-video">…</div>` (also
+  `aspect-square`, or an arbitrary `aspect-[9/16]`).
 - **Data table** — compose `bc_table_*` with your own sorting and paging.
 - **Tooltip** — `<button data-tooltip="Copy" data-side="bottom">…</button>`.
-  It shows on hover and on keyboard focus; `data-side` is `top`, `right`,
-  `bottom`, or `left`.
+  It shows on hover and on keyboard focus. `data-side` defaults to `top`; use
+  `top`, `right`, `bottom`, `left`, `inline-start`, or `inline-end`, with
+  optional `data-align="start|center|end"`.
