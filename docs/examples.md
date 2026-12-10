@@ -35,6 +35,8 @@ The examples below are template fragments: drop them into `render/1`.
   it renders no wrapper, because upstream has none.
 - Each section lists its own attributes in an **Attrs** line. Parenthesized
   values are the accepted values; the default follows the name.
+- Each section also ends with a generated attrs and slots table, so the exact
+  types, defaults, and required flags are always next to the examples.
 - Basecoat owns client state: open menus, the active tab, the selected value,
   drawer visibility. Templates render initial state only. An unrelated LiveView
   update keeps the client state (see [Client state](../README.md#client-state)).
