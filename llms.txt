@@ -12,6 +12,8 @@
   <https://github.com/yadiap/basecoat_phoenix/blob/main/docs/recipes.md>
 - Machine-readable catalog (attrs, slots, defaults, example links):
   <https://github.com/yadiap/basecoat_phoenix/blob/main/docs/components.json>
+- Styling, tokens, and where overrides belong:
+  <https://github.com/yadiap/basecoat_phoenix/blob/main/docs/styling.md>
 - Upstream: <https://basecoatui.com>
 
 ## Install

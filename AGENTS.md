@@ -27,6 +27,7 @@ pre-1.0 and not on Hex.
 - `priv/basecoat/` — vendored upstream tree. Never hand-edit.
 - `docs/examples.md` — the user-facing reference for every component.
 - `docs/recipes.md` — whole-page compositions that combine components.
+- `docs/styling.md` — the vendored CSS tree, tokens, and override rules.
 - `test/` — ExUnit; `test/support/component_case.ex` renders components and
   asserts markup.
 
@@ -68,7 +69,13 @@ There is no JS build and no network access is required.
 6. **Regenerate `docs/components.json` after any component change** with
    `mix basecoat.catalog`. A test fails when the file is stale. `mix
    basecoat.catalog --check` is the fast check.
-7. Do not bump `mix.exs` version or tags unless asked. Releases are tagged
+7. **Everything between `<!-- basecoat:attrs:<name> begin -->` and `end -->`
+   in `docs/examples.md` is generated.** Edit the `attr/3` or `slot/3` doc
+   string instead, then run `mix basecoat.catalog --docs`.
+8. **Component moduledocs keep this shape**: the summary paragraph first (it
+   feeds the catalog `summary`), then `## Usage`, `## Notes` only where the
+   behavior is not obvious, then the `docs/examples.md` link.
+9. Do not bump `mix.exs` version or tags unless asked. Releases are tagged
    `vX.Y.Z`; a breaking component API change bumps the minor version while
    pre-1.0.
 

@@ -134,8 +134,10 @@ in `:root` and `.dark`, and maps them to Tailwind utilities, so a theme built
 for shadcn/ui applies unchanged.
 
 The installer creates `assets/css/theme.css` next to `app.css` and imports it
-right after the Basecoat CSS. That file is yours: it is created once and never
-overwritten by a re-install.
+last, after the Basecoat CSS, the skins, and the flash rules, so your rules win.
+That file is yours: it is created once and never overwritten by a re-install.
+[`docs/styling.md`](docs/styling.md) documents the vendored tree, the tokens,
+and where overrides belong.
 
 To apply a theme from [tweakcn](https://tweakcn.com/editor/theme), open
 `assets/css/theme.css`, paste the exported `:root` and `.dark` blocks below the

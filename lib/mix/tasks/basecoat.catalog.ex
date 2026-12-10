@@ -27,7 +27,7 @@ defmodule Mix.Tasks.Basecoat.Catalog do
     Application.load(:basecoat_phoenix)
 
     if opts[:check] do
-      check(opts[:docs])
+      check(!!opts[:docs])
     else
       BasecoatPhoenix.Catalog.write(Path.expand(@json))
       Mix.shell().info("Wrote #{@json}")

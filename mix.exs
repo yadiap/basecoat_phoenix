@@ -14,6 +14,7 @@ defmodule BasecoatPhoenix.MixProject do
           "README.md",
           "docs/examples.md",
           "docs/recipes.md",
+          "docs/styling.md",
           "docs/manual-verification.md",
           "AGENTS.md",
           "llms.txt"
