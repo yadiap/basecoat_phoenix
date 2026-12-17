@@ -1,6 +1,6 @@
 # Basecoat Phoenix
 
-> Phoenix LiveView `bc_*` function components with Basecoat 1.4.5 markup, ARIA,
+> Phoenix LiveView `bc_*` function components with Basecoat 1.4.7 markup, ARIA,
 > and `data-*` attributes. Basecoat CSS and JS are vendored, so install needs no
 > npm and no network. Pre-1.0, git dependency, not on Hex.
 

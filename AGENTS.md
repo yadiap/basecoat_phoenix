@@ -6,7 +6,7 @@ Phoenix app, read `llms.txt`.
 ## What this is
 
 `basecoat_phoenix` wraps [Basecoat](https://basecoatui.com) as `bc_*` Phoenix
-function components. The Basecoat 1.4.5 CSS and JS are vendored under
+function components. The Basecoat 1.4.7 CSS and JS are vendored under
 `priv/basecoat/`; no npm or network is needed at install time. The library is
 pre-1.0 and not on Hex.
 

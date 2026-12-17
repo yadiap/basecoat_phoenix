@@ -5,7 +5,7 @@ defmodule BasecoatPhoenix.SmokeTest do
     assert Code.ensure_loaded?(BasecoatPhoenix)
   end
 
-  test "every component added from 1.4.0 through 1.4.5 is loaded" do
+  test "every component added from 1.4.0 through 1.4.7 is loaded" do
     for module <- [
           ContextMenu,
           Menubar,
