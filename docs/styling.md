@@ -128,6 +128,16 @@ Palettes are pinned copies in `skins.css`. Select one with `data-skin` on
 Scripts can call `window.basecoat.skin.set("vercel")` and
 `window.basecoat.skin.current()`.
 
+Palette selectors weigh the same as Basecoat's `:root` and `.dark`, so a theme
+pasted into `theme.css` overrides a selected palette by import order. To
+override just one token of a palette, target its selector there:
+
+```css
+html[data-skin="supabase"] {
+  --primary: oklch(0.6 0.2 250);
+}
+```
+
 ### Adjust a scrollbar
 
 ```css

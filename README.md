@@ -191,8 +191,10 @@ with `detail.skin`. Scripts can call
 `window.basecoat.skin.set("vercel")` and `window.basecoat.skin.current()`.
 
 Palettes set colors, `--radius`, and font families. Fonts are named, not
-bundled. Dark mode uses each palette's dark block. To adjust a palette, target
-its selector in `theme.css`:
+bundled. Dark mode uses each palette's dark block. Palette selectors weigh the
+same as Basecoat's `:root` and `.dark`, so a theme pasted into `theme.css`
+overrides a selected palette. To adjust one palette token, target its selector
+in `theme.css`:
 
 ```css
 html[data-skin="supabase"] {

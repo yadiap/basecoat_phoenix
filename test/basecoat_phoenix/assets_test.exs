@@ -127,11 +127,11 @@ defmodule BasecoatPhoenix.AssetsTest do
     css = File.read!(Path.join(priv_dir(), "skins.css"))
 
     for skin <- @skins do
-      assert css =~ ~s|html[data-skin="#{skin}"] {|
-      assert css =~ ~s|html[data-skin="#{skin}"].dark {|
+      assert css =~ ~s|:root:where([data-skin="#{skin}"]) {|
+      assert css =~ ~s|:root:where([data-skin="#{skin}"]):where(.dark) {|
     end
 
-    refute css =~ ~s|html[data-skin="default"]|
+    refute css =~ ~s|[data-skin="default"]|
 
     for token <- ~w(--background --foreground --card --card-foreground --popover
                    --popover-foreground --primary --primary-foreground --secondary
@@ -143,14 +143,15 @@ defmodule BasecoatPhoenix.AssetsTest do
     end
   end
 
-  # The light selector (0,1,1) outranks Basecoat's .dark (0,1,0), so a token
-  # missing from a palette's dark block would silently keep its light value.
+  # Palettes weigh the same as Basecoat's `:root` and `.dark` (0,1,0), so an
+  # app theme pasted into theme.css wins by import order. A token missing from
+  # a palette's dark block would then keep its light value.
   test "every palette defines the same tokens in its dark block" do
     css = File.read!(Path.join(priv_dir(), "skins.css"))
 
     for skin <- @skins do
-      assert tokens(css, ~s|html[data-skin="#{skin}"]|) ==
-               tokens(css, ~s|html[data-skin="#{skin}"].dark|)
+      assert tokens(css, ~s|:root:where([data-skin="#{skin}"])|) ==
+               tokens(css, ~s|:root:where([data-skin="#{skin}"]):where(.dark)|)
     end
   end
 

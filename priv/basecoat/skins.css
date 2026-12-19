@@ -2,9 +2,13 @@
  * Select one with <html data-skin="name">. There is no block for `default`,
  * so it falls back to the installed style pack's tokens.
  * Values pinned from https://tweakcn.com on 2026-11-24.
+ *
+ * Selectors use :where() so a palette weighs the same as Basecoat's `:root`
+ * and `.dark` (0,1,0). The app's theme.css imports after this file, so a
+ * pasted tweakcn/shadcn theme overrides a selected palette by source order.
  */
 
-html[data-skin="clean-slate"] {
+:root:where([data-skin="clean-slate"]) {
   --background: oklch(0.9842 0.0034 247.8575);
   --foreground: oklch(0.2795 0.0368 260.0310);
   --card: oklch(1.0000 0 0);
@@ -41,7 +45,7 @@ html[data-skin="clean-slate"] {
   --font-mono: JetBrains Mono, monospace;
 }
 
-html[data-skin="clean-slate"].dark {
+:root:where([data-skin="clean-slate"]):where(.dark) {
   --background: oklch(0.2077 0.0398 265.7549);
   --foreground: oklch(0.9288 0.0126 255.5078);
   --card: oklch(0.2795 0.0368 260.0310);
@@ -78,7 +82,7 @@ html[data-skin="clean-slate"].dark {
   --font-mono: JetBrains Mono, monospace;
 }
 
-html[data-skin="modern-minimal"] {
+:root:where([data-skin="modern-minimal"]) {
   --background: oklch(1.0000 0 0);
   --foreground: oklch(0.3211 0 0);
   --card: oklch(1.0000 0 0);
@@ -115,7 +119,7 @@ html[data-skin="modern-minimal"] {
   --font-mono: JetBrains Mono, monospace;
 }
 
-html[data-skin="modern-minimal"].dark {
+:root:where([data-skin="modern-minimal"]):where(.dark) {
   --background: oklch(0.2046 0 0);
   --foreground: oklch(0.9219 0 0);
   --card: oklch(0.2686 0 0);
@@ -152,7 +156,7 @@ html[data-skin="modern-minimal"].dark {
   --font-mono: JetBrains Mono, monospace;
 }
 
-html[data-skin="sunset-horizon"] {
+:root:where([data-skin="sunset-horizon"]) {
   --background: oklch(0.9856 0.0084 56.3169);
   --foreground: oklch(0.3353 0.0132 2.7676);
   --card: oklch(1.0000 0 0);
@@ -189,7 +193,7 @@ html[data-skin="sunset-horizon"] {
   --font-mono: Ubuntu Mono, monospace;
 }
 
-html[data-skin="sunset-horizon"].dark {
+:root:where([data-skin="sunset-horizon"]):where(.dark) {
   --background: oklch(0.2569 0.0169 352.4042);
   --foreground: oklch(0.9397 0.0119 51.3156);
   --card: oklch(0.3184 0.0176 341.4465);
@@ -226,7 +230,7 @@ html[data-skin="sunset-horizon"].dark {
   --font-mono: Ubuntu Mono, monospace;
 }
 
-html[data-skin="supabase"] {
+:root:where([data-skin="supabase"]) {
   --background: oklch(0.9911 0 0);
   --foreground: oklch(0.2046 0 0);
   --card: oklch(0.9911 0 0);
@@ -263,7 +267,7 @@ html[data-skin="supabase"] {
   --font-mono: monospace;
 }
 
-html[data-skin="supabase"].dark {
+:root:where([data-skin="supabase"]):where(.dark) {
   --background: oklch(0.1822 0 0);
   --foreground: oklch(0.9288 0.0126 255.5078);
   --card: oklch(0.2046 0 0);
@@ -300,7 +304,7 @@ html[data-skin="supabase"].dark {
   --font-mono: monospace;
 }
 
-html[data-skin="t3-chat"] {
+:root:where([data-skin="t3-chat"]) {
   --background: oklch(0.9754 0.0084 325.6414);
   --foreground: oklch(0.3257 0.1161 325.0372);
   --card: oklch(0.9754 0.0084 325.6414);
@@ -337,7 +341,7 @@ html[data-skin="t3-chat"] {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-html[data-skin="t3-chat"].dark {
+:root:where([data-skin="t3-chat"]):where(.dark) {
   --background: oklch(0.2409 0.0201 307.5346);
   --foreground: oklch(0.8398 0.0387 309.5391);
   --card: oklch(0.2803 0.0232 307.5413);
@@ -374,7 +378,7 @@ html[data-skin="t3-chat"].dark {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-html[data-skin="vercel"] {
+:root:where([data-skin="vercel"]) {
   --background: oklch(0.9900 0 0);
   --foreground: oklch(0 0 0);
   --card: oklch(1 0 0);
@@ -411,7 +415,7 @@ html[data-skin="vercel"] {
   --font-mono: Geist Mono, monospace;
 }
 
-html[data-skin="vercel"].dark {
+:root:where([data-skin="vercel"]):where(.dark) {
   --background: oklch(0 0 0);
   --foreground: oklch(1 0 0);
   --card: oklch(0.1400 0 0);
