@@ -7,7 +7,8 @@ defmodule BasecoatPhoenix.Components.Toast do
   the container uses `phx-update="ignore"` and no hook.
 
   `bc_toast` renders one toast. Use it for server-rendered notifications; for
-  client-side ones use `BasecoatPhoenix.Toast.push/2`.
+  client-side ones use `BasecoatPhoenix.Toast.push/2`. It renders an `<li>`, so
+  place it inside `bc_toaster`; on its own it renders as a plain list item.
 
   ## Usage
 

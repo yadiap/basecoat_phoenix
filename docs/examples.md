@@ -3564,17 +3564,22 @@ end
 Server-rendered toast:
 
 ```heex
-<.bc_toast
-  category="error"
-  title="Event could not be created"
-  description="Try again later."
-  duration="5000"
->
-  <:footer>
-    <.bc_button variant="outline" size="sm" phx-click="retry">Retry</.bc_button>
-  </:footer>
-</.bc_toast>
+<.bc_toaster>
+  <.bc_toast
+    category="error"
+    title="Event could not be created"
+    description="Try again later."
+    duration="5000"
+  >
+    <:footer>
+      <.bc_button variant="outline" size="sm" phx-click="retry">Retry</.bc_button>
+    </:footer>
+  </.bc_toast>
+</.bc_toaster>
 ```
+
+A server-rendered toast renders an `<li>`, so it only gets toast styling and
+behavior inside `bc_toaster`. On its own it renders as a plain list item.
 
 Categories: `success`, `info`, `warning`, `error`, `loading`. An error toast gets `role="alert"`; the rest get `role="status"`. `duration` is milliseconds, or `-1` to keep it open. A loading toast stays until it is replaced or dismissed. `close_button={false}` removes the X, and the `:icon` slot replaces the category icon.
 
