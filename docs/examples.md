@@ -1770,10 +1770,10 @@ immediately follows it receives the desktop margin. Basecoat styles
       <.bc_sidebar_group id="projects-group" label="Projects">
         <.bc_sidebar_menu>
           <.bc_sidebar_menu_item>
-            <.bc_sidebar_menu_button href="/projects" active>All projects</.bc_sidebar_menu_button>
+            <.bc_sidebar_menu_button href="/projects" active><span>All projects</span></.bc_sidebar_menu_button>
           </.bc_sidebar_menu_item>
           <.bc_sidebar_menu_item>
-            <.bc_sidebar_menu_button href="/projects/new">New project</.bc_sidebar_menu_button>
+            <.bc_sidebar_menu_button href="/projects/new"><span>New project</span></.bc_sidebar_menu_button>
           </.bc_sidebar_menu_item>
         </.bc_sidebar_menu>
       </.bc_sidebar_group>
@@ -1782,7 +1782,7 @@ immediately follows it receives the desktop margin. Basecoat styles
           <.bc_sidebar_menu_item>
             <.bc_sidebar_menu_sub id="members" label="Members">
               <.bc_sidebar_menu_item>
-                <.bc_sidebar_menu_button href="/team/ada">Ada</.bc_sidebar_menu_button>
+                <.bc_sidebar_menu_button href="/team/ada"><span>Ada</span></.bc_sidebar_menu_button>
               </.bc_sidebar_menu_item>
             </.bc_sidebar_menu_sub>
           </.bc_sidebar_menu_item>
@@ -1802,6 +1802,18 @@ immediately follows it receives the desktop margin. Basecoat styles
 ```
 
 `side="right"` moves it; `initial_open` and `initial_mobile_open` set the state on mount; `breakpoint` overrides the mobile cutoff. A menu button with `href` is a link, otherwise a `<button>`; `active` marks the current page and `disabled` blocks it. `variant` is `default` or `outline`, `size` is `default`, `sm`, or `lg`.
+
+A menu item truncates its last child `<span>`, so wrap the label. When a badge follows the label, add `truncate` to the label and `ms-auto` to the badge so the label ellipsizes and the badge keeps its width:
+
+```heex
+<.bc_sidebar_menu_item>
+  <.bc_sidebar_menu_button href="/roles">
+    <span class="truncate">Roles and permissions</span>
+    <.bc_badge variant="outline" class="ms-auto">Pro</.bc_badge>
+  </.bc_sidebar_menu_button>
+</.bc_sidebar_menu_item>
+```
+
 
 Attrs: `bc_sidebar` — `id` (required), `side` (left, right; default left), `initial_open`, `initial_mobile_open`, `breakpoint`, `class`; `bc_sidebar_nav` — `label`; `bc_sidebar_group` — `id` (required), `label` (required), `as` (default `"h3"`); `bc_sidebar_menu_button` — `href`, `variant` (default, outline), `size` (default, sm, lg), `active`, `disabled`, `class`; `bc_sidebar_menu_sub` — `id` (required), `label` (required), `open`; `bc_sidebar_trigger` — `sidebar` (required), `variant` (default outline), `class`. The header, content, footer, menu, and menu item helpers take `class`.
 

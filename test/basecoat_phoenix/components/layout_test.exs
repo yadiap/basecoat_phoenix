@@ -328,6 +328,7 @@ defmodule BasecoatPhoenix.Components.LayoutTest do
 
     summary = one(details, "summary")
     assert attr(summary, "aria-controls") == "submenu-1-content"
+    assert text(one(summary, "span")) == "Settings"
 
     assert attr(one(details, "ul#submenu-1-content"), "id") == "submenu-1-content"
   end

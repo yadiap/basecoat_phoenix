@@ -210,10 +210,10 @@ wrapper receives the desktop margin. Keep the header, content, and footer inside
       <.bc_sidebar_group id="nav-projects" label="Projects">
         <.bc_sidebar_menu>
           <.bc_sidebar_menu_item>
-            <.bc_sidebar_menu_button href="/projects" active>All projects</.bc_sidebar_menu_button>
+            <.bc_sidebar_menu_button href="/projects" active><span>All projects</span></.bc_sidebar_menu_button>
           </.bc_sidebar_menu_item>
           <.bc_sidebar_menu_item>
-            <.bc_sidebar_menu_button href="/projects/new">New project</.bc_sidebar_menu_button>
+            <.bc_sidebar_menu_button href="/projects/new"><span>New project</span></.bc_sidebar_menu_button>
           </.bc_sidebar_menu_item>
         </.bc_sidebar_menu>
       </.bc_sidebar_group>

@@ -37,10 +37,10 @@ defmodule BasecoatPhoenix.Components.Sidebar do
           <.bc_sidebar_group id="projects-group" label="Projects">
             <.bc_sidebar_menu>
               <.bc_sidebar_menu_item>
-                <.bc_sidebar_menu_button href="/projects" active>All projects</.bc_sidebar_menu_button>
+                <.bc_sidebar_menu_button href="/projects" active><span>All projects</span></.bc_sidebar_menu_button>
               </.bc_sidebar_menu_item>
               <.bc_sidebar_menu_item>
-                <.bc_sidebar_menu_button href="/projects/new">New project</.bc_sidebar_menu_button>
+                <.bc_sidebar_menu_button href="/projects/new"><span>New project</span></.bc_sidebar_menu_button>
               </.bc_sidebar_menu_item>
             </.bc_sidebar_menu>
           </.bc_sidebar_group>
@@ -49,7 +49,7 @@ defmodule BasecoatPhoenix.Components.Sidebar do
               <.bc_sidebar_menu_item>
                 <.bc_sidebar_menu_sub id="members" label="Members">
                   <.bc_sidebar_menu_item>
-                    <.bc_sidebar_menu_button href="/team/ada">Ada</.bc_sidebar_menu_button>
+                    <.bc_sidebar_menu_button href="/team/ada"><span>Ada</span></.bc_sidebar_menu_button>
                   </.bc_sidebar_menu_item>
                 </.bc_sidebar_menu_sub>
               </.bc_sidebar_menu_item>
@@ -221,7 +221,7 @@ defmodule BasecoatPhoenix.Components.Sidebar do
   def bc_sidebar_menu_sub(assigns) do
     ~H"""
     <details id={@id} open={@open} {@rest}>
-      <summary aria-controls={"#{@id}-content"}>{@label}</summary>
+      <summary aria-controls={"#{@id}-content"}><span>{@label}</span></summary>
       <ul id={"#{@id}-content"}>{render_slot(@inner_block)}</ul>
     </details>
     """
