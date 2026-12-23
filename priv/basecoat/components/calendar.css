@@ -37,8 +37,15 @@
     align-content: start;
   }
   .calendar .flatpickr-current-month {
-    @apply flex items-center justify-center gap-1;
+    @apply flex items-center justify-center;
     height: var(--cell-size);
+    padding-inline: var(--cell-size);
+    > :is(select, .cur-month) { @apply min-w-0 truncate; }
+  }
+  @media (forced-colors: none) {
+    .calendar .flatpickr-current-month > select {
+      @apply appearance-none bg-no-repeat;
+    }
   }
   .calendar .cur-year { width: 4.2ch; appearance: textfield; }
   .calendar .cur-year::-webkit-inner-spin-button { appearance: none; }

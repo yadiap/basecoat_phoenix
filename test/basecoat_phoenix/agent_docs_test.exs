@@ -80,6 +80,13 @@ defmodule BasecoatPhoenix.AgentDocsTest do
     assert doc =~ "docs/styling.md"
   end
 
+  # llms.txt is the first file an agent reads, so its advertised markup parity
+  # must track the vendored release instead of drifting.
+  test "llms.txt advertises the pinned Basecoat version" do
+    version = @root |> Path.join("priv/basecoat/VERSION") |> File.read!() |> String.trim()
+    assert File.read!(@llms) =~ "Basecoat #{version} markup"
+  end
+
   # GitHub appends -1, -2 to repeated headings; mirror that.
   defp anchors(markdown) do
     markdown

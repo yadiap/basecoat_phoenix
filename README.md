@@ -3,8 +3,8 @@
 [Basecoat](https://basecoatui.com) components for Phoenix LiveView, as `bc_*`
 function components with upstream markup, ARIA, and `data-*` attributes intact.
 
-Basecoat 1.4.7 is vendored under `priv/basecoat/`. Installation needs no npm and
-no network.
+Basecoat is vendored under `priv/basecoat/`; the pinned release is in
+`priv/basecoat/VERSION`. Installation needs no npm and no network.
 
 Source: <https://github.com/yadiap/basecoat_phoenix>. Not published on Hex.
 

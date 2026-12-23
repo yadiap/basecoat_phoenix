@@ -53,8 +53,11 @@ defmodule BasecoatPhoenix.AssetsTest do
     assert MapSet.equal?(listed, MapSet.difference(on_disk, MapSet.new(@unpinned)))
   end
 
-  test "version file is 1.4.7" do
-    assert File.read!(Path.join(priv_dir(), "VERSION")) |> String.trim() == "1.4.7"
+  # The exact pinned value is checked against components.json in catalog_test.
+  test "version file holds a dotted Basecoat release" do
+    assert File.read!(Path.join(priv_dir(), "VERSION"))
+           |> String.trim()
+           |> then(&Regex.match?(~r/^\d+\.\d+\.\d+$/, &1))
   end
 
   # 1.4.1 moved component structure into components/*.css and visuals into

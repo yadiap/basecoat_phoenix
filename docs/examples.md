@@ -2230,6 +2230,8 @@ Vertical tabs:
 
 Upstream markup is a flat tablist plus sibling panels, so the caller owns the pairing: `bc_tab` names its panel with `panel`, and `bc_tab_panel` names its tab with `labelledby`. Mark exactly one tab `selected` and give every other panel `hidden`. Basecoat keeps the selection from there.
 
+Basecoat 1.5.0 also styles link-style tabs as plain markup: a `<nav class="tabs">` holding `<a aria-current="page">` children. The vendored CSS covers it; there is no `bc_*` wrapper for that variant.
+
 Attrs: `bc_tabs` — `id` (required); `bc_tab_list` — `orientation` (horizontal, vertical; default horizontal), `variant` (line); `bc_tab` — `id` (required), `panel` (required), `selected`, `disabled`, `class`; `bc_tab_panel` — `id` (required), `labelledby` (required), `hidden`, `class`.
 
 For site navigation, see [Navigation menu](#navigation-menu).
