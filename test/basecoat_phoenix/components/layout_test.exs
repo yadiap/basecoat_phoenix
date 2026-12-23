@@ -294,6 +294,20 @@ defmodule BasecoatPhoenix.Components.LayoutTest do
     assert attr(root, "data-side") == "right"
     assert attr(root, "data-initial-open") == "false"
     assert attr(root, "data-initial-mobile-open") == "true"
+    assert attr(root, "aria-hidden") == "true"
+    assert List.keymember?(root |> elem(1), "inert", 0)
+  end
+
+  test "bc_sidebar ships the open state upstream renders" do
+    html =
+      render(&Sidebar.bc_sidebar/1, %{
+        id: "sidebar",
+        inner_block: [%{inner_block: fn _, _ -> "" end}]
+      })
+
+    root = one(html, "aside.sidebar")
+    assert attr(root, "aria-hidden") == "false"
+    refute List.keymember?(root |> elem(1), "inert", 0)
   end
 
   test "bc_sidebar rejects an unknown side" do
@@ -328,6 +342,7 @@ defmodule BasecoatPhoenix.Components.LayoutTest do
     button = one(html, "button.btn")
     assert attr(button, "type") == "button"
     assert attr(button, "data-variant") == "outline"
+    assert attr(button, "aria-controls") == "sidebar"
     assert attr(button, "data-basecoat-sidebar-toggle") == "sidebar"
     assert text(button) == "Menu"
   end

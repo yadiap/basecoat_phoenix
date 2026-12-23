@@ -94,6 +94,8 @@ defmodule BasecoatPhoenix.Components.Sidebar do
             "bc_sidebar expects side to be one of #{Enum.join(@sides, ", ")}, got: #{inspect(assigns.side)}"
     end
 
+    assigns = assign(assigns, :closed, assigns.initial_open == "false")
+
     ~H"""
     <aside
       id={@id}
@@ -102,6 +104,8 @@ defmodule BasecoatPhoenix.Components.Sidebar do
       data-initial-open={@initial_open}
       data-initial-mobile-open={@initial_mobile_open}
       data-breakpoint={@breakpoint}
+      aria-hidden={if @closed, do: "true", else: "false"}
+      inert={@closed}
       phx-hook="BasecoatState"
       {@rest}
     >
@@ -243,6 +247,7 @@ defmodule BasecoatPhoenix.Components.Sidebar do
     <button
       type="button"
       class={classes(["btn", @class])}
+      aria-controls={@sidebar}
       data-variant={@variant}
       data-basecoat-sidebar-toggle={@sidebar}
       {@rest}
