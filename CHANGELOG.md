@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.1 — 2026-12-24
+
+### Fixed
+
+- `BasecoatState` kept client attributes in a `Map` keyed by positional key, so
+  duplicate siblings without ids overwrote each other. Restoring after a
+  LiveView patch then applied the wrong node's attributes, corrupting sidebar
+  header/footer markup and overlays. Entries stay in DOM order and are restored
+  by captured node identity.
+
 ## 0.9.0 — 2026-12-24
 
 Vendored Basecoat 1.5.2, up from 1.4.7. The Basecoat CSS and JavaScript are a
