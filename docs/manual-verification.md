@@ -238,6 +238,8 @@ installer already wires `priv/basecoat/basecoat_live.js` through
 - `bc_sidebar_menu_sub` opens and closes natively.
 - `active` marks the current item; `data-active="true"` styles it.
 - The open state survives an unrelated LiveView patch.
+- Sidebar header, brand link, and footer markup survive an unrelated LiveView
+  patch; duplicate siblings without ids do not swap attributes.
 
 ## Alert
 

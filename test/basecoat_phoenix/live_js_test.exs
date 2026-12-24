@@ -67,4 +67,19 @@ defmodule BasecoatPhoenix.LiveJsTest do
     assert length(String.split(js, "syncSkinItems();")) >= 4
     assert js =~ ~s|applyStoredSkin();\n  syncSkinItems();|
   end
+
+  # The previous snapshot used a Map keyed by positional key, so duplicate
+  # siblings without ids overwrote each other and restored the wrong node's
+  # attributes after a patch. Keep entries in DOM order and address them by
+  # captured node identity.
+  # shortcut: this guards the source shape, not the browser behavior; cover it
+  # in a browser or jsdom test if the project gains a JS test harness.
+  test "preserves duplicate sibling attributes across patches", %{js: js} do
+    assert js =~ "const entries = [[elementKey(root), root, capture(root)]];"
+    assert js =~ "entries.push([elementKey(el), el, capture(el)]);"
+    assert js =~ ~s|out.set(count === 0 ? key : `${key}~${count}`, { el, ...value });|
+    assert js =~ "const now = current.get(key);"
+    assert js =~ "const el = now.el;"
+    refute js =~ "_elementFor"
+  end
 end

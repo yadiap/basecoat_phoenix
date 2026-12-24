@@ -80,11 +80,10 @@ const elementKey = (el) => {
 };
 
 const snapshot = (root) => {
-  const entries = new Map();
-  entries.set(elementKey(root), capture(root));
+  const entries = [[elementKey(root), root, capture(root)]];
 
   root.querySelectorAll("*").forEach((el) => {
-    entries.set(elementKey(el), capture(el));
+    entries.push([elementKey(el), el, capture(el)]);
   });
 
   return entries;
@@ -129,17 +128,25 @@ const changedNames = (baseline, server) => {
 };
 
 // Keys with no stable id or name collide; fall back to positional suffixes.
-const disambiguate = (map) => {
+const disambiguate = (entries) => {
   const seen = new Map();
   const out = new Map();
 
-  for (const [key, value] of map) {
+  for (const [key, el, value] of entries) {
     const count = seen.get(key) || 0;
     seen.set(key, count + 1);
-    out.set(count === 0 ? key : `${key}~${count}`, value);
+    out.set(count === 0 ? key : `${key}~${count}`, { el, ...value });
   }
 
   return out;
+};
+
+const keyFor = (entries, el) => {
+  for (const [key, value] of entries) {
+    if (value.el === el) return key;
+  }
+
+  return elementKey(el);
 };
 
 const openModally = (dialog, force) => {
@@ -151,14 +158,14 @@ const openModally = (dialog, force) => {
   }
 };
 
-const syncOverlays = (root, client, server, changed, baseline) => {
+const syncOverlays = (root, client, changed, current) => {
   const roots = [];
 
   if (root.matches(OVERLAY_SELECTOR)) roots.push(root);
   root.querySelectorAll(OVERLAY_SELECTOR).forEach((el) => roots.push(el));
 
   for (const dialog of roots) {
-    const key = elementKey(dialog);
+    const key = keyFor(current, dialog);
     const delta = changed.get(key);
 
     if (delta && (delta.has("attr:open") || delta.has("prop:open"))) {
@@ -229,7 +236,7 @@ const syncRuntime = () => {
 export const BasecoatState = {
   mounted() {
     this._baseline = disambiguate(snapshot(this.el));
-    syncOverlays(this.el, this._baseline, this._baseline, new Map(), this._baseline);
+    syncOverlays(this.el, this._baseline, new Map(), this._baseline);
     bindBackdrop(this.el);
     syncRuntime();
     syncSkinItems();
@@ -253,10 +260,9 @@ export const BasecoatState = {
     const current = disambiguate(snapshot(this.el));
 
     for (const [key, client] of this._client) {
-      const el = this._elementFor(key);
-      if (!el) continue;
-
-      const now = current.get(key) || { attrs: {}, props: {} };
+      const now = current.get(key);
+      if (!now) continue;
+      const el = now.el;
       const delta = this._changed.get(key) || new Set();
 
       for (const name of new Set([
@@ -276,27 +282,12 @@ export const BasecoatState = {
       }
     }
 
-    syncOverlays(this.el, this._client, this._server, this._changed, this._baseline);
+    syncOverlays(this.el, this._client, this._changed, current);
 
     if (window.basecoat?.refresh) window.basecoat.refresh(this.el);
 
     syncSkinItems();
     this._baseline = this._server;
-  },
-
-  _elementFor(key) {
-    if (key.startsWith("#")) return document.getElementById(key.slice(1));
-
-    if (key.startsWith("@")) {
-      return Array.from(this.el.querySelectorAll("[name]")).find(
-        (el) => el.getAttribute("name") === key.slice(1),
-      );
-    }
-
-    const [tag] = key.split("#");
-    if (this.el.tagName.toLowerCase() === tag && elementKey(this.el) === key) return this.el;
-
-    return Array.from(this.el.querySelectorAll("*")).find((el) => elementKey(el) === key);
   },
 };
 
